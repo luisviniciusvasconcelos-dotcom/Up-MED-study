@@ -782,7 +782,69 @@ svg.eng{width:100%;height:auto}
 .foot-t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hello h1{overflow-wrap:anywhere}
 
-</style>
+/*BQCSS*/
+/* ===== v4.0 — matérias e bioquímica ===== */
+:root[data-subj="bioq"]{--brand:#7A1F1A;--accent:#B42318;--logoEm:#F4B3AA;--feature:#7A1F1A;--featureMuted:#F4C7C0;--logoBg:#B42318}
+:root[data-subj="bioq"] .side .logo-mark,:root[data-subj="bioq"] .auth-logo .logo-mark{--logoBg:#FFFFFF;--logoFg:#7A1F1A}
+:root[data-theme="dark"][data-subj="bioq"]{--brand:#1F1313;--accent:#F0786A}
+.subjsw{display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.subjsw:hover{background:rgba(255,255,255,.14)}
+.subjsw i{width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px #fff;flex:0 0 auto}
+.subjsw span{display:flex;flex-direction:column;font-weight:700;font-size:14px;line-height:1.2}
+.subjsw small{font-weight:400;font-size:11px;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.subjstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
+.subjpill{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.subjpill i{width:10px;height:10px;border-radius:50%;background:var(--sc)}
+.subjpill[aria-selected="true"]{background:var(--sc);border-color:var(--sc);color:#fff}
+.subjpill[aria-selected="true"] i{background:#fff}
+.subjpill.off{opacity:.55}
+.subjpill small{font-weight:400;font-size:11px}
+.subjcard{position:relative;display:grid;gap:6px;text-align:left;padding:18px 18px 18px 22px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.subjcard h2{margin:0;font-size:20px}
+.subjcard .subjcard-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sc)}
+.subjcard:hover:not(:disabled){border-color:var(--sc)}
+.subjcard.off{opacity:.6;cursor:default}
+.bqcont{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-left:5px solid var(--accent)}
+.bqcont h2{margin:4px 0}
+.bqhero{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+.bqmod{display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+.bqmod-t{display:grid;gap:4px;min-width:0;flex:1}
+.trail{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.trail-i{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.trail-i.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.trail-i.doing{border-color:var(--accent)}
+.trail-n{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent)}
+.trail-i.done .trail-n{background:var(--ok);color:#fff}
+.trail-b{display:grid;gap:2px;flex:1;min-width:0}
+.trailbar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.trailbar .tb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.trailbar .tb.ok{background:color-mix(in srgb,var(--ok) 18%,var(--surface));border-color:var(--ok)}
+.trailbar .tb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bqsteps ol{margin:6px 0 0;padding-left:20px}
+.bqlesson{max-width:none}
+.bqta{width:100%;min-height:96px;resize:vertical;font:inherit;line-height:1.5}
+.bqmodel{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.bqpts{display:grid;gap:6px}
+.bqpt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.bqpt span{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;color:#fff}
+.bqpt.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.bqpt.on span{background:var(--ok);border-color:var(--ok)}
+.bqres{margin-bottom:12px;border-left:5px solid var(--accent)}
+.cvpath{display:grid;justify-items:center;gap:0;margin:12px 0}
+.cvn{min-width:min(100%,300px);padding:12px 16px;border-radius:12px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink);font:inherit;font-weight:700;text-align:center;display:grid;gap:2px}
+.cve{display:grid;justify-items:center;gap:4px;padding:2px 0}
+.cvarrow{display:block;width:2px;height:22px;background:var(--muted);position:relative}
+.cvarrow::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:var(--muted)}
+.cvenz{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:14px;font-style:italic;display:grid;gap:2px;max-width:100%}
+.cvenz.blank{min-width:200px}
+.cvnote{font-size:12px;color:var(--muted)}
+.cvn.blank,.cvenz.blank{border-style:dashed;border-color:var(--accent);background:var(--surface);cursor:pointer;font-style:normal;color:var(--accent);min-height:44px}
+.cvn.sel,.cvenz.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.cvn.right,.cvenz.right{border-style:solid;border-color:var(--ok);color:var(--ink);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.cvn.wrong,.cvenz.wrong{border-style:solid;border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.cvn small,.cvenz small{font-size:12px;color:var(--ok);font-weight:600;font-style:normal}
+.cvopts .chips{gap:8px}
+/*/BQCSS*/</style>
 </head>
 <body>
 <div id="app"><div style="padding:40px;text-align:center;font-family:system-ui">Carregando Up-MED study…</div></div>
@@ -4869,6 +4931,428 @@ MODULES.forEach(function(m){if(!RESUMO[m.id])RESUMO[m.id]={pts:[],clin:[]}});
 
 </script>
 
+
+
+
+<!--BQDATA--><script>
+/* ===== Camada 1b — Bioquímica: módulos, trilhas, questões e figuras ===== */
+var BQ_MODS=[
+ {id:"bq_nuc",n:"Nucleotídeos e ácidos nucleicos",s:"Peças do nucleotídeo, dupla hélice e química do DNA",ch:1},
+ {id:"bq_nucmet",n:"Metabolismo dos nucleotídeos",s:"Síntese, salvamento, degradação, doenças e fármacos",ch:2},
+ {id:"bq_coag",n:"Bioquímica da coagulação",s:"Cascata, vitamina K, controle e anticoagulantes",ch:3},
+ {id:"bq_integ",n:"Regulação hormonal e integração metabólica",s:"Hormônios, órgãos, jejum, alimentação e diabetes",ch:4}
+];
+BQ_MODS.forEach(function(m){MODULES.push(m);MOD[m.id]=m});
+var TRILHA={};
+function BQ(m,au,q){q.au=au;QB.push(q);return q}
+
+/* ---------- utilidades de figura ---------- */
+function bqT(x,y,t,cls,anc){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anc||'middle')+'" class="'+(cls||'fg-t')+'">'+t+'</text>'}
+function bqA(x1,y1,x2,y2){return '<path class="fg-arrow" d="M'+x1+' '+y1+' L'+x2+' '+y2+'"/>'}
+function bqHex(cx,cy,r,cls){var p=[];for(var i=0;i<6;i++){var a=Math.PI/3*i-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" class="'+(cls||'fg-box')+'"/>'}
+function bqPent(cx,cy,r,cls){var p=[];for(var i=0;i<5;i++){var a=2*Math.PI/5*i-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" class="'+(cls||'fg-box')+'"/>'}
+function bqSvg(w,h,lab,body){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+lab+'">'+ARW+body+'</svg>'}
+
+/* =========================================================
+   MÓDULO 1 — NUCLEOTÍDEOS E ÁCIDOS NUCLEICOS
+   ========================================================= */
+FIG.bq_nucleotideo=function(){
+ return bqSvg(720,330,"Estrutura de um nucleotídeo",
+ '<circle cx="90" cy="120" r="34" class="fg-hi"/>'+bqT(90,126,"P","fg-b")+bqT(90,176,"Fosfato","fg-b")+bqT(90,192,"carga negativa","fg-s")+
+ '<path class="fg-line" d="M124 120 H200 L232 158"/>'+bqT(196,110,"C5′","fg-s")+
+ '<polygon points="300,92 372,140 345,215 255,215 228,140" class="fg-acc"/>'+bqT(300,84,"O","fg-s")+
+ bqT(358,146,"1′","fg-s")+bqT(334,204,"2′","fg-s")+bqT(266,204,"3′","fg-s")+bqT(244,146,"4′","fg-s")+
+ bqT(300,160,"Pentose","fg-b")+
+ '<path class="fg-line" d="M345 215 L360 250"/>'+bqT(372,268,"2′: OH (ribose) ou H (desoxirribose)","fg-s","start")+
+ '<path class="fg-line" d="M255 215 L240 250"/>'+bqT(236,268,"3′: OH","fg-s","end")+
+ '<path class="fg-line" d="M372 140 H440"/>'+bqT(406,132,"N-glicosídica","fg-s")+
+ bqHex(500,140,52,'fg-box')+bqT(500,136,"Base","fg-b")+bqT(500,152,"nitrogenada","fg-s")+
+ bqT(620,120,"A, G = purinas","fg-t","start")+bqT(620,138,"C, T, U = pirimidinas","fg-t","start")+
+ '<path class="fg-line" d="M230 296 H555"/><path class="fg-line" d="M230 290 V302 M555 290 V302"/>'+bqT(392,316,"Nucleosídeo = base + pentose","fg-b")+
+ '<path class="fg-line" d="M56 40 H555"/><path class="fg-line" d="M56 34 V46 M555 34 V46"/>'+bqT(305,28,"Nucleotídeo = base + pentose + fosfato","fg-b"));
+};
+FIG.bq_bases=function(){
+ return bqSvg(720,250,"Purinas e pirimidinas",
+ bqT(190,26,"Purinas: anel duplo","fg-b")+
+ bqHex(160,110,48,'fg-acc')+'<polygon points="201.6,86 245,74 262,110 245,146 201.6,134" class="fg-acc"/>'+
+ bqT(160,114,"6","fg-s")+bqT(232,114,"5","fg-s")+
+ bqT(190,196,"Adenina (A) · Guanina (G)","fg-b")+bqT(190,214,"“PURo AGora”","fg-s")+
+ bqT(530,26,"Pirimidinas: anel simples","fg-b")+
+ bqHex(530,110,48,'fg-box')+bqT(530,114,"6","fg-s")+
+ bqT(530,196,"Citosina (C) · Timina (T) · Uracila (U)","fg-b")+bqT(530,214,"T só no DNA · U só no RNA","fg-s"));
+};
+FIG.bq_fita=function(){
+ var h='',rows=[["A","T",2,1],["G","C",3,1],["T","A",2,0],["C","G",3,0]];
+ rows.forEach(function(r,i){var y=70+i*62;
+  h+='<rect x="90" y="'+(y-15)+'" width="44" height="30" rx="6" class="fg-box"/>'+'<rect x="586" y="'+(y-15)+'" width="44" height="30" rx="6" class="fg-box"/>';
+  h+=bqT(112,y+4,"açúcar","fg-s")+bqT(608,y+4,"açúcar","fg-s");
+  h+='<path class="fg-line" d="M134 '+y+' H170 M550 '+y+' H586"/>';
+  var pl=r[3]?'fg-acc':'fg-hi',pr=r[3]?'fg-hi':'fg-acc';
+  h+='<rect x="170" y="'+(y-17)+'" width="150" height="34" rx="8" class="'+pl+'"/>'+bqT(245,y+5,r[0],"fg-b");
+  h+='<rect x="400" y="'+(y-17)+'" width="150" height="34" rx="8" class="'+pr+'"/>'+bqT(475,y+5,r[1],"fg-b");
+  for(var k=0;k<r[2];k++){var yy=y-(r[2]-1)*5+k*10;h+='<path d="M322 '+yy+' H398" stroke="var(--muted)" stroke-dasharray="4 4" fill="none"/>'}
+  if(i<3){h+='<circle cx="112" cy="'+(y+31)+'" r="10" class="fg-hi"/>'+bqT(112,y+35,"P","fg-s")+'<circle cx="608" cy="'+(y+31)+'" r="10" class="fg-hi"/>'+bqT(608,y+35,"P","fg-s")}
+ });
+ h+=bqT(112,36,"5′","fg-b")+bqT(608,36,"3′","fg-b")+bqT(112,300,"3′","fg-b")+bqT(608,300,"5′","fg-b");
+ h+=bqA(50,60,50,290)+bqA(670,290,670,60);
+ h+=bqT(360,330,"Tracejado = pontes de H · A=T (2) · G≡C (3) · fitas antiparalelas","fg-s");
+ return bqSvg(720,345,"Dupla fita de DNA antiparalela",h);
+};
+FIG.bq_tm=function(){
+ return bqSvg(720,300,"Curva de desnaturação do DNA",
+ '<path class="fg-arrow" d="M80 250 V40"/><path class="fg-arrow" d="M80 250 H660"/>'+
+ bqT(90,34,"Absorção de luz a 260 nm","fg-t","start")+bqT(640,276,"Temperatura","fg-t","end")+
+ '<path d="M82 220 H250 C310 220 310 80 370 80 H650" fill="none" stroke="var(--accent)" stroke-width="3"/>'+
+ '<path d="M82 220 H390 C450 220 450 80 510 80 H650" fill="none" stroke="var(--hi)" stroke-width="3" stroke-dasharray="8 5"/>'+
+ '<path class="fg-line" d="M310 150 V250 M450 150 V250" stroke-dasharray="3 3"/>'+
+ bqT(310,268,"Tm (rico em A-T)","fg-s")+bqT(450,268,"Tm (rico em G-C)","fg-s")+
+ bqT(380,68,"rico em A-T","fg-t","start")+bqT(520,68,"rico em G-C","fg-t","start")+
+ bqT(100,208,"fita dupla (bases empilhadas)","fg-s","start")+bqT(640,104,"fitas separadas","fg-s","end"));
+};
+
+TRILHA.bq_nuc=[
+ {id:"bq_nuc_1",t:"Do que é feito o DNA",d:"As três peças do nucleotídeo, purinas e pirimidinas, ribose e desoxirribose",b:[
+  {t:"A ideia geral",b:[
+   ["p","O DNA e o RNA guardam e transmitem a informação genética: a “receita” que a célula usa para fabricar proteínas. Os dois são chamados de **ácidos nucleicos** porque foram descobertos no núcleo e porque se comportam como ácidos (logo veremos por quê)."],
+   ["p","Os ácidos nucleicos são **polímeros**: moléculas longas formadas por peças pequenas repetidas, como um colar feito de contas. Cada conta é um **monômero**, e no DNA e no RNA essa conta é o **nucleotídeo**."],
+   ["key","Ácido nucleico = polímero. Nucleotídeo = monômero (a conta do colar)."]]},
+  {t:"As três peças de todo nucleotídeo",b:[
+   ["fig","bq_nucleotideo","As três peças do nucleotídeo e a diferença entre nucleosídeo e nucleotídeo."],
+   ["ol",["**Base nitrogenada:** anel rico em nitrogênio. Esse nitrogênio consegue captar H⁺, e quem capta H⁺ é chamado de base. É a parte que muda de um nucleotídeo para outro: são as “letras” da receita.","**Pentose:** açúcar de 5 carbonos, fechado em anel.","**Fosfato:** grupo com fósforo e oxigênios que libera H⁺ com facilidade e fica com carga negativa. É por causa dele que o DNA é um **ácido** e tem carga negativa."]],
+   ["chk","Qual peça dá ao DNA o caráter ácido?",["O fosfato","A base nitrogenada","A pentose","A ligação glicosídica"],0]]},
+  {t:"As bases: duas famílias",b:[
+   ["fig","bq_bases","Purinas têm anel duplo; pirimidinas têm anel simples."],
+   ["ul",["**Purinas** (anel duplo): **adenina (A)** e **guanina (G)**.","**Pirimidinas** (anel simples): **citosina (C)**, **timina (T)** e **uracila (U)**.","O **DNA** usa A, G, C e **T**. O **RNA** usa A, G, C e **U**: a uracila ocupa o lugar da timina."]],
+   ["mn","“PURo AGora”: PURinas são A e G. Todo o resto é pirimidina."]]},
+  {t:"As pentoses e a numeração com linha",b:[
+   ["p","Os carbonos do açúcar são numerados de 1 a 5 com uma linha (1′, 2′, 3′, 4′, 5′, lê-se “um linha”). A linha só existe para não confundir com a numeração dos átomos da base."],
+   ["ul",["**Ribose** (RNA): tem um **–OH no carbono 2′**.","**Desoxirribose** (DNA): no carbono 2′ há só um H. “Desoxi” = sem um oxigênio.","Daí os nomes: ácido **ribo**nucleico (RNA) e ácido **desoxirribo**nucleico (DNA)."]],
+   ["chk","O que diferencia a ribose da desoxirribose?",["O –OH no carbono 2′","O número de carbonos","A presença de fosfato","O tipo de base ligada"],0]]},
+  {t:"Como as peças se encaixam e como se chamam",b:[
+   ["ul",["A base se prende ao **carbono 1′** pela ligação **N-β-glicosídica** (é um nitrogênio da base que se liga ao açúcar).","O fosfato se prende ao **carbono 5′**."]],
+   ["key","**Nucleosídeo** = base + açúcar (sem fosfato). **Nucleotídeo** = base + açúcar + fosfato."],
+   ["mn","Nucleo**T**ídeo: “**T**em fosfato”. Nucleo**S**ídeo: “**S**em fosfato”."],
+   ["tbl",[["Base","Nucleosídeo","Nucleotídeo (1 fosfato)"],["Adenina","Adenosina","AMP"],["Guanina","Guanosina","GMP"],["Citosina","Citidina","CMP"],["Uracila","Uridina","UMP"],["Timina","Timidina","TMP (dTMP)"]]],
+   ["p","MP = monofosfato; DP = difosfato; TP = trifosfato. O **ATP** é a adenosina com três fosfatos: a moeda de energia da célula também é um nucleotídeo. Quando o açúcar é a desoxirribose, acrescenta-se um **d**: dAMP, dATP, dGMP."],
+   ["clin","Pegadinha frequente: uma molécula com purina e **desoxirribose** é dAMP ou dGMP, não AMP ou GMP. O “d” muda a resposta."]]}
+ ],
+ disc:[
+  {q:"Explique a diferença entre nucleosídeo e nucleotídeo e dê um exemplo de cada.",r:"O nucleosídeo é formado por base nitrogenada + pentose, sem fosfato (ex.: adenosina, citidina). O nucleotídeo é o nucleosídeo com um ou mais fosfatos esterificados no carbono 5′ (ex.: AMP, ATP, dGMP). O nucleotídeo é o monômero dos ácidos nucleicos.",pts:["Nucleosídeo = base + pentose","Nucleotídeo = base + pentose + fosfato","Fosfato ligado ao carbono 5′","Exemplo correto de cada (ex.: adenosina e AMP)"]},
+  {q:"Uma molécula tem anel duplo, desoxirribose e um fosfato. Que bases ela pode ter, de qual ácido nucleico ela é e qual o nome dela?",r:"Anel duplo = purina, então a base é adenina ou guanina. Desoxirribose indica DNA. Com um fosfato, o nome é dAMP (desoxiadenosina monofosfato) ou dGMP (desoxiguanosina monofosfato).",pts:["Anel duplo = purina (A ou G)","Desoxirribose = DNA","Nome com “d”: dAMP ou dGMP"]}
+ ]},
+ {id:"bq_nuc_2",t:"Da conta ao colar: fita e dupla hélice",d:"Ligação fosfodiéster, pontas 5′ e 3′, pareamento, Chargaff e empilhamento",b:[
+  {t:"A ligação fosfodiéster",b:[
+   ["p","Para formar a fita, o fosfato preso ao carbono 5′ de um nucleotídeo se liga ao **carbono 3′** do nucleotídeo seguinte. A ponte fica assim: açúcar (3′) — **fosfato** — (5′) açúcar. Como o fosfato faz duas ligações do tipo éster, uma com cada açúcar, ela se chama **ligação fosfodiéster**."],
+   ["ul",["O **esqueleto** da fita é sempre igual: açúcar–fosfato–açúcar–fosfato, com carga negativa.","As **bases** ficam para o lado, como os dentes de um pente. A **sequência das bases** é a informação."]]]},
+  {t:"Toda fita tem direção",b:[
+   ["ul",["Numa ponta sobra o **fosfato do carbono 5′**: é a **ponta 5′**.","Na outra sobra o **–OH do carbono 3′**: é a **ponta 3′**.","A sequência é sempre escrita e lida de **5′ para 3′**: 5′-ATGC-3′ e 5′-CGTA-3′ são moléculas diferentes."]],
+   ["key","Um nucleotídeo novo só entra na ponta que tem o **3′-OH livre**. É ele que ataca o fosfato do nucleotídeo que chega."],
+   ["chk","Em que ponta a fita cresce?",["Na ponta com 3′-OH livre","Na ponta com fosfato 5′ livre","Nas duas pontas igualmente","No meio da fita"],0]]},
+  {t:"Duas fitas formam a dupla hélice",b:[
+   ["fig","bq_fita","Pares de bases complementares entre duas fitas antiparalelas."],
+   ["p","O DNA tem **duas fitas** enroladas como uma escada em espiral: os corrimãos são os esqueletos de açúcar e fosfato (por fora) e os degraus são os **pares de bases** (por dentro)."],
+   ["p","**Ponte de hidrogênio** é uma atração fraca entre um H ligado a N ou O e outro N ou O próximo. Funciona como velcro: cada ponte é fraca, mas milhares delas juntas seguram bem."],
+   ["ul",["**A pareia com T** por **2** pontes de H.","**G pareia com C** por **3** pontes de H.","Cada degrau tem **1 purina + 1 pirimidina**, então todos têm a mesma largura e a hélice fica regular.","As fitas são **antiparalelas**: uma corre de 5′→3′ e a outra de 3′→5′."]],
+   ["mn","“G-C tem 3, A-T tem 2.”"]]},
+  {t:"Regra de Chargaff",b:[
+   ["p","Como cada A tem um T do outro lado e cada G tem um C, no DNA de dupla fita **A = T** e **G = C**. Logo, purinas = pirimidinas."],
+   ["p","Exemplo: se A = 20%, então T = 20%. Sobram 60% para G + C, ou seja, G = 30% e C = 30%."],
+   ["chk","Num DNA dupla fita com 30% de guanina, quanto há de timina?",["20%","30%","40%","70%"],0]]},
+  {t:"O que estabiliza a hélice de verdade",b:[
+   ["p","As bases são achatadas e ficam **empilhadas** como moedas numa pilha. Essa proximidade gera atrações (hidrofóbicas e de van der Waals) chamadas de **empilhamento de bases**, que são o **principal fator de estabilidade** da dupla hélice. As pontes de H dão sobretudo a **especificidade**, isto é, quem pareia com quem."],
+   ["ul",["Forma B (a mais comum): gira para a **direita**, cerca de 10,5 pares de bases por volta, com um **sulco maior** e um **sulco menor** por onde proteínas “leem” a sequência.","Forma A: mais compacta, aparece em meio desidratado e em híbridos RNA–DNA. Forma Z: gira para a esquerda."]],
+   ["p","O **RNA** geralmente tem uma fita só, que se dobra e pareia trechos de si mesma (A–U e G–C), formando grampos. Tipos principais: **mRNA** (leva a receita), **tRNA** (traz os aminoácidos) e **rRNA** (forma o ribossomo; é o mais abundante)."]]}
+ ],
+ disc:[
+  {q:"Escreva a fita complementar de 5′-AATGC-3′ no sentido 5′→3′ e explique o raciocínio.",r:"A complementar base a base é TTACG, mas ela corre em sentido oposto (3′-TTACG-5′). Reescrita de 5′ para 3′, fica 5′-GCATT-3′.",pts:["Pareamento A–T e G–C","Fitas antiparalelas","Inverter a ordem para escrever 5′→3′: GCATT"]},
+  {q:"Por que um DNA rico em G-C precisa de mais calor para separar as fitas do que um DNA rico em A-T?",r:"Por dois motivos: os pares G-C têm 3 pontes de hidrogênio, contra 2 dos pares A-T, e os pares G-C fazem interações de empilhamento mais fortes com os vizinhos. As duas coisas exigem mais energia para separar as fitas, então a Tm é mais alta.",pts:["3 pontes de H em G-C contra 2 em A-T","Empilhamento mais forte nos pares G-C","Conclusão: Tm mais alta"]}
+ ]},
+ {id:"bq_nuc_3",t:"Química do DNA e outras funções",d:"Desnaturação, Tm, fragilidade do RNA, danos ao DNA e funções extras dos nucleotídeos",b:[
+  {t:"Desnaturação: abrir o zíper",b:[
+   ["p","Calor ou pH extremo desfazem as pontes de H e o empilhamento, e as fitas **se separam**: é a **desnaturação**. As ligações fosfodiéster **não quebram**; cada fita continua inteira."],
+   ["fig","bq_tm","A absorção a 260 nm sobe quando as fitas se separam; a Tm é maior no DNA rico em G-C."],
+   ["ul",["As bases absorvem luz UV a **260 nm**. Empilhadas, uma “esconde” a outra e a absorção é menor. Separadas, absorvem **mais**: é o **efeito hipercrômico**.","**Tm** (temperatura de fusão) é a temperatura em que metade do DNA está desnaturado. Mais G-C → Tm mais alta.","Esfriando devagar, as fitas complementares se reencontram: é a **renaturação (anelamento)**, base da **PCR** e dos testes de **hibridização**."]],
+   ["chk","O efeito hipercrômico é:",["O aumento da absorção a 260 nm quando as fitas se separam","A queda da absorção na desnaturação","O aumento da Tm","A cor do DNA ao microscópio"],0]]},
+  {t:"Por que o RNA é mais frágil",b:[
+   ["p","Em meio **alcalino**, o –OH do carbono 2′ da ribose ataca o fosfato vizinho e **quebra a fita** de RNA. A desoxirribose não tem esse –OH, então o DNA resiste. Essa estabilidade faz do DNA o arquivo permanente e do RNA uma cópia de trabalho."]]},
+  {t:"Danos ao DNA",b:[
+   ["ul",["**Desaminação:** a citosina perde o grupo amino e **vira uracila**. Acontece espontaneamente muitas vezes por dia em cada célula.","**Depurinação:** a ligação N-glicosídica de uma purina se rompe e a base se solta, deixando um ponto vazio.","**Luz UV:** une duas pirimidinas vizinhas da mesma fita (sobretudo duas timinas), formando um **dímero** que distorce a hélice.","**Agentes químicos:** ácido nitroso desamina bases; **agentes alquilantes** adicionam grupos às bases (vários quimioterápicos agem assim)."]],
+   ["key","Por que o DNA usa timina e não uracila? Como a citosina danificada vira uracila, qualquer U encontrada no DNA é reconhecida como erro e reparada. Se U fosse normal no DNA, a célula não teria como distinguir."],
+   ["clin","**Xeroderma pigmentoso:** falha no reparo dos dímeros causados pelo UV. Sensibilidade extrema ao sol e câncer de pele muito cedo."]]},
+  {t:"A regra do 3′-OH vira remédio",b:[
+   ["p","**Aciclovir** (herpes) e **zidovudina/AZT** (HIV) imitam nucleotídeos, mas **não têm 3′-OH**. A polimerase do vírus os coloca na fita e, a partir dali, nenhum nucleotídeo novo consegue entrar: são **terminadores de cadeia**."],
+   ["chk","Por que o aciclovir para a replicação viral?",["Falta o 3′-OH para a próxima ligação fosfodiéster","Forma dímeros de timina","Desamina a citosina","Rompe as pontes de H"],0]]},
+  {t:"Nucleotídeos fazem mais que DNA",b:[
+   ["ul",["**Energia:** a energia do ATP fica nas ligações entre os fosfatos (fosfoanidrido). ATP → ADP + Pi libera energia para o trabalho celular.","**Coenzimas:** NAD⁺, FAD e coenzima A contêm adenosina.","**Mensageiros:** AMPc e GMPc são **segundos mensageiros**. O glucagon chega à célula, ela produz AMPc, e o AMPc avisa o interior da célula.","**Carregadores:** UDP-glicose é a glicose “ativada” para fazer glicogênio; CDP-diacilglicerol entra na síntese de fosfolipídios."]]]}
+ ],
+ disc:[
+  {q:"Explique por que o aciclovir interrompe a replicação do vírus do herpes, usando a ideia do 3′-OH.",r:"A fita cresce porque o 3′-OH do último nucleotídeo ataca o fosfato do próximo, formando a ligação fosfodiéster. O aciclovir é incorporado pela polimerase viral como se fosse um nucleotídeo, mas não tem 3′-OH. Sem esse grupo, nenhum nucleotídeo novo pode ser adicionado e a cadeia termina.",pts:["Crescimento depende do 3′-OH livre","Aciclovir é incorporado como falso nucleotídeo","Não tem 3′-OH → terminação da cadeia"]},
+  {q:"Por que o DNA usa timina em vez de uracila?",r:"A citosina sofre desaminação espontânea e vira uracila. Se a uracila fosse uma base normal do DNA, a célula não distinguiria uma U legítima de uma C danificada. Usando timina, toda uracila no DNA é sinal de dano e é removida pelo reparo, preservando a informação.",pts:["Desaminação da citosina gera uracila","Com T no DNA, toda U é erro","Isso permite o reparo correto"]}
+ ]}
+];
+
+/* ---------- Questões do módulo 1 (aulas e banco) ---------- */
+BQ("bq_nuc","bq_nuc_1",L(mc("bq_nuc",1,"Quais são as três peças de todo nucleotídeo?",["Base nitrogenada, pentose e fosfato","Aminoácido, açúcar e fosfato","Base nitrogenada, glicose e lipídio","Pentose, proteína e fosfato"],"Base (a letra), pentose (açúcar de 5 carbonos) e fosfato (carga negativa)."),"Todo nucleotídeo tem uma base nitrogenada presa ao carbono 1′ de uma pentose, que carrega um ou mais fosfatos no carbono 5′. Glicose (6 carbonos) e aminoácidos não fazem parte.","Análogos de nucleotídeos usados como antivirais imitam justamente essas três peças."));
+BQ("bq_nuc","bq_nuc_1",L(mc("bq_nuc",1,"Quais bases são purinas?",["Adenina e guanina","Citosina e timina","Uracila e citosina","Adenina e timina"],"PURo AGora: purinas são A e G (anel duplo)."),"Purinas têm anel duplo (hexágono fundido a pentágono). Citosina, timina e uracila têm anel simples e são pirimidinas.","O ácido úrico, ligado à gota, vem da degradação das purinas, não das pirimidinas."));
+BQ("bq_nuc","bq_nuc_1",L(mc("bq_nuc",1,"A adenosina é:",["Um nucleosídeo: adenina + ribose, sem fosfato","Um nucleotídeo, porque tem adenina","Uma base nitrogenada","Um polímero"],"Nomes terminados em -osina ou -idina são nucleosídeos."),"Adenosina = adenina + ribose. Ao receber um fosfato no carbono 5′, vira AMP, que é nucleotídeo.","A adenosina é usada como fármaco antiarrítmico, e a adenosina-desaminase é a enzima ligada a uma imunodeficiência grave."));
+BQ("bq_nuc","bq_nuc_1",L(mc("bq_nuc",1,"Por que os ácidos nucleicos são ácidos?",["Os fosfatos liberam H⁺ e ficam negativos","As bases nitrogenadas liberam H⁺","A pentose é ácida","Ficam no núcleo, que é ácido"],"Quem libera H⁺ é ácido; o fosfato faz isso."),"Em pH fisiológico, cada fosfato do esqueleto está ionizado (negativo). As bases fazem o contrário: captam H⁺.","As cargas negativas permitem que o DNA se enrole em proteínas positivas (histonas)."));
+BQ("bq_nuc","bq_nuc_1",L(mc("bq_nuc",2,"Uma molécula tem anel duplo, desoxirribose e um fosfato. Ela é:",["dAMP ou dGMP","AMP ou GMP","dCMP ou dTMP","Adenosina ou guanosina"],"Anel duplo = purina; desoxirribose = d; um fosfato = MP."),"AMP e GMP têm ribose. Com desoxirribose o nome leva “d”. dCMP e dTMP são pirimidinas, e adenosina e guanosina não têm fosfato.","Pegadinha frequente em prova: o prefixo d indica o açúcar do DNA."));
+BQ("bq_nuc","bq_nuc_1",L(vf("bq_nuc",1,"Julgue as afirmativas sobre nucleotídeos.",[["O RNA contém uracila no lugar da timina.",true],["A base se liga ao carbono 5′ da pentose.",false],["A desoxirribose não tem –OH no carbono 2′.",true],["O ATP é um nucleotídeo.",true]],"A base se liga ao carbono 1′; o fosfato é que fica no 5′."),"Ligação N-β-glicosídica: C1′ do açúcar com N9 (purinas) ou N1 (pirimidinas). O ATP é adenosina + 3 fosfatos.","Saber onde fica cada grupo ajuda a entender como os fármacos análogos funcionam."));
+BQ("bq_nuc","",as("bq_nuc",1,"Associe a base ao seu nucleosídeo.",[["Adenina","Adenosina"],["Guanina","Guanosina"],["Citosina","Citidina"],["Uracila","Uridina"],["Timina","Timidina"]],"Purinas terminam em -osina; pirimidinas em -idina."));
+
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",1,"A ligação fosfodiéster une:",["O carbono 3′ de um açúcar ao carbono 5′ do seguinte, por meio de um fosfato","Duas bases de fitas opostas","A base ao carbono 1′","Dois fosfatos entre si"],"Açúcar (3′) — fosfato — (5′) açúcar."),"Bases de fitas opostas se unem por pontes de H; base e açúcar, pela ligação N-glicosídica.","Nucleases são enzimas que hidrolisam ligações fosfodiéster; algumas são usadas em laboratório para cortar DNA."));
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",2,"Se uma fita é 5′-ATGC-3′, a complementar escrita de 5′ para 3′ é:",["5′-GCAT-3′","5′-TACG-3′","5′-ATGC-3′","5′-CGTA-3′"],"A complementar é 3′-TACG-5′; lida de 5′ para 3′, GCAT."),"Duas regras juntas: pareamento (A–T, G–C) e antiparalelia. Quem esquece a segunda marca TACG.","É assim que se desenham primers de PCR."));
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",2,"Num DNA dupla fita com 30% de guanina, quanto há de timina?",["20%","30%","40%","70%"],"G = C = 30% → A + T = 40% → T = 20%."),"Chargaff: A = T e G = C em DNA de dupla fita. Some G e C, subtraia de 100% e divida por 2.","A regra só vale para dupla fita; vírus de fita simples não a seguem."));
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",3,"O principal fator que estabiliza a dupla hélice é:",["O empilhamento das bases","As pontes de H","A repulsão entre fosfatos","As ligações N-glicosídicas"],"As pontes de H dão especificidade; o empilhamento dá a maior estabilidade."),"Bases achatadas e empilhadas fazem interações hidrofóbicas e de van der Waals que somam mais energia que as pontes de H. Os fosfatos negativos, ao contrário, se repelem.","Agentes intercalantes (alguns quimioterápicos) se encaixam entre bases empilhadas e deformam a hélice."));
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",2,"Por que todo par de bases tem 1 purina + 1 pirimidina?",["Para que todos os degraus tenham a mesma largura","Porque purinas não fazem pontes de H","Porque pirimidinas têm fosfato","Por acaso"],"Duas purinas seriam largas demais; duas pirimidinas, estreitas demais."),"A largura constante mantém a distância entre os esqueletos ao longo de toda a hélice.","Pareamentos errados distorcem a hélice e são detectados pelo reparo de mal pareamento."));
+BQ("bq_nuc","bq_nuc_2",L(mc("bq_nuc",1,"Um nucleotídeo novo só pode ser adicionado na ponta que tem:",["–OH livre no carbono 3′","Fosfato livre no carbono 5′","Base livre","–OH no carbono 2′"],"O 3′-OH ataca o fosfato do nucleotídeo que chega."),"Por isso a síntese de DNA e RNA ocorre sempre no sentido 5′→3′.","Antivirais sem 3′-OH funcionam como terminadores de cadeia."));
+BQ("bq_nuc","",gp("bq_nuc",1,"No DNA, a guanina pareia com a ____ por três pontes de hidrogênio.",["citosina","c"],"G≡C (3 pontes); A=T (2 pontes)."));
+BQ("bq_nuc","",ar("bq_nuc",3,"Num DNA de dupla fita, a quantidade de purinas é igual à de pirimidinas.","Cada par de bases da dupla hélice é formado por uma purina e uma pirimidina.",0,"As duas são verdadeiras e a razão explica a asserção: é o pareamento que gera a regra de Chargaff."));
+
+BQ("bq_nuc","bq_nuc_3",L(mc("bq_nuc",1,"Na desnaturação do DNA pelo calor, o que se rompe?",["Pontes de H e empilhamento entre as bases","Ligações fosfodiéster","Ligações N-glicosídicas","Os anéis das bases"],"Só o zíper abre; cada fita continua inteira."),"Como as fitas continuam intactas, elas podem renaturar ao esfriar: base da PCR.","Na PCR, a etapa de 94–95 °C é justamente a desnaturação."));
+BQ("bq_nuc","bq_nuc_3",L(mc("bq_nuc",1,"O efeito hipercrômico é:",["O aumento da absorção a 260 nm quando as fitas se separam","A queda da absorção na desnaturação","O aumento da Tm em DNA rico em G-C","A cor do DNA corado"],"Hiper = mais absorção."),"Bases empilhadas absorvem menos UV; desempilhadas, absorvem mais. Acompanhar a absorção a 260 nm mostra a desnaturação acontecendo.","A absorção a 260 nm também é usada para medir a quantidade de DNA numa amostra."));
+BQ("bq_nuc","bq_nuc_3",L(mc("bq_nuc",2,"Por que o RNA é hidrolisado em meio alcalino e o DNA não?",["O –OH do carbono 2′ da ribose ataca o fosfato vizinho","O RNA tem uracila","O RNA não tem fosfato","O RNA é fita simples"],"A desoxirribose não tem o 2′-OH."),"Em pH alcalino, o 2′-OH ataca o fósforo da ligação ao lado e forma um intermediário cíclico que quebra a fita.","A maior estabilidade do DNA explica por que ele é o arquivo genético."));
+BQ("bq_nuc","bq_nuc_3",L(mc("bq_nuc",2,"Qual a vantagem de o DNA usar timina em vez de uracila?",["Toda U no DNA pode ser reconhecida como dano (citosina desaminada) e reparada","A timina faz 3 pontes de H com a adenina","A uracila não absorve UV","A timina é uma purina"],"Citosina desaminada vira uracila."),"Se U fosse normal no DNA, uma C danificada seria indistinguível de uma U legítima.","Falhas no reparo aumentam a taxa de mutações e o risco de câncer."));
+BQ("bq_nuc","bq_nuc_3",L(cs("bq_nuc",2,"Menino de 8 anos com sardas excessivas, queimaduras ao mínimo sol e um carcinoma de pele já retirado. O defeito mais provável está no reparo de:",["Dímeros de pirimidina causados pelo UV","Ligações fosfodiéster","Pontes de H","Desaminação de adenina"],"Xeroderma pigmentoso."),"O UV une pirimidinas vizinhas (dímeros). Sem o reparo por excisão de nucleotídeos, as lesões se acumulam e geram mutações na pele.","Conduta: fotoproteção rigorosa e acompanhamento dermatológico frequente."));
+BQ("bq_nuc","bq_nuc_3",L(mc("bq_nuc",1,"Qual alternativa NÃO é função de nucleotídeos?",["Componente principal das membranas","Moeda de energia (ATP)","Segundo mensageiro (AMPc)","Parte de coenzimas (NAD⁺, FAD, CoA)"],"Membranas são feitas principalmente de fosfolipídios."),"ATP, AMPc e coenzimas com adenosina são funções reais dos nucleotídeos.","Muitos hormônios agem por AMPc; ele é o elo com a aula de integração metabólica."));
+BQ("bq_nuc","",od("bq_nuc",2,"Ordene o que acontece quando o DNA é aquecido e depois resfriado devagar.",["Bases empilhadas na dupla hélice","Aquecimento rompe pontes de H e empilhamento","Absorção a 260 nm aumenta (hipercromia)","Fitas separadas","Resfriamento lento","Fitas complementares se reencontram (anelamento)"],"Desnaturação seguida de renaturação: a lógica da PCR."));
+RESUMO.bq_nuc={pts:["Nucleotídeo = base nitrogenada + pentose + fosfato; nucleosídeo não tem fosfato.","Purinas (anel duplo): A e G. Pirimidinas (anel simples): C, T (DNA) e U (RNA).","Ribose tem 2′-OH (RNA); desoxirribose não tem (DNA).","Base no carbono 1′ (ligação N-β-glicosídica); fosfato no 5′.","Ligação fosfodiéster 3′→5′; sequência lida de 5′ para 3′; crescimento pelo 3′-OH.","Dupla hélice antiparalela; A=T (2 pontes de H), G≡C (3); Chargaff: A=T, G=C.","Empilhamento das bases é o maior fator de estabilidade; pontes de H dão especificidade.","Desnaturação: hipercromia a 260 nm; Tm maior com mais G-C; renaturação é a base da PCR.","RNA é hidrolisado em meio alcalino por causa do 2′-OH.","Nucleotídeos também são energia (ATP), coenzimas (NAD, FAD, CoA), mensageiros (AMPc) e carregadores (UDP-glicose)."],clin:["Aciclovir e AZT: análogos sem 3′-OH, terminadores de cadeia.","Xeroderma pigmentoso: falha no reparo de dímeros de pirimidina causados pelo UV.","Desaminação da citosina gera uracila; por isso o DNA usa timina.","Agentes alquilantes e intercalantes danificam o DNA de células tumorais."]};
+
+/* =========================================================
+   MÓDULO 2 — METABOLISMO DOS NUCLEOTÍDEOS
+   ========================================================= */
+FIG.bq_vias=function(){
+ return bqSvg(720,330,"Vias de novo e de salvamento",
+ fbox(20,20,220,56,"Ingredientes simples","fg-acc","aminoácidos, CO₂, folato")+fbox(280,20,160,56,"PRPP","fg-hi","ribose ativada")+fbox(480,20,220,56,"Bases livres","fg-box","recicladas da degradação")+
+ bqA(130,76,130,146)+bqA(590,76,590,146)+'<path class="fg-line" d="M360 76 V110 H240 M360 110 H480"/>'+bqA(240,110,240,146)+bqA(480,110,480,146)+
+ fbox(40,150,260,56,"Via de novo","fg-acc","monta do zero · gasta muito ATP")+fbox(420,150,260,56,"Via de salvamento","fg-box","base + PRPP · barata")+
+ bqA(170,206,330,262)+bqA(550,206,390,262)+
+ fbox(260,262,200,52,"Nucleotídeos","fg-hi","ATP, GTP, dNTPs…"));
+};
+FIG.bq_prpp=function(){
+ return bqSvg(720,300,"PRPP: ribose-5-fosfato ativada",
+ '<circle cx="80" cy="110" r="28" class="fg-hi"/>'+bqT(80,116,"P","fg-b")+bqT(80,160,"fosfato no C5′","fg-s")+
+ '<path class="fg-line" d="M108 110 H170 L200 145"/>'+
+ '<polygon points="270,82 338,128 312,200 228,200 202,128" class="fg-acc"/>'+bqT(268,148,"Ribose","fg-b")+bqT(326,136,"1′","fg-s")+
+ '<path class="fg-line" d="M338 128 H390"/>'+'<circle cx="412" cy="128" r="22" class="fg-hi"/>'+bqT(412,133,"P","fg-b")+'<path class="fg-line" d="M434 128 H452"/>'+'<circle cx="474" cy="128" r="22" class="fg-hi"/>'+bqT(474,133,"P","fg-b")+
+ bqT(443,90,"pirofosfato (PP) no C1′","fg-t")+
+ '<path class="fg-arrow" d="M520 128 H600"/>'+bqT(560,118,"sai como PPi","fg-s")+bqT(650,120,"PPi → 2 Pi","fg-b")+bqT(650,138,"pirofosfatase","fg-s")+bqT(650,154,"(irreversível)","fg-s")+
+ fbox(250,240,220,44,"Base ou N entra no C1′","fg-box")+bqA(330,240,322,206)+
+ bqT(80,250,"Ribose-5-P + ATP","fg-t")+bqT(80,268,"→ PRPP + AMP","fg-t")+bqT(80,286,"(PRPP-sintetase)","fg-s"));
+};
+FIG.bq_purinas=function(){
+ var h='';
+ h+=fbox(250,10,220,44,"PRPP","fg-hi");
+ h+=bqA(360,54,360,84)+bqT(372,74,"glutamina-PRPP-amidotransferase (passo comprometido)","fg-s","start");
+ h+=fbox(230,86,260,44,"5-fosforribosilamina","fg-box");
+ h+=bqA(360,130,360,160)+bqT(372,150,"anel montado sobre a ribose (gasta ATP)","fg-s","start");
+ h+=fbox(260,162,200,48,"IMP (inosinato)","fg-acc","primeira purina completa");
+ h+='<path class="fg-line" d="M330 210 V230 H170"/>'+bqA(170,230,170,262)+'<path class="fg-line" d="M390 210 V230 H550"/>'+bqA(550,230,550,262);
+ h+=bqT(160,250,"+ aspartato · gasta GTP","fg-s","end")+bqT(560,250,"via XMP · NAD⁺ + glutamina · gasta ATP","fg-s","start");
+ h+=fbox(80,264,180,44,"AMP","fg-acc")+fbox(460,264,180,44,"GMP","fg-acc");
+ h+=bqT(360,330,"Freios: IMP, AMP e GMP inibem a amidotransferase · AMP freia o próprio ramo · GMP freia o dele","fg-s");
+ return bqSvg(720,345,"Síntese de novo das purinas",h);
+};
+FIG.bq_atomos=function(){
+ var h=bqHex(300,150,70,'fg-box')+'<polygon points="360.6,115 430,95 455,150 430,205 360.6,185" class="fg-box"/>';
+ var L=[[300,70,"N3 ← glutamina"],[230,110,"C2 ← formil-THF"],[230,190,"N1 ← aspartato"],[300,232,"C6 ← CO₂"],[405,150,"C4, C5, N7 ← glicina"],[455,92,"C8 ← formil-THF"],[455,212,"N9 ← glutamina"]];
+ L.forEach(function(l){h+='<circle cx="'+l[0]+'" cy="'+l[1]+'" r="5" fill="var(--accent)"/>'});
+ h+=bqT(300,56,"N3 ← glutamina","fg-t")+bqT(222,106,"C2 ← formil-THF","fg-t","end")+bqT(222,196,"N1 ← aspartato","fg-t","end")+bqT(300,256,"C6 ← CO₂","fg-t")+bqT(395,154,"C4, C5, N7","fg-s","end")+bqT(470,88,"C8 ← formil-THF","fg-t","start")+bqT(470,218,"N9 ← glutamina (liga à ribose)","fg-t","start")+bqT(560,154,"← glicina (C4, C5, N7)","fg-t","start");
+ return bqSvg(720,280,"Origem dos átomos do anel de purina",h);
+};
+FIG.bq_pirimidinas=function(){
+ var h='';
+ h+=fbox(20,14,200,48,"Glutamina + CO₂","fg-box","+ 2 ATP")+bqA(220,38,268,38);
+ h+=fbox(270,14,200,48,"Carbamoil-fosfato","fg-acc","CPS II (citosol)");
+ h+=bqA(470,38,520,38)+fbox(522,14,180,48,"+ Aspartato","fg-box","ATCase");
+ h+='<path class="fg-line" d="M612 62 V86 H370"/>'+bqA(370,86,370,104);
+ h+=fbox(250,106,240,44,"Carbamoil-aspartato","fg-box")+bqA(370,150,370,172)+bqT(382,166,"fecha o anel","fg-s","start");
+ h+=fbox(250,174,240,44,"Di-hidro-orotato → orotato","fg-acc")+bqA(370,218,370,240)+bqT(382,234,"+ PRPP (só agora!)","fg-s","start");
+ h+=fbox(250,242,240,44,"OMP → UMP","fg-acc","UMP-sintase")+bqA(370,286,370,306);
+ h+=fbox(250,308,240,44,"UTP → CTP","fg-hi","CTP-sintetase (glutamina)");
+ h+=bqT(40,140,"CAD = CPS II + ATCase","fg-t","start")+bqT(40,156,"+ di-hidro-orotase","fg-t","start")+bqT(40,172,"numa só proteína","fg-s","start");
+ return bqSvg(720,365,"Síntese de novo das pirimidinas",h);
+};
+FIG.bq_dntp=function(){
+ var h='';
+ h+=fbox(20,20,200,48,"NDP (ADP, GDP…)","fg-box")+bqA(220,44,300,44)+bqT(260,34,"RNR","fg-b");
+ h+=fbox(300,20,200,48,"dNDP","fg-acc")+bqA(500,44,560,44)+fbox(560,20,140,48,"dNTP → DNA","fg-hi");
+ h+=bqT(260,90,"elétrons: NADPH → tiorredoxina","fg-s")+bqT(260,106,"ATP liga · dATP desliga","fg-s");
+ h+=fbox(40,150,160,48,"dUMP","fg-box")+bqA(200,174,300,174)+bqT(250,164,"timidilato-sintase","fg-s");
+ h+=fbox(300,150,160,48,"dTMP","fg-acc");
+ h+=fbox(520,140,180,40,"metileno-THF","fg-hi")+fbox(520,250,180,40,"DHF","fg-box")+fbox(520,330,180,40,"THF","fg-box");
+ h+='<path class="fg-arrow" d="M560 180 Q470 215 560 250"/>'+bqT(470,222,"doa o C","fg-s");
+ h+=bqA(610,290,610,328)+bqT(622,312,"DHF-redutase + NADPH","fg-s","start");
+ h+='<path class="fg-arrow" d="M700 350 Q718 260 700 160"/>'+bqT(700,382,"serina doa o C de volta","fg-s","end");
+ h+=bqT(250,240,"5-FU (FdUMP) bloqueia aqui","fg-t")+'<path class="fg-line" d="M250 228 V200"/>';
+ h+=bqT(440,312,"metotrexato bloqueia","fg-t","end")+'<path class="fg-line" d="M444 308 H516"/>';
+ return bqSvg(720,395,"Desoxirribonucleotídeos e ciclo do folato",h);
+};
+FIG.bq_degrad=function(){
+ var h='';
+ h+=fbox(20,14,140,40,"AMP","fg-acc")+fbox(560,14,140,40,"GMP","fg-acc");
+ h+=bqA(90,54,90,80)+bqT(102,72,"nucleotidase (−Pi)","fg-s","start")+bqA(630,54,630,80)+bqT(618,72,"nucleotidase (−Pi)","fg-s","end");
+ h+=fbox(20,82,140,40,"Adenosina","fg-box")+fbox(560,82,140,40,"Guanosina","fg-box");
+ h+=bqA(90,122,90,148)+bqT(102,140,"ADA (−NH₃)","fg-s","start");
+ h+=fbox(20,150,140,40,"Inosina","fg-box")+bqA(90,190,90,216)+bqT(102,208,"PNP (−ribose)","fg-s","start")+bqA(630,122,630,216)+bqT(618,170,"PNP (−ribose)","fg-s","end");
+ h+=fbox(20,218,140,40,"Hipoxantina","fg-box")+fbox(560,218,140,40,"Guanina","fg-box");
+ h+='<path class="fg-arrow" d="M160 238 Q250 238 290 270"/>'+bqT(160,272,"xantina-oxidase","fg-s","start")+'<path class="fg-arrow" d="M560 238 Q470 238 430 270"/>'+bqT(560,272,"guanina-desaminase","fg-s","end");
+ h+=fbox(280,272,160,40,"Xantina","fg-box")+bqA(360,312,360,338)+bqT(372,330,"xantina-oxidase","fg-s","start");
+ h+=fbox(260,340,200,44,"Ácido úrico","fg-hi","excretado na urina");
+ h+=bqT(360,406,"Alopurinol inibe a xantina-oxidase","fg-t");
+ return bqSvg(720,420,"Degradação das purinas até ácido úrico",h);
+};
+FIG.bq_alvos=function(){
+ var h='';
+ var R=[["Azasserina","amidotransferases (glutamina)","síntese de purinas e pirimidinas"],["Hidroxiureia","ribonucleotídeo-redutase","dNTPs para o DNA"],["5-fluoruracila","timidilato-sintase (FdUMP)","dTMP"],["Metotrexato","DHF-redutase humana","regenerar THF"],["Trimetoprima","DHF-redutase bacteriana","antibiótico"],["Alopurinol","xantina-oxidase","ácido úrico (gota)"]];
+ h+=bqT(20,22,"Fármaco","fg-b","start")+bqT(220,22,"Enzima-alvo","fg-b","start")+bqT(480,22,"O que deixa de ser feito","fg-b","start");
+ R.forEach(function(r,i){var y=36+i*46;h+='<rect x="10" y="'+y+'" width="700" height="38" rx="8" class="'+(i%2?'fg-box':'fg-acc')+'"/>'+bqT(22,y+24,r[0],"fg-b","start")+bqT(220,y+24,r[1],"fg-t","start")+bqT(480,y+24,r[2],"fg-t","start")});
+ return bqSvg(720,320,"Fármacos e seus alvos no metabolismo dos nucleotídeos",h);
+};
+
+TRILHA.bq_nucmet=[
+ {id:"bq_nm_1",t:"De onde vêm os nucleotídeos",d:"Via de novo × salvamento, ingredientes, folato e PRPP",b:[
+  {t:"O que é metabolismo",b:[
+   ["p","Metabolismo é o conjunto de reações químicas da célula. Cada reação é acelerada por uma **enzima** (proteína “operária”, com nome quase sempre terminado em **-ase**). Reações encadeadas, em que o produto de uma vira matéria-prima da próxima, formam uma **via metabólica**: de **síntese** (anabolismo, construir) ou de **degradação** (catabolismo, quebrar)."]]},
+  {t:"Por que fabricar o tempo todo",b:[
+   ["p","O estoque de nucleotídeos dentro da célula (fora o ATP) é minúsculo: algo como **1% ou menos** do necessário para copiar todo o DNA. Uma célula que vai se dividir precisa produzir nucleotídeos **enquanto replica**."],
+   ["clin","Células que se dividem muito (tumor, medula óssea, mucosa intestinal, folículo piloso) dependem dessas vias. Fármacos que bloqueiam a produção de nucleotídeos freiam o câncer e, como efeito colateral, causam anemia, feridas na boca e queda de cabelo."]]},
+  {t:"Dois caminhos: cozinhar do zero ou reaproveitar",b:[
+   ["fig","bq_vias","As duas vias usam PRPP e terminam em nucleotídeos."],
+   ["ul",["**Via de novo** (“do início”): monta o nucleotídeo a partir de moléculas simples. Dá mais trabalho e **gasta bastante ATP**.","**Via de salvamento**: reaproveita **bases livres** que sobram da degradação de DNA e RNA e só cola a ribose-fosfato nelas. É **barata**.","O **cérebro depende especialmente do salvamento**, o que explica uma doença neurológica grave que veremos adiante."]],
+   ["chk","Qual via é mais barata em energia?",["Salvamento","De novo","As duas gastam igual","Nenhuma gasta ATP"],0]]},
+  {t:"Os ingredientes da via de novo",b:[
+   ["ul",["**Glutamina:** principal doadora de nitrogênio (grupo amino).","**Aspartato** e **glicina** (a glicina só nas purinas).","**CO₂**.","**Folato** (vitamina B9) na forma de **tetra-hidrofolato (THF)**, um “caminhãozinho” que carrega **um átomo de carbono** de uma molécula para outra.","**Ribose-5-fosfato**, que vem da **via das pentoses-fosfato**, um desvio da glicose."]],
+   ["clin","Sem folato faltam carbonos para montar as bases. A medula não consegue fazer DNA para dividir as células, que crescem sem se dividir: **anemia megaloblástica**."]]},
+  {t:"PRPP: a ribose pronta para uso",b:[
+   ["fig","bq_prpp","O pirofosfato no carbono 1′ é uma etiqueta que sai quando a base entra."],
+   ["p","A **PRPP-sintetase** transfere os **dois últimos fosfatos do ATP, juntos**, para o carbono 1′ da ribose-5-fosfato. Como saem dois fosfatos de uma vez, o ATP vira **AMP** (e não ADP)."],
+   ["p","PRPP = **5-fosforribosil-1-pirofosfato**: um fosfato no C5′ e um **pirofosfato** (dois fosfatos grudados) no C1′. Quando uma base ou um nitrogênio se liga ao C1′, o pirofosfato sai como **PPi**, e a **pirofosfatase** o quebra em 2 Pi. Isso libera energia e torna a reação **irreversível**, como queimar a ponte depois de atravessar."],
+   ["key","O PRPP é usado nas três rotas: síntese de purinas, síntese de pirimidinas e salvamento."],
+   ["clin","Mais PRPP acelera a síntese de purinas. PRPP-sintetase hiperativa ou falha do salvamento (PRPP sobrando) levam a excesso de purinas, muito ácido úrico e **gota**."]]}
+ ],
+ disc:[
+  {q:"Use a analogia da cozinha para explicar por que a quimioterapia causa queda de cabelo e feridas na boca, mas pouco afeta os neurônios.",r:"A via de novo é “cozinhar do zero” e células que se dividem muito precisam dela o tempo todo, porque o estoque de nucleotídeos é mínimo. Folículo piloso e mucosa oral se dividem sem parar; ao bloquear a fabricação, essas células param e o tecido sofre. Neurônios adultos praticamente não se dividem, não precisam replicar DNA e por isso quase não são atingidos.",pts:["Estoque de nucleotídeos é mínimo","Células que se dividem dependem da produção contínua","Cabelo e mucosa se dividem muito","Neurônios quase não se dividem"]},
+  {q:"Por que o PRPP é chamado de ribose “ativada”? Qual o papel do pirofosfato que sai?",r:"Porque o pirofosfato no carbono 1′ é um bom grupo de saída: quando uma base ou um nitrogênio entra no C1′, o PPi sai com facilidade. Em seguida a pirofosfatase quebra o PPi em dois fosfatos, liberando energia e impedindo a volta da reação, que fica irreversível.",pts:["Pirofosfato no C1′ é bom grupo de saída","A base entra no C1′ e o PPi sai","Pirofosfatase quebra o PPi → reação irreversível"]}
+ ]},
+ {id:"bq_nm_2",t:"Montando as purinas",d:"Origem dos átomos, passo comprometido, IMP, AMP e GMP e regulação",b:[
+  {t:"A purina é construída em cima da ribose",b:[
+   ["p","Na via de novo das purinas, a base **nunca aparece solta**. O anel é montado **átomo por átomo sobre o PRPP**: a ribose-fosfato é o alicerce desde o primeiro passo."],
+   ["fig","bq_atomos","De onde vem cada átomo do anel de purina."],
+   ["mn","Doadores das purinas: **G**licina, **G**lutamina, **A**spartato, **C**O₂ e **F**olato (formil-THF)."]]},
+  {t:"O passo comprometido",b:[
+   ["p","A **glutamina-PRPP-amidotransferase** troca o pirofosfato do C1′ por um grupo amino da glutamina, formando a **5-fosforribosilamina**. É o **passo comprometido**: depois dele, o caminho só leva a purinas. Por isso é ali que fica o principal freio da via."],
+   ["fig","bq_purinas","Da PRPP ao IMP e a bifurcação para AMP e GMP."],
+   ["p","Em seguida entram a glicina, dois carbonos do formil-THF, outro nitrogênio da glutamina, o CO₂ e o aspartato, com gasto de ATP em vários passos. O primeiro nucleotídeo com purina completa é o **IMP (inosinato)**, cuja base é a hipoxantina."],
+   ["chk","Qual é o primeiro nucleotídeo com anel de purina completo?",["IMP","AMP","GMP","XMP"],0]]},
+  {t:"IMP vira AMP ou GMP",b:[
+   ["ul",["**IMP → AMP:** recebe o grupo amino do **aspartato**, gastando **GTP**.","**IMP → XMP → GMP:** oxidação pela IMP-desidrogenase (NAD⁺) e grupo amino da **glutamina**, gastando **ATP**."]],
+   ["key","Gasto cruzado: fazer AMP gasta GTP e fazer GMP gasta ATP. Se sobra ATP, ele estimula a produção de GMP, e vice-versa. Assim as duas purinas ficam equilibradas."]]},
+  {t:"Os freios da via",b:[
+   ["ul",["**IMP, AMP e GMP** inibem a amidotransferase (o passo comprometido). É a retroalimentação pelo produto final.","**AMP** freia o próprio ramo (adenilossuccinato-sintetase) e **GMP** freia o dele (IMP-desidrogenase).","Mais **PRPP** ativa a via."]],
+   ["chk","O que inibe a glutamina-PRPP-amidotransferase?",["IMP, AMP e GMP","CTP e UTP","Acetil-CoA","Insulina"],0]]}
+ ],
+ disc:[
+  {q:"Como o gasto cruzado de energia (GTP para fazer AMP, ATP para fazer GMP) impede que uma purina sobre e a outra falte?",r:"A síntese de AMP depende de GTP e a de GMP depende de ATP. Quando há muito ATP (adenina sobrando), ele alimenta a produção de GMP; quando há muito GTP, ele alimenta a de AMP. Somado a cada ramo ser inibido pelo próprio produto, o resultado é que o excesso de uma purina puxa a produção da outra, mantendo o equilíbrio.",pts:["AMP gasta GTP; GMP gasta ATP","Excesso de uma estimula a síntese da outra","Cada ramo é inibido pelo próprio produto"]},
+  {q:"Por que o folato é indispensável para a síntese de purinas?",r:"Porque dois carbonos do anel (C2 e C8) são doados pelo N10-formil-tetra-hidrofolato. Sem folato, o anel não fecha, a síntese de purinas cai e, com ela, a replicação do DNA em células que se dividem.",pts:["THF carrega unidades de um carbono","C2 e C8 vêm do formil-THF","Sem folato, falham purinas e replicação"]}
+ ]},
+ {id:"bq_nm_3",t:"Pirimidinas e desoxirribonucleotídeos",d:"Orotato, CPS II × CPS I, ribonucleotídeo-redutase e timidilato",b:[
+  {t:"Pirimidinas: o anel vem primeiro",b:[
+   ["p","Ao contrário das purinas, o anel das pirimidinas é montado **sozinho** e só **no fim** se liga ao PRPP."],
+   ["fig","bq_pirimidinas","Síntese de novo das pirimidinas até CTP."],
+   ["ol",["Glutamina + CO₂ + 2 ATP → **carbamoil-fosfato** (enzima **CPS II**, no citosol).","Carbamoil-fosfato + **aspartato** → carbamoil-aspartato (**aspartato-transcarbamoilase**, ATCase).","O anel se fecha (di-hidro-orotato) e é oxidado a **orotato**.","Orotato + **PRPP** → OMP → **UMP** (UMP-sintase).","UMP → UTP → **CTP** (CTP-sintetase, que usa glutamina)."]],
+   ["p","Nos humanos, as três primeiras enzimas formam uma proteína só, chamada **CAD**. A CPS II é freada por UTP e estimulada por PRPP. Em bactérias, o controle clássico é a ATCase, inibida por CTP e ativada por ATP."]]},
+  {t:"CPS II × CPS I: não confunda",b:[
+   ["tbl",[["","CPS II","CPS I"],["Local","Citosol","Mitocôndria"],["Fonte de N","Glutamina","NH₃ livre"],["Ativador","PRPP","N-acetilglutamato"],["Via","Pirimidinas","Ciclo da ureia"]]],
+   ["clin","**Acidúria orótica hereditária** (defeito da UMP-sintase): anemia megaloblástica que **não melhora com B12 nem folato**, orotato na urina e **amônia normal**. Na deficiência de OTC (ciclo da ureia) também há orotato alto, mas com **hiperamonemia**. Tratamento da acidúria orótica: uridina."],
+   ["chk","Orotato alto na urina com amônia normal sugere:",["Acidúria orótica (UMP-sintase)","Deficiência de OTC","Gota","Lesch-Nyhan"],0]]},
+  {t:"Ribonucleotídeo-redutase: do RNA para o DNA",b:[
+   ["fig","bq_dntp","Formação de dNTPs e de timidilato, com o ciclo do folato."],
+   ["p","Os nucleotídeos são fabricados com ribose. Para o DNA, a **ribonucleotídeo-redutase (RNR)** retira o oxigênio do C2′, convertendo **NDP em dNDP**. Os elétrons vêm do **NADPH**, passando pela tiorredoxina; o mecanismo usa um radical livre."],
+   ["ul",["Sítio de atividade: **ATP liga** a enzima e **dATP desliga** a enzima inteira.","Sítio de especificidade: os dNTPs presentes decidem qual NDP será reduzido, mantendo os quatro dNTPs equilibrados."]],
+   ["chk","Excesso de dATP na célula provoca:",["Inibição geral da RNR e falta de todos os dNTPs","Ativação da RNR","Aumento de IMP","Inibição só da síntese de dTMP"],0]]},
+  {t:"Timidilato e o ciclo do folato",b:[
+   ["p","A timina só existe no DNA, então ela é feita já no nível de desoxi: **dUMP → dTMP** pela **timidilato-sintase**, que recebe um carbono do **N5,N10-metileno-THF**. Nessa reação o folato é oxidado a **di-hidrofolato (DHF)**."],
+   ["p","Para continuar, a **DHF-redutase** (com NADPH) regenera o THF, que volta a receber um carbono da serina. Se a DHF-redutase para, o THF acaba e falta carbono para timidilato **e** para purinas."],
+   ["key","Timidilato-sintase gasta folato; DHF-redutase o recicla. São os dois alvos clássicos da quimioterapia."]]}
+ ],
+ disc:[
+  {q:"Por que o metotrexato bloqueia a síntese de timidilato, se ele não inibe a timidilato-sintase?",r:"A cada reação, a timidilato-sintase oxida o metileno-THF a DHF. O THF só é regenerado pela DHF-redutase, que é o alvo do metotrexato. Com ela bloqueada, o folato fica preso como DHF, o THF se esgota e a timidilato-sintase fica sem doador de carbono. As purinas também param, porque dependem do formil-THF.",pts:["Timidilato-sintase converte metileno-THF em DHF","Metotrexato inibe a DHF-redutase","THF se esgota → sem doador de carbono","Purinas também são afetadas"]},
+  {q:"Diferencie acidúria orótica hereditária de deficiência de OTC.",r:"Nas duas há orotato elevado. Na acidúria orótica, o defeito é na UMP-sintase (síntese de pirimidinas): há anemia megaloblástica refratária a B12 e folato e a amônia é normal. Na deficiência de OTC, o defeito é no ciclo da ureia: carbamoil-fosfato mitocondrial sobra, vaza para o citosol e vira orotato, mas o quadro dominante é a hiperamonemia.",pts:["Ambas: orotato elevado","Acidúria orótica: UMP-sintase, megaloblastose, amônia normal","OTC: ciclo da ureia, hiperamonemia"]}
+ ]},
+ {id:"bq_nm_4",t:"Degradação, salvamento e doenças",d:"Ácido úrico, gota, HGPRT e Lesch-Nyhan, ADA e imunodeficiência",b:[
+  {t:"Degradação das purinas termina em ácido úrico",b:[
+   ["fig","bq_degrad","AMP e GMP convergem para xantina e ácido úrico."],
+   ["ol",["Nucleotidase remove o fosfato: AMP → adenosina; GMP → guanosina.","**Adenosina-desaminase (ADA)** remove o grupo amino: adenosina → inosina.","Nucleosídeo-fosforilase (PNP) remove a ribose: inosina → **hipoxantina**; guanosina → guanina.","Guanina → xantina (guanina-desaminase).","**Xantina-oxidase**: hipoxantina → xantina → **ácido úrico**."]],
+   ["p","Humanos e outros primatas excretam **ácido úrico** na urina porque não têm a urato-oxidase, que em outros mamíferos o transforma em alantoína, mais solúvel. As **pirimidinas** se degradam em produtos solúveis (β-alanina, β-aminoisobutirato, NH₃ → ureia) e não causam doença de depósito."]]},
+  {t:"Gota",b:[
+   ["p","Quando o ácido úrico se acumula no sangue (**hiperuricemia**), cristais de **urato de sódio** se depositam nas articulações e provocam inflamação muito dolorosa, classicamente no **hálux**; podem formar também cálculos renais. A causa mais comum é a excreção renal insuficiente; menos vezes, a superprodução."],
+   ["key","**Alopurinol** inibe a **xantina-oxidase**. Ele é convertido pela própria enzima em oxipurinol, que se liga firmemente a ela. Acumulam hipoxantina e xantina, mais solúveis e excretadas sem formar cristais."],
+   ["clin","Na crise aguda o objetivo é tirar a inflamação; o alopurinol entra no controle de longo prazo. Orienta-se reduzir alimentos ricos em purinas (vísceras como fígado), álcool e excesso de carne."]]},
+  {t:"Salvamento: HGPRT e APRT",b:[
+   ["ul",["**APRT:** adenina + PRPP → AMP + PPi.","**HGPRT** (hipoxantina-guanina fosforribosiltransferase): hipoxantina + PRPP → IMP; guanina + PRPP → GMP."]],
+   ["clin","**Síndrome de Lesch-Nyhan:** ausência de HGPRT, ligada ao X (meninos), manifesta por volta dos 2 anos. Sem salvamento, o PRPP sobra e acelera a via de novo, gerando **muito ácido úrico** (gota precoce, cálculos). Como o cérebro depende do salvamento, há incoordenação motora, deficiência intelectual, agressividade e **automutilação** (morder lábios e dedos)."],
+   ["chk","Por que há hiperuricemia na Lesch-Nyhan?",["Sem HGPRT, sobra PRPP e a via de novo produz purinas em excesso","Falta xantina-oxidase","O rim não filtra ácido úrico","Falta adenosina-desaminase"],0]]},
+  {t:"ADA e imunodeficiência",b:[
+   ["p","Sem **adenosina-desaminase**, a desoxiadenosina se acumula nos linfócitos e vira **dATP**. O dATP desliga a ribonucleotídeo-redutase, faltam dNTPs, e linfócitos T e B não conseguem se multiplicar: **imunodeficiência combinada grave (SCID)**. Foi uma das primeiras doenças tratadas com terapia gênica."],
+   ["key","Lesch-Nyhan = HGPRT (salvamento, neurológica + ácido úrico). SCID por ADA = degradação (dATP tóxico aos linfócitos)."]]}
+ ],
+ disc:[
+  {q:"Explique por que a falta de HGPRT causa ao mesmo tempo hiperuricemia e lesão neurológica.",r:"A HGPRT recicla hipoxantina e guanina usando PRPP. Sem ela, essas bases não são salvas e são degradadas a ácido úrico, e o PRPP que seria consumido sobra e acelera a via de novo das purinas, aumentando ainda mais a produção de ácido úrico. O cérebro depende muito do salvamento para obter nucleotídeos, por isso também sofre.",pts:["HGPRT salva hipoxantina e guanina","PRPP sobra e acelera a via de novo","Mais purinas degradadas → mais ácido úrico","Cérebro depende do salvamento"]},
+  {q:"Como o alopurinol trata a gota e por que isso não gera outro depósito?",r:"O alopurinol inibe a xantina-oxidase, que transforma hipoxantina em xantina e xantina em ácido úrico. Com a enzima bloqueada, cai a produção de ácido úrico. Hipoxantina e xantina se acumulam, mas são mais solúveis e são excretadas, sem formar cristais. Parte da hipoxantina ainda é reaproveitada pelo salvamento.",pts:["Inibe a xantina-oxidase","Menos ácido úrico","Hipoxantina e xantina são mais solúveis"]}
+ ]},
+ {id:"bq_nm_5",t:"Fármacos que agem nessas vias",d:"5-FU, metotrexato, trimetoprima, hidroxiureia, azasserina e alopurinol",b:[
+  {t:"A lógica",b:[
+   ["p","Toda célula que se divide precisa de nucleotídeos novos. Bloquear uma enzima dessas vias freia tumores, micro-organismos e parasitas. O preço é atingir também as células normais que se dividem muito."],
+   ["fig","bq_alvos","Mapa de fármacos e enzimas-alvo."]]},
+  {t:"Os alvos clássicos",b:[
+   ["ul",["**5-fluoruracila (5-FU):** é convertida em FdUMP, que entra no sítio da **timidilato-sintase** e fica presa a ela: inibidor **suicida** (baseado no mecanismo).","**Metotrexato:** análogo do folato que se liga à **DHF-redutase** com afinidade muito maior que o substrato natural. Falta THF para timidilato e purinas.","**Trimetoprima:** inibe a DHF-redutase **bacteriana** muito mais que a humana; por isso é antibiótico (com sulfametoxazol).","**Hidroxiureia:** inibe a **ribonucleotídeo-redutase**.","**Azasserina e acivicina:** imitam a glutamina e inibem as **amidotransferases**.","**Alopurinol:** inibe a **xantina-oxidase** (gota)."]],
+   ["mn","Folato: **metotrexato** (humana) e **trimetoprima** (bactéria) param a DHF-redutase; **5-FU** para a timidilato-sintase."],
+   ["clin","O ácido folínico (leucovorina) fornece folato reduzido sem depender da DHF-redutase e é usado para proteger células normais após doses altas de metotrexato."]]}
+ ],
+ disc:[
+  {q:"Explique por que a 5-fluoruracila é chamada de inibidor suicida.",r:"A 5-FU é convertida em FdUMP, que a timidilato-sintase reconhece como se fosse dUMP. A enzima inicia a reação normalmente, mas o flúor impede que ela termine, e o FdUMP fica preso covalentemente ao sítio ativo junto com o folato. A enzima “se mata” ao tentar trabalhar.",pts:["5-FU vira FdUMP","Enzima reconhece como substrato e inicia a reação","Fica presa de forma covalente (inativação baseada no mecanismo)"]},
+  {q:"Por que a trimetoprima é antibiótico e o metotrexato é quimioterápico, se os dois inibem a DHF-redutase?",r:"A DHF-redutase das bactérias é diferente da humana. A trimetoprima se liga muito melhor à enzima bacteriana e pouco à humana, então afeta seletivamente a bactéria. O metotrexato inibe fortemente a enzima humana, freando células humanas que se dividem muito, como as do tumor.",pts:["Mesma enzima, versões diferentes","Trimetoprima seletiva para a bacteriana","Metotrexato potente na humana"]}
+ ]}
+];
+
+/* ---------- Questões do módulo 2 ---------- */
+BQ("bq_nucmet","bq_nm_1",L(mc("bq_nucmet",1,"Qual a diferença entre via de novo e salvamento?",["De novo monta a partir de moléculas simples; salvamento reaproveita bases livres","De novo recicla bases; salvamento monta do zero","Só a de novo usa PRPP","O salvamento só existe em bactérias"],"De novo = cozinhar do zero; salvamento = reaproveitar sobras."),"As duas usam PRPP. A de novo gasta muito ATP; o salvamento é barato e importante em tecidos como o cérebro.","Defeitos no salvamento (HGPRT) causam a síndrome de Lesch-Nyhan."));
+BQ("bq_nucmet","bq_nm_1",L(mc("bq_nucmet",1,"Na reação da PRPP-sintetase, o ATP se transforma em:",["AMP, porque perde os dois últimos fosfatos juntos","ADP, porque perde um fosfato","AMPc","Adenosina"],"Ribose-5-P + ATP → PRPP + AMP."),"O pirofosfato é transferido inteiro para o C1′ da ribose-5-fosfato.","PRPP-sintetase hiperativa é causa rara de gota por superprodução."));
+BQ("bq_nucmet","bq_nm_1",L(mc("bq_nucmet",2,"Por que a deficiência de folato causa anemia megaloblástica?",["Sem THF faltam carbonos para as bases e a medula não replica o DNA","O folato forma a hemoglobina","O folato é uma base nitrogenada","O folato forma o PRPP"],"THF carrega unidades de um carbono."),"Sem síntese adequada de purinas e timidilato, as células da medula crescem sem se dividir: ficam grandes (megalo) e imaturas.","Gestantes recebem ácido fólico também para prevenir defeitos do tubo neural."));
+BQ("bq_nucmet","bq_nm_1",L(mc("bq_nucmet",2,"Por que tumores são sensíveis a fármacos que bloqueiam a síntese de nucleotídeos?",["Dividem-se muito e o estoque celular de nucleotídeos é mínimo","Não têm DNA","Só usam salvamento","Não têm PRPP"],"Estoque ~1% do necessário."),"Bloqueou a produção, a célula que replica muito para; por isso mucosa, medula e cabelo também sofrem.","Efeitos colaterais típicos: mucosite, mielossupressão e alopecia."));
+BQ("bq_nucmet","bq_nm_1",L(mc("bq_nucmet",2,"A ribose-5-fosfato usada no PRPP vem principalmente:",["Da via das pentoses-fosfato","Do ciclo de Krebs","Da beta-oxidação","Do ciclo da ureia"],"Desvio da glicose-6-fosfato."),"A via das pentoses gera ribose-5-fosfato e NADPH, ligando carboidratos e nucleotídeos.","O NADPH da mesma via também é usado pela ribonucleotídeo-redutase."));
+BQ("bq_nucmet","",ar("bq_nucmet",2,"A liberação de PPi torna irreversíveis as reações que usam PRPP.","A pirofosfatase hidrolisa o PPi em dois fosfatos, liberando energia.",0,"As duas são verdadeiras e a razão explica: remover o produto puxa a reação para frente."));
+
+BQ("bq_nucmet","bq_nm_2",L(mc("bq_nucmet",1,"O passo comprometido da síntese de novo de purinas é catalisado pela:",["Glutamina-PRPP-amidotransferase","PRPP-sintetase","Xantina-oxidase","Timidilato-sintase"],"Forma a 5-fosforribosilamina."),"Depois dele, o caminho só leva a purinas, por isso concentra a regulação (inibição por IMP, AMP e GMP).","Azasserina inibe amidotransferases como esta."));
+BQ("bq_nucmet","bq_nm_2",L(mc("bq_nucmet",2,"Qual é a diferença essencial entre as sínteses de purinas e de pirimidinas?",["Purinas são montadas sobre o PRPP; nas pirimidinas o anel (orotato) é feito antes e depois ligado ao PRPP","Purinas usam PRPP e pirimidinas não","Pirimidinas são montadas na mitocôndria","Purinas não usam glutamina"],"As duas usam PRPP, em momentos diferentes."),"Purinas: PRPP é o alicerce desde o primeiro passo. Pirimidinas: orotato livre + PRPP no fim.","Defeito na etapa orotato → UMP causa acidúria orótica."));
+BQ("bq_nucmet","bq_nm_2",L(mc("bq_nucmet",1,"O primeiro nucleotídeo com purina completa é o:",["IMP","AMP","GMP","XMP"],"Inosinato, cuja base é a hipoxantina."),"Do IMP saem AMP (via adenilossuccinato) e GMP (via XMP).","A hipoxantina do IMP é a mesma que a HGPRT recicla."));
+BQ("bq_nucmet","bq_nm_2",L(mc("bq_nucmet",2,"Para converter IMP em AMP, a célula gasta:",["GTP","ATP","UTP","CTP"],"E para GMP gasta ATP."),"Gasto cruzado: equilibra AMP e GMP.","Equilíbrio de purinas é essencial para replicação fiel."));
+BQ("bq_nucmet","",as("bq_nucmet",2,"Associe o átomo do anel de purina ao doador.",[["N1","Aspartato"],["C2 e C8","Formil-THF"],["N3 e N9","Glutamina"],["C4, C5 e N7","Glicina"],["C6","CO₂"]],"Doadores: glicina, glutamina, aspartato, CO₂ e formil-THF."));
+BQ("bq_nucmet","",od("bq_nucmet",2,"Ordene a síntese de novo de purinas.",["Ribose-5-fosfato","PRPP","5-fosforribosilamina","Montagem do anel sobre a ribose","IMP","AMP ou GMP"],"O anel é construído sobre a ribose até o IMP."));
+
+BQ("bq_nucmet","bq_nm_3",L(mc("bq_nucmet",1,"Sobre a CPS II, é correto:",["É citosólica, usa glutamina e inicia a síntese de pirimidinas","É mitocondrial e usa NH₃","É ativada por N-acetilglutamato","Participa do ciclo da ureia"],"As outras alternativas descrevem a CPS I."),"CPS II: citosol, glutamina, pirimidinas, ativada por PRPP e inibida por UTP.","Confundir CPS I e II é erro frequente em prova."));
+BQ("bq_nucmet","bq_nm_3",L(cs("bq_nucmet",3,"Criança com anemia megaloblástica que não responde a B12 nem a folato, orotato urinário elevado e amônia normal. Diagnóstico mais provável:",["Acidúria orótica hereditária","Deficiência de OTC","Lesch-Nyhan","Deficiência de ADA"],"Amônia normal afasta defeito do ciclo da ureia."),"Sem UMP-sintase não há pirimidinas suficientes para o DNA. Vitaminas não corrigem porque o bloqueio é depois delas.","Tratamento: uridina, que entra pelo salvamento e fornece UMP."));
+BQ("bq_nucmet","bq_nm_3",L(mc("bq_nucmet",2,"A ribonucleotídeo-redutase:",["Converte NDP em dNDP com elétrons do NADPH e é desligada por dATP","Converte dUMP em dTMP","É ativada por dATP","Usa FADH₂ como doador direto"],"ATP liga; dATP desliga."),"Seu sítio de especificidade equilibra os quatro dNTPs.","Hidroxiureia inibe a RNR (usada, por exemplo, na anemia falciforme e em neoplasias)."));
+BQ("bq_nucmet","bq_nm_3",L(mc("bq_nucmet",3,"Por que o metotrexato bloqueia a síntese de timidilato?",["A timidilato-sintase gera DHF e, sem DHF-redutase, o THF não é regenerado","Inibe diretamente a RNR","Forma FdUMP","Bloqueia a PRPP-sintetase"],"O folato fica preso como DHF."),"Sem THF não há metileno-THF para a timidilato-sintase nem formil-THF para purinas.","Leucovorina resgata células normais após altas doses."));
+BQ("bq_nucmet","",vf("bq_nucmet",2,"Julgue sobre pirimidinas e desoxinucleotídeos.",[["O anel das pirimidinas é fechado antes de se ligar ao PRPP.",true],["A timina é sintetizada no nível de ribonucleotídeo.",false],["A CAD reúne CPS II, ATCase e di-hidro-orotase.",true],["A CTP é formada a partir de UTP.",true]],"O timidilato é feito a partir de dUMP, já desoxi."));
+BQ("bq_nucmet","",gp("bq_nucmet",2,"A enzima que converte dUMP em dTMP é a ____.",["timidilato-sintase","timidilato sintase","timidilato-sintetase"],"Usa N5,N10-metileno-THF e gera DHF."));
+
+BQ("bq_nucmet","bq_nm_4",L(mc("bq_nucmet",1,"O produto final da degradação das purinas em humanos é:",["Ácido úrico","Ureia","Alantoína","β-alanina"],"Primatas não têm urato-oxidase."),"Ureia e β-alanina vêm das pirimidinas e dos aminoácidos; alantoína é o produto em outros mamíferos.","Hiperuricemia predispõe a gota e cálculos renais."));
+BQ("bq_nucmet","bq_nm_4",L(mc("bq_nucmet",1,"O alopurinol trata a gota porque inibe a:",["Xantina-oxidase","Adenosina-desaminase","HGPRT","Timidilato-sintase"],"Menos conversão de hipoxantina e xantina em ácido úrico."),"Hipoxantina e xantina, mais solúveis, são excretadas.","Uso no controle crônico; na crise aguda, prioriza-se tratar a inflamação."));
+BQ("bq_nucmet","bq_nm_4",L(cs("bq_nucmet",3,"Menino de 3 anos com atraso motor, movimentos involuntários, mordedura dos lábios e dedos e cristais alaranjados na fralda. A enzima deficiente é a:",["HGPRT","Adenosina-desaminase","Xantina-oxidase","UMP-sintase"],"Síndrome de Lesch-Nyhan."),"Sem HGPRT, hipoxantina e guanina não são salvas, o PRPP sobra e acelera a via de novo: ácido úrico alto (cristais na fralda). O cérebro depende do salvamento.","Ligada ao X; alopurinol controla o ácido úrico, mas não a parte neurológica."));
+BQ("bq_nucmet","bq_nm_4",L(mc("bq_nucmet",2,"Na deficiência de adenosina-desaminase, os linfócitos são lesados porque:",["dATP acumulado inibe a ribonucleotídeo-redutase","Falta ácido úrico","Sobra PRPP","Falta glutamina"],"dATP desliga a RNR."),"Sem dNTPs, T e B não replicam o DNA: imunodeficiência combinada grave.","Uma das primeiras doenças tratadas com terapia gênica."));
+BQ("bq_nucmet","bq_nm_4",L(mc("bq_nucmet",2,"Por que as pirimidinas não causam doença de depósito como a gota?",["Seus produtos de degradação são solúveis","Não são degradadas","Viram ácido úrico insolúvel","São todas recicladas"],"β-alanina, β-aminoisobutirato, NH₃ → ureia."),"Ao contrário do ácido úrico, esses produtos são solúveis e facilmente excretados ou metabolizados.","O β-aminoisobutirato urinário reflete a degradação de timina."));
+BQ("bq_nucmet","",od("bq_nucmet",2,"Ordene a degradação do AMP.",["AMP","Adenosina","Inosina","Hipoxantina","Xantina","Ácido úrico"],"Nucleotidase, ADA, PNP, xantina-oxidase (duas vezes)."));
+BQ("bq_nucmet","",as("bq_nucmet",2,"Associe a doença à enzima.",[["Gota (tratamento)","Xantina-oxidase"],["Lesch-Nyhan","HGPRT"],["Imunodeficiência combinada grave","Adenosina-desaminase"],["Acidúria orótica","UMP-sintase"]],"Cada doença aponta para uma etapa da via."));
+
+BQ("bq_nucmet","bq_nm_5",L(mc("bq_nucmet",2,"A 5-fluoruracila inibe:",["Timidilato-sintase (como FdUMP, de forma suicida)","DHF-redutase","Xantina-oxidase","Ribonucleotídeo-redutase"],"FdUMP fica preso à enzima."),"Inativação baseada no mecanismo: a enzima começa a reação e não consegue terminar.","Usada em tumores do trato gastrointestinal e de mama."));
+BQ("bq_nucmet","bq_nm_5",L(mc("bq_nucmet",2,"A trimetoprima é antibiótico porque:",["Inibe a DHF-redutase bacteriana muito mais que a humana","Inibe a xantina-oxidase","É análogo de glutamina","Bloqueia a RNR humana"],"Seletividade pela enzima do micro-organismo."),"Mesma enzima, estrutura diferente entre espécies.","Associada ao sulfametoxazol, que bloqueia a síntese de folato bacteriano."));
+BQ("bq_nucmet","bq_nm_5",L(mc("bq_nucmet",1,"A hidroxiureia inibe:",["Ribonucleotídeo-redutase","Timidilato-sintase","DHF-redutase","Amidotransferases"],"Falta de dNTPs."),"Sem conversão de NDP em dNDP, a replicação para.","Usada em neoplasias mieloproliferativas e na anemia falciforme."));
+BQ("bq_nucmet","",as("bq_nucmet",2,"Associe o fármaco ao alvo.",[["Metotrexato","DHF-redutase humana"],["5-fluoruracila","Timidilato-sintase"],["Hidroxiureia","Ribonucleotídeo-redutase"],["Azasserina","Amidotransferases"],["Alopurinol","Xantina-oxidase"]],"Mapa clássico de prova."));
+RESUMO.bq_nucmet={pts:["Estoque celular de nucleotídeos é mínimo: células que se dividem dependem da síntese contínua.","De novo (moléculas simples, gasta ATP) × salvamento (bases livres + PRPP, barato).","PRPP-sintetase: ribose-5-P + ATP → PRPP + AMP; PRPP é usado nas três rotas.","Purinas: anel montado sobre o PRPP; doadores glicina, glutamina, aspartato, CO₂ e formil-THF.","Passo comprometido: glutamina-PRPP-amidotransferase, inibida por IMP, AMP e GMP.","IMP → AMP (aspartato, GTP) e IMP → XMP → GMP (glutamina, ATP).","Pirimidinas: CPS II (citosol, glutamina) → carbamoil-aspartato → orotato + PRPP → UMP → UTP → CTP.","Ribonucleotídeo-redutase: NDP → dNDP (NADPH); ATP ativa, dATP inibe.","dUMP → dTMP (timidilato-sintase, metileno-THF → DHF); DHF-redutase regenera THF.","Purinas → hipoxantina/xantina → ácido úrico (xantina-oxidase); pirimidinas → produtos solúveis."],clin:["Gota: hiperuricemia e cristais de urato; alopurinol inibe a xantina-oxidase.","Lesch-Nyhan: falta de HGPRT; ácido úrico alto, automutilação, ligada ao X.","SCID por ADA: dATP inibe a RNR nos linfócitos.","Acidúria orótica: megaloblastose refratária a B12/folato, amônia normal; trata com uridina.","5-FU (timidilato-sintase), metotrexato (DHF-redutase), trimetoprima (DHF-redutase bacteriana), hidroxiureia (RNR)."]};
+
+</script><!--/BQDATA-->
 <!-- Camada 2: armazenamento e aplicação (funciona sem Firebase) -->
 <script>
 /* Camada 2 — armazenamento. O modo local funciona sempre; o Firebase entra só se configurado e carregado. */
@@ -9024,6 +9508,218 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-acc]
 document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.accdate||!t.value)return;var p=t.value.split('-');var until=new Date(+p[0],+p[1]-1,+p[2],23,59,59).getTime();if(until<Date.now()){toast('Escolha uma data futura.');return}setUntil(t.dataset.accdate,until)});
 document.addEventListener('input',function(e){if(e.target.id==='accQ'){ACCV.q=e.target.value;var pos=e.target.selectionStart;S.keepScroll=true;render();var i=$('#accQ');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}}}});
 
+
+
+
+/*BQAPP*/
+/* =========================================================
+   v4.0 — PLATAFORMA MULTIMATÉRIAS (matérias, trilhas de bioquímica e "Complete a via")
+   ========================================================= */
+var SUBJECTS=[
+ {id:'neuro',n:'Neuroanatomia',g:'Anatomia',c:'#1E6B4E',on:true,d:'Aulas, prova prática com peças, estações e vias'},
+ {id:'bioq',n:'Bioquímica',g:'Bioquímica',c:'#B42318',on:true,d:'Trilhas de aulas, vias para completar e casos clínicos'},
+ {id:'anat',n:'Anatomia geral',c:'#1E6B4E',on:false},
+ {id:'histo',n:'Histologia e Embriologia',c:'#6D28D9',on:false},
+ {id:'bio',n:'Biologia',c:'#0F766E',on:false},
+ {id:'saude',n:'Saúde e Sociedade',c:'#B45309',on:false},
+ {id:'emerg',n:'Emergências clínicas e cirúrgicas',c:'#1D4ED8',on:false},
+ {id:'biosseg',n:'Biossegurança e Fundamentos do Trabalho',c:'#475569',on:false}
+];
+var SUBJ={};SUBJECTS.forEach(function(s){SUBJ[s.id]=s});
+AREAS.push(
+ {id:'bq_acid',n:'Ácidos nucleicos e nucleotídeos',c:'var(--accent)',subj:'bioq',mods:['bq_nuc','bq_nucmet'],g:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12"/><path d="M8 7h8M8 17h8"/>'},
+ {id:'bq_sangue',n:'Sangue e hemostasia',c:'var(--accent)',subj:'bioq',mods:['bq_coag'],g:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>'},
+ {id:'bq_metab',n:'Metabolismo integrado',c:'var(--accent)',subj:'bioq',mods:['bq_integ'],g:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/>'}
+);
+AREAS.forEach(function(a){if(!a.subj)a.subj='neuro';a.mods.forEach(function(m){AREA_OF[m]=a})});
+var ALL_MODULES=MODULES.slice(),ALL_QB=QB.slice(),ALL_AREAS=AREAS.slice();
+function subjOf(m){var a=AREA_OF[m];return a?a.subj:'neuro'}
+function fill(arr,src){arr.length=0;src.forEach(function(x){arr.push(x)})}
+function setSubj(id,noRender){
+ if(!SUBJ[id]||!SUBJ[id].on)id='neuro';S.subj=id;lsSet('upmed2_subj',id);
+ fill(MODULES,ALL_MODULES.filter(function(m){return subjOf(m.id)===id}));
+ fill(QB,ALL_QB.filter(function(q){return subjOf(q.m)===id}));
+ fill(AREAS,ALL_AREAS.filter(function(a){return a.subj===id}));
+ document.documentElement.setAttribute('data-subj',id);
+ var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',id==='bioq'?'#7A1F1A':'#164A37');
+ VI=null;if(!noRender&&S.user){HIST=[];go('painel',null,true)}
+}
+setSubj(lsGet('upmed2_subj','neuro'),true);
+
+/* revisão do dia só da matéria aberta */
+var _dueList=dueList;dueList=function(){return _dueList().filter(function(q){return subjOf(q.m)===S.subj})};
+dueSoon=function(n){var t=dayNum()+(n||1),s=S.priv.srs;return Object.keys(s).filter(function(id){return QBY[id]&&s[id].due===t&&subjOf(QBY[id].m)===S.subj}).length};
+
+/* ---------- seletor de matéria ---------- */
+function subjStrip(){
+ return '<div class="subjstrip" role="tablist" aria-label="Matérias">'+SUBJECTS.map(function(s){var on=s.id===S.subj;return '<button class="subjpill'+(s.on?'':' off')+'" role="tab" aria-selected="'+on+'" data-bq="sub" data-v="'+s.id+'" style="--sc:'+s.c+'">'+'<i></i>'+esc(s.n)+(s.on?'':' <small>em breve</small>')+'</button>'}).join('')+'</div>';
+}
+var _shellBQ=shell;shell=function(inner){
+ var h=_shellBQ(inner),s=SUBJ[S.subj];
+ return h.replace('<small>study</small></span></div>','<small>study</small></span></div><button class="subjsw" data-nav="materias" style="--sc:'+s.c+'"><i></i><span><small>Matéria</small>'+esc(s.n)+'</span></button>');
+};
+NAV2.unshift(['materias','Matérias']);
+if(!IC.materias)IC.materias='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+MORE=[['perfil','Perfil']].concat(NAV2);
+VIEWS.materias=function(){
+ return '<div class="top"><div><div class="eyebrow">Up-MED study · plataforma de medicina</div><h1>Matérias</h1></div></div>'+
+ '<p class="muted">Cada matéria tem cor, painel e métodos de estudo próprios. Seu ranking e seus pontos somam todas elas.</p>'+
+ '<div class="grid g2">'+SUBJECTS.map(function(s){var on=s.id===S.subj;
+  return '<button class="subjcard'+(s.on?'':' off')+'" data-bq="sub" data-v="'+s.id+'" style="--sc:'+s.c+'" '+(s.on?'':'disabled')+'><span class="subjcard-bar"></span><span class="tag">'+(s.on?(on?'Aberta agora':'Disponível'):'Em breve')+'</span><h2>'+esc(s.n)+'</h2><p class="small muted">'+esc(s.d||'Conteúdo em produção.')+'</p></button>'}).join('')+'</div>';
+};
+
+/* ---------- progresso das trilhas ---------- */
+function auState(id){var c=S.priv.c;return c['au_'+id]||null}
+function auSave(id,patch){var c=S.priv.c,o=c['au_'+id]||(c['au_'+id]={});Object.keys(patch).forEach(function(k){o[k]=patch[k]});persist()}
+function auDone(id){var s=auState(id);return !!(s&&s.q!=null&&s.q>=80)}
+function allAulas(){var r=[];MODULES.forEach(function(m){(TRILHA[m.id]||[]).forEach(function(a,i){r.push({m:m.id,a:a,i:i})})});return r}
+function auFind(id){var r=null;Object.keys(TRILHA).forEach(function(m){TRILHA[m].forEach(function(a,i){if(a.id===id)r={m:m,a:a,i:i}})});return r}
+function nextAula(){var L=allAulas();for(var i=0;i<L.length;i++)if(!auDone(L[i].a.id))return L[i];return L[0]||null}
+function trProg(m){var T=TRILHA[m]||[],d=T.filter(function(a){return auDone(a.id)}).length;return {d:d,n:T.length,p:T.length?Math.round(100*d/T.length):0}}
+
+/* ---------- painel da bioquímica ---------- */
+function bqPainel(){
+ var st=S.priv.stats,first=firstName(S.user),due=dueList().length,stk=streak();if(!S.scores)loadScores();var pos=myPos();
+ var nx=nextAula(),L=allAulas(),done=L.filter(function(x){return auDone(x.a.id)}).length,weak=weakMods();
+ var cont=nx?'<section class="card cont bqcont"><div><span class="eyebrow">'+(done?'Continue a trilha':'Comece por aqui')+' · '+esc(MOD[nx.m].n)+'</span><h2>Aula '+(nx.i+1)+': '+esc(nx.a.t)+'</h2><p class="small muted">'+esc(nx.a.d)+'</p></div><div class="actions"><button class="btn pri" data-bq="aula" data-v="'+nx.a.id+'">'+(auState(nx.a.id)?'Continuar':'Abrir aula')+'</button></div></section>':'';
+ return (Store.mode==='local'?'<div class="banner">Versão de teste: progresso e ranking ficam salvos só neste aparelho e navegador.</div>':'')+
+ subjStrip()+
+ '<div class="top"><div class="hello">'+avatar(S.user,52)+'<div><div class="eyebrow">Bioquímica · '+L.length+' aulas · '+QB.length+' questões</div><h1>Olá, '+esc(first)+'</h1></div></div>'+
+ '<div class="actions"><button class="btn ghost sm" data-nav="caderno">'+IC.caderno+'Caderno</button></div></div>'+cont+
+ '<div class="hero-grid bqhero">'+
+  '<section class="card grid"><span class="tag amb">Complete a via</span><h3>Vias desenhadas com lacunas</h3><p class="small muted">Toque na lacuna e escolha a enzima ou a molécula que falta. '+BQ_VIAS.filter(function(v){return subjOf(v.m)==='bioq'}).length+' vias.</p><div class="actions"><button class="btn pri" data-nav="cvia">Jogar</button></div></section>'+
+  '<section class="card rev"><span class="eyebrow">Revisão do dia</span><b class="big num">'+due+'</b><p class="small muted">'+(due?'questões para revisar agora.':'Nada pendente. Os erros entram aqui na hora; os acertos voltam em alguns dias.')+'</p><button class="btn pri" data-x="review" '+(due?'':'disabled')+'>Revisar agora</button>'+
+  '<div class="streak"><span class="eyebrow">Sequência</span><b class="num">'+stk+' dia'+(stk===1?'':'s')+'</b></div></section>'+
+ '</div>'+
+ '<div class="stats"><div class="stat"><span class="eyebrow">Aulas concluídas</span><b>'+done+'/'+L.length+'</b></div><div class="stat"><span class="eyebrow">Pontos</span><b>'+st.xp+'</b></div><div class="stat"><span class="eyebrow">Acerto</span><b>'+pct(st.correct,st.answered)+'%</b></div><div class="stat"><span class="eyebrow">Posição</span><b>'+(pos?pos+'º':'–')+'</b></div></div>'+
+ (weak.length?'<section class="card grid"><h3>Seus pontos fracos em bioquímica</h3>'+weak.map(function(w){return '<div class="weak">'+glyph(w.m.id,36)+'<div style="min-width:0"><b class="small">'+esc(w.m.n)+'</b>'+meter(w.s.acc,w.s.a)+'<span class="small muted num">'+w.s.acc+'% em '+w.s.a+' respostas</span></div><button class="btn ghost sm" data-x="train" data-xv="'+w.m.id+'">Treinar</button></div>'}).join('')+'</section>':'')+
+ '<h2 class="sec-h">Trilhas</h2><div class="grid">'+AREAS.map(function(a){return '<section class="card grid bqarea"><div class="row-b"><h3>'+esc(a.n)+'</h3></div>'+a.mods.map(function(id){var m=MOD[id],p=trProg(id),s=modStats(id);
+  return '<button class="mod bqmod" data-mod="'+id+'">'+glyph(id,40)+'<span class="bqmod-t"><b>'+esc(m.n)+'</b><span class="small muted">'+(p.n?p.d+' de '+p.n+' aulas concluídas · '+s.tot+' questões':'Trilha em produção · chega hoje')+'</span>'+(p.n?'<span class="meter"><i style="width:'+p.p+'%"></i></span>':'')+'</span></button>'}).join('')+'</section>'}).join('')+'</div>';
+}
+var _painelBQ=VIEWS.painel;VIEWS.painel=function(){if(S.subj==='bioq')return bqPainel();return subjStrip()+_painelBQ()};
+
+/* ---------- módulo da bioquímica ---------- */
+var _moduloBQ=VIEWS.modulo;
+VIEWS.modulo=function(){
+ var id=S.sub;if(subjOf(id)!=='bioq')return _moduloBQ();
+ var m=MOD[id],T=TRILHA[id]||[],p=trProg(id),s=modStats(id),R=RESUMO[id]||{pts:[],clin:[]};
+ var tab=(S.bqTab&&S.bqTab.id===id)?S.bqTab.t:'trilha';
+ var idx=MODULES.findIndex(function(x){return x.id===id}),prev=MODULES[idx-1],next=MODULES[idx+1];
+ var head='<div class="top"><div class="hello">'+glyph(id,56)+'<div><div class="eyebrow">Módulo '+(idx+1)+' de '+MODULES.length+' · '+esc(AREA_OF[id].n)+'</div><h1>'+esc(m.n)+'</h1></div></div><button class="btn ghost sm" data-back="1">Voltar</button></div>'+
+ '<div class="stats"><div class="stat"><span class="eyebrow">Aulas</span><b>'+p.d+'/'+p.n+'</b></div><div class="stat"><span class="eyebrow">Questões</span><b>'+s.tot+'</b></div><div class="stat"><span class="eyebrow">Vistas</span><b>'+s.seen+'</b></div><div class="stat"><span class="eyebrow">Acerto</span><b>'+(s.a?s.acc+'%':'–')+'</b></div></div>'+
+ '<div class="chips tabs2">'+[['trilha','Trilha de aulas'],['resumo','Resumo'],['treino','Treinar']].map(function(t){return '<button class="chip" data-bq="mtab" data-v="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+ var body='';
+ if(tab==='trilha'){
+  body=T.length?'<ol class="trail">'+T.map(function(a,i){var st=auState(a.id),dn=auDone(a.id);
+   return '<li class="trail-i'+(dn?' done':st?' doing':'')+'"><span class="trail-n">'+(dn?'✓':(i+1))+'</span><div class="trail-b"><b>'+esc(a.t)+'</b><span class="small muted">'+esc(a.d)+'</span><span class="small">'+(st&&st.q!=null?'Quiz: '+st.q+'%':'Quiz ainda não feito')+(st&&st.dc?' · discursivas: '+Object.keys(st.dc).length+'/'+a.disc.length:'')+'</span></div><button class="btn '+(dn?'ghost':'pri')+' sm" data-bq="aula" data-v="'+a.id+'">'+(dn?'Rever':st?'Continuar':'Abrir')+'</button></li>'}).join('')+'</ol>'
+   :'<div class="card"><p class="muted">A trilha deste módulo está em produção e entra na plataforma ainda hoje. Enquanto isso, use o resumo e as questões.</p></div>';
+ } else if(tab==='resumo'){
+  body='<div class="grid g2"><section class="card grid resumo"><h2>Pontos-chave</h2><ul>'+R.pts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section><section class="card grid resumo clin"><h2>Correlação clínica</h2><ul>'+R.clin.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section></div>';
+ } else {
+  body='<div class="grid g2"><div class="card grid"><h3>Treino</h3><p class="small muted">10 questões do módulo, priorizando as que você não viu e as que errou.</p><button class="btn pri" data-x="train" data-xv="'+id+'">Treinar 10 questões</button></div><div class="card grid"><h3>Modo prova</h3><p class="small muted">Até 15 questões com cronômetro e gabarito comentado.</p><button class="btn dark" data-x="exam" data-xv="'+id+'">Começar prova</button></div><div class="card grid"><h3>Complete a via</h3><p class="small muted">As vias deste módulo com lacunas.</p><button class="btn ghost" data-bq="cviam" data-v="'+id+'">Jogar</button></div><div class="card grid"><h3>Flashcards</h3><p class="small muted">Frente e verso, com exportação para o Anki.</p><button class="btn ghost" data-x="flashMod" data-xv="'+id+'">Abrir flashcards</button></div></div>';
+ }
+ var nav='<div class="modnav">'+(prev?'<button class="btn ghost" data-mod="'+prev.id+'">← '+esc(prev.n)+'</button>':'<span></span>')+(next?'<button class="btn ghost" data-mod="'+next.id+'">'+esc(next.n)+' →</button>':'')+'</div>';
+ return head+body+nav;
+};
+
+/* ---------- aula da trilha ---------- */
+var BQD={};
+VIEWS.aula=function(){
+ var f=auFind(S.sub);if(!f)return VIEWS.painel();var a=f.a,T=TRILHA[f.m],st=auState(a.id)||{},qs=QB.filter(function(q){return q.au===a.id});
+ if(!st.open){auSave(a.id,{open:Date.now()});st=auState(a.id)}
+ S.priv.c.bqlast={a:a.id,t:Date.now()};
+ var prev=T[f.i-1],next=T[f.i+1];
+ var h='<div class="top"><div class="hello">'+glyph(f.m,56)+'<div><div class="eyebrow">'+esc(MOD[f.m].n)+' · aula '+(f.i+1)+' de '+T.length+'</div><h1>'+esc(a.t)+'</h1></div></div><button class="btn ghost sm" data-mod="'+f.m+'">Trilha</button></div>'+
+ '<div class="trailbar">'+T.map(function(x,i){return '<button class="tb'+(x.id===a.id?' on':'')+(auDone(x.id)?' ok':'')+'" data-bq="aula" data-v="'+x.id+'" aria-label="Aula '+(i+1)+': '+esc(x.t)+'">'+(i+1)+'</button>'}).join('')+'</div>'+
+ '<div class="card bqsteps"><span class="cl-t">Como estudar esta aula</span><ol><li>Leia a explicação e responda os “Confira” no caminho.</li><li>Faça o quiz da aula ('+qs.length+' questões). A meta é 80% ou mais.</li><li>Responda as discursivas com suas palavras e compare com a resposta-modelo.</li></ol></div>'+
+ '<article class="lesson bqlesson">'+a.b.map(function(sec,si){return '<section id="s'+si+'" class="lsec"><div class="lsec-n">'+(si+1)+'</div><div class="lsec-b"><h2>'+inl(sec.t)+'</h2>'+sec.b.map(function(b,bi){return block(b,a.id,si,bi)}).join('')+'</div></section>'}).join('')+'</article>';
+ h+='<section class="card grid bqquiz"><div class="row-b"><h2>Quiz da aula</h2>'+(st.q!=null?'<span class="tag'+(st.q>=80?'':' amb')+'">Seu melhor: '+st.q+'%</span>':'')+'</div><p class="small muted">'+qs.length+' questões com explicação curta, completa e correlação clínica. '+(st.q!=null&&st.q<80?'Abaixo de 80%: releia as seções em que errou e tente de novo.':'')+'</p><div class="actions"><button class="btn pri" data-bq="quiz" data-v="'+a.id+'">'+(st.q!=null?'Refazer o quiz':'Fazer o quiz')+'</button></div></section>';
+ h+='<section class="grid bqdisc"><h2 class="sec-h">Discursivas</h2>'+a.disc.map(function(d,i){var k=a.id+'_'+i,dc=(st.dc||{})[i],txt=BQD[k]!=null?BQD[k]:lsGet('upmed2_dc_'+k,'');
+  return '<div class="card grid"><span class="cl-t">Pergunta '+(i+1)+'</span><p><b>'+inl(d.q)+'</b></p><textarea class="in bqta" data-bqta="'+k+'" rows="4" placeholder="Escreva sua resposta antes de ver o modelo">'+esc(txt)+'</textarea>'+
+  (dc?'<div class="bqmodel"><span class="cl-t">Resposta-modelo</span><p>'+inl(d.r)+'</p><span class="cl-t">Autoavaliação: marque o que sua resposta contemplou</span><div class="bqpts">'+d.pts.map(function(p,j){var on=!!dc[j];return '<button class="bqpt'+(on?' on':'')+'" data-bq="pt" data-v="'+a.id+'|'+i+'|'+j+'" aria-pressed="'+on+'"><span>'+(on?'✓':'')+'</span>'+inl(p)+'</button>'}).join('')+'</div><p class="small muted">'+dc.filter(Boolean).length+' de '+d.pts.length+' pontos'+(dc.filter(Boolean).length===d.pts.length?' · completa!':' · reescreva incluindo o que faltou.')+'</p></div>'
+   :'<div class="actions"><button class="btn ghost" data-bq="show" data-v="'+a.id+'|'+i+'">Ver resposta-modelo</button></div>')+'</div>'}).join('')+'</section>';
+ h+='<div class="modnav">'+(prev?'<button class="btn ghost" data-bq="aula" data-v="'+prev.id+'">← '+esc(prev.t)+'</button>':'<span></span>')+(next?'<button class="btn pri" data-bq="aula" data-v="'+next.id+'">Próxima: '+esc(next.t)+' →</button>':'<button class="btn pri" data-mod="'+f.m+'">Voltar à trilha</button>')+'</div>';
+ return h;
+};
+var _qeBQ=window.__quizEnd;window.__quizEnd=function(Z){if(Z.kind==='aula'&&Z.meta){var p=Math.round(100*Z.ok/Z.list.length),o=auState(Z.meta.a)||{};auSave(Z.meta.a,{q:Math.max(o.q||0,p),last:p})}if(_qeBQ)return _qeBQ(Z)};
+var _qrBQ=window.quizResult;window.quizResult=function(Z){var h=_qrBQ?_qrBQ(Z):'';if(Z.kind!=='aula'||!Z.meta)return h;var f=auFind(Z.meta.a),p=Math.round(100*Z.ok/Z.list.length),nx=f&&TRILHA[f.m][f.i+1];
+ var box='<div class="card grid bqres"><h3>'+(p>=80?'Aula dominada':'Quase lá')+' · '+p+'%</h3><p class="small muted">'+(p>=80?'Agora responda as discursivas da aula e siga para a próxima.':'Releia as seções das questões que você errou e refaça o quiz. Todas as aulas continuam abertas.')+'</p><div class="actions"><button class="btn pri" data-bq="aula" data-v="'+Z.meta.a+'">Voltar à aula (discursivas)</button>'+(nx?'<button class="btn ghost" data-bq="aula" data-v="'+nx.id+'">Próxima aula</button>':'')+'</div></div>';
+ return h.replace('<div class="qwrap">','<div class="qwrap">'+box)};
+
+/* ---------- jogos da bioquímica ---------- */
+var _gamesBQ=VIEWS.games;
+VIEWS.games=function(){
+ if(S.subj!=='bioq')return _gamesBQ();
+ var card=function(attr,tag,t,d,meta){return '<button class="game" '+attr+'><span class="tag'+(tag[1]?' amb':'')+'">'+tag[0]+'</span><h2>'+t+'</h2><p class="muted">'+d+'</p><span class="small muted">'+meta+'</span></button>'};
+ return '<div class="top"><div><div class="eyebrow">Bioquímica · raciocínio e vias</div><h1>Games</h1></div></div>'+
+ '<div class="game feature"><span class="tag amb">Complete a via</span><h2>Vias desenhadas com lacunas</h2><p>Toque na lacuna e escolha a enzima, o intermediário ou o cofator que falta. Cada acerto vale pontos no ranking.</p><div class="actions"><button class="btn pri" data-nav="cvia">Jogar agora</button></div></div>'+
+ '<div class="grid g2">'+card('data-nav="via"',['Sequências'],'Monte a sequência','Etapas de vias, degradações e cascatas na ordem certa.',QB.filter(function(q){return q.t==='od'}).length+' sequências')+
+ card('data-act="sim"',['Simulado',1],'Simulado misto','Questões de todos os módulos de bioquímica, com explicação.','até 20 questões')+'</div>';
+};
+
+/* ---------- COMPLETE A VIA ---------- */
+var BQ_VIAS=[
+ {id:'v_pur',m:'bq_nucmet',n:'Síntese de novo das purinas',seq:[['n','Ribose-5-fosfato'],['e','PRPP-sintetase','ATP → AMP'],['n','PRPP'],['e','Glutamina-PRPP-amidotransferase','passo comprometido · glutamina'],['n','5-fosforribosilamina'],['e','Montagem do anel sobre a ribose','glicina, formil-THF, aspartato, CO₂'],['n','IMP'],['e','Adenilossuccinato-sintetase','aspartato + GTP'],['n','Adenilossuccinato'],['e','Adenilossuccinato-liase','sai fumarato'],['n','AMP']]},
+ {id:'v_gmp',m:'bq_nucmet',n:'Do IMP ao GMP',seq:[['n','IMP'],['e','IMP-desidrogenase','NAD⁺ → NADH'],['n','XMP'],['e','GMP-sintetase','glutamina + ATP'],['n','GMP']]},
+ {id:'v_pir',m:'bq_nucmet',n:'Síntese de novo das pirimidinas',seq:[['n','Glutamina + CO₂'],['e','Carbamoil-fosfato-sintetase II','2 ATP · citosol'],['n','Carbamoil-fosfato'],['e','Aspartato-transcarbamoilase','+ aspartato'],['n','Carbamoil-aspartato'],['e','Di-hidro-orotase','fecha o anel'],['n','Di-hidro-orotato'],['e','Di-hidro-orotato-desidrogenase','oxidação'],['n','Orotato'],['e','Orotato-fosforribosiltransferase','+ PRPP'],['n','OMP'],['e','OMP-descarboxilase','sai CO₂'],['n','UMP']]},
+ {id:'v_fol',m:'bq_nucmet',n:'Timidilato e ciclo do folato',seq:[['n','dUMP'],['e','Timidilato-sintase','recebe C do metileno-THF'],['n','dTMP'],['n','Di-hidrofolato (DHF)'],['e','DHF-redutase','NADPH · alvo do metotrexato'],['n','Tetra-hidrofolato (THF)'],['e','Serina-hidroximetiltransferase','serina doa o carbono'],['n','N5,N10-metileno-THF']]},
+ {id:'v_deg',m:'bq_nucmet',n:'Degradação do AMP até ácido úrico',seq:[['n','AMP'],['e','5′-nucleotidase','sai fosfato'],['n','Adenosina'],['e','Adenosina-desaminase','sai NH₃'],['n','Inosina'],['e','Nucleosídeo-purínico-fosforilase','sai ribose-1-P'],['n','Hipoxantina'],['e','Xantina-oxidase','alvo do alopurinol'],['n','Xantina'],['e','Xantina-oxidase','O₂ → H₂O₂'],['n','Ácido úrico']]},
+ {id:'v_dntp',m:'bq_nucmet',n:'Do ribonucleotídeo ao DNA',seq:[['n','NDP (ex.: ADP)'],['e','Ribonucleotídeo-redutase','NADPH via tiorredoxina'],['n','dNDP'],['e','Nucleosídeo-difosfato-cinase','ATP → ADP'],['n','dNTP'],['e','DNA-polimerase','liga no 3′-OH'],['n','DNA']]}
+];
+var CV=null;
+function cvStart(pool){
+ var v=pool[Math.floor(Math.random()*pool.length)],cand=[];v.seq.forEach(function(it,i){if(i>0||it[0]==='e')cand.push(i)});
+ var nb=Math.min(cand.length,Math.max(3,Math.round(v.seq.length*.45))),bl=shuffle(cand).slice(0,nb).sort(function(a,b){return a-b});
+ CV={v:v,pool:pool,bl:bl,f:{},sel:bl[0],chk:false,pts:CV?CV.pts:0,done:CV?CV.done:0};
+}
+function cvOpts(i){
+ var v=CV.v,k=v.seq[i][0],own=CV.bl.filter(function(j){return v.seq[j][0]===k}).map(function(j){return v.seq[j][1]});
+ var others=[];BQ_VIAS.forEach(function(w){if(w===v)return;w.seq.forEach(function(it){if(it[0]===k&&own.indexOf(it[1])<0&&others.indexOf(it[1])<0)others.push(it[1])})});
+ var all=own.concat(shuffle(others).slice(0,2));var seen={};all=all.filter(function(x){if(seen[x])return false;seen[x]=1;return true});
+ return all.sort();
+}
+VIEWS.cvia=function(){
+ var pool=BQ_VIAS.filter(function(v){return subjOf(v.m)===S.subj&&(!S.cvMod||v.m===S.cvMod)});if(!pool.length)pool=BQ_VIAS.filter(function(v){return subjOf(v.m)===S.subj});
+ if(!pool.length)return '<div class="card"><p>Nenhuma via disponível nesta matéria ainda.</p></div>';
+ if(!CV||CV.pool[0]&&subjOf(CV.pool[0].m)!==S.subj)CV=null;if(!CV)cvStart(pool);
+ var v=CV.v,ok=0;
+ var h='<div class="qwrap"><div class="qhead"><span class="eyebrow">Games · Complete a via</span><span class="small muted num">'+CV.done+' vias · '+CV.pts+' pontos</span></div><div class="chips"><span class="tag">'+esc(MOD[v.m].n)+'</span></div><h2>'+esc(v.n)+'</h2><p class="small muted">Toque numa lacuna (tracejada) e escolha o que falta. Depois toque em Conferir.</p><div class="cvpath">';
+ v.seq.forEach(function(it,i){var isB=CV.bl.indexOf(i)>=0,val=CV.f[i],cls='',lab;
+  if(isB){if(CV.chk){cls=val===it[1]?' right':' wrong';if(val===it[1])ok++}lab=val?esc(val):'?';}else lab=esc(it[1]);
+  if(it[0]==='n')h+='<button class="cvn'+(isB?' blank':'')+(CV.sel===i&&!CV.chk?' sel':'')+cls+'" '+(isB&&!CV.chk?'data-bq="cvsel" data-v="'+i+'"':'disabled')+'>'+lab+(CV.chk&&isB&&val!==it[1]?'<small>Certo: '+esc(it[1])+'</small>':'')+'</button>';
+  else h+='<div class="cve"><span class="cvarrow" aria-hidden="true"></span><button class="cvenz'+(isB?' blank':'')+(CV.sel===i&&!CV.chk?' sel':'')+cls+'" '+(isB&&!CV.chk?'data-bq="cvsel" data-v="'+i+'"':'disabled')+'>'+lab+(CV.chk&&isB&&val!==it[1]?'<small>Certo: '+esc(it[1])+'</small>':'')+'</button>'+(it[2]?'<span class="cvnote">'+esc(it[2])+'</span>':'')+'</div>';
+ });
+ h+='</div>';
+ if(!CV.chk){var i=CV.sel;h+='<div class="card grid cvopts"><span class="cl-t">'+(v.seq[i][0]==='e'?'Escolha a enzima ou etapa':'Escolha a molécula')+'</span><div class="chips">'+cvOpts(i).map(function(o){return '<button class="chip" data-bq="cvpick" data-v="'+esc(o)+'" aria-pressed="'+(CV.f[i]===o)+'">'+esc(o)+'</button>'}).join('')+'</div></div>'+
+  '<div class="actions"><button class="btn pri" data-bq="cvchk" '+(CV.bl.every(function(j){return CV.f[j]})?'':'disabled')+'>Conferir</button><button class="btn ghost" data-bq="cvnew">Outra via</button></div>';}
+ else h+='<div class="fb '+(ok===CV.bl.length?'good':'bad')+'" role="status"><span class="verdict">'+ok+' de '+CV.bl.length+' lacunas certas</span><p>'+(ok===CV.bl.length?'Via completa. ':'Releia a via inteira acima com as correções. ')+'</p></div><div class="actions"><button class="btn dark" data-bq="cvnew">Próxima via</button><button class="btn ghost" data-bq="cvsame">Refazer esta</button></div>';
+ return h+'</div>';
+};
+
+/* ---------- cliques e digitação ---------- */
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.bqta){BQD[t.dataset.bqta]=t.value;lsSet('upmed2_dc_'+t.dataset.bqta,t.value)}});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-bq]');if(!b)return;var x=b.dataset.bq,v=b.dataset.v;
+ if(x==='sub'){if(!SUBJ[v]||!SUBJ[v].on){toast(SUBJ[v]?SUBJ[v].n+' chega em breve.':'Matéria indisponível.');return}setSubj(v);return}
+ if(x==='aula'){go('aula',v);return}
+ if(x==='mtab'){S.bqTab={id:S.sub,t:v};S.keepScroll=true;render();return}
+ if(x==='quiz'){var qs=QB.filter(function(q){return q.au===v});startQuiz(shuffle(qs.slice()),'Quiz · '+auFind(v).a.t,{kind:'aula',meta:{a:v}});return}
+ if(x==='show'){var p=v.split('|'),st=auState(p[0])||{},dc=st.dc||{};if(!dc[p[1]]){var d=auFind(p[0]).a.disc[+p[1]];dc[p[1]]=d.pts.map(function(){return false})}auSave(p[0],{dc:dc});S.keepScroll=true;render();return}
+ if(x==='pt'){var q=v.split('|'),s2=auState(q[0]),arr=s2.dc[q[1]];arr[+q[2]]=!arr[+q[2]];auSave(q[0],{dc:s2.dc});S.keepScroll=true;render();return}
+ if(x==='cviam'){S.cvMod=v;CV=null;go('cvia');return}
+ if(x==='cvsel'){CV.sel=+v;S.keepScroll=true;render();return}
+ if(x==='cvpick'){CV.f[CV.sel]=v;var nxt=CV.bl.filter(function(j){return !CV.f[j]})[0];if(nxt!=null)CV.sel=nxt;S.keepScroll=true;render();return}
+ if(x==='cvchk'){CV.chk=true;var ok=CV.bl.filter(function(j){return CV.f[j]===CV.v.seq[j][1]}).length,pts=ok*5+(ok===CV.bl.length?10:0);CV.pts+=pts;CV.done++;if(pts)addGameXp('cvia',pts);if(ok===CV.bl.length){sfx('ok');floatXp(pts)}else sfx('bad');S.keepScroll=true;render();return}
+ if(x==='cvnew'){var pool=CV.pool;cvStart(pool);render();window.scrollTo(0,0);return}
+ if(x==='cvsame'){var vv=CV.v,pts2=CV.pts,dn=CV.done;cvStart([vv]);CV.pool=BQ_VIAS.filter(function(w){return subjOf(w.m)===S.subj});CV.pts=pts2;CV.done=dn;render();return}
+});
+
+/* ---------- versão e textos gerais ---------- */
+APP_VERSION='4.0.0';
+VERSIONS.unshift({v:'4.0.0',date:'30/11/2026',changes:['Up-MED vira plataforma de várias matérias: seletor de matéria no topo do painel e na barra lateral, e a tela Matérias com todas as disciplinas. Cada matéria tem cor e painel próprios; pontos e ranking somam tudo.','Nova matéria: Bioquímica (em vermelho), com método próprio. Cada módulo é uma trilha de aulas curtas, do zero e progressivas, com esquemas, perguntas Confira no texto, quiz da aula (meta de 80%) e discursivas com resposta-modelo e autoavaliação.','Primeiros módulos completos: Nucleotídeos e ácidos nucleicos (3 aulas) e Metabolismo dos nucleotídeos (5 aulas), com cerca de 50 questões de vários formatos e explicação em três níveis.','Novo game da bioquímica: Complete a via. A via aparece desenhada com lacunas e você escolhe a enzima ou a molécula que falta.','A neuroanatomia continua igual, com estação do dia e prova prática; a revisão do dia passa a mostrar só as questões da matéria aberta.'],tests:['Trocar de Neuroanatomia para Bioquímica e voltar, no celular e no computador.','Abrir a aula 1, responder um Confira, fazer o quiz e conferir a nota na trilha.','Escrever uma discursiva, ver a resposta-modelo e marcar os pontos.','Jogar Complete a via até o fim e conferir os pontos no ranking.'],analysis:'As trilhas de Coagulação e de Regulação hormonal e integração metabólica aparecem como em produção e entram nas próximas versões. A busca ainda não procura dentro das aulas da bioquímica. As discursivas ficam salvas no aparelho; a autoavaliação vai para a conta.'});
+var _raBQ=renderAuth;renderAuth=function(m,t){_raBQ(m,t);var p=document.querySelector('.auth-hero p');if(p)p.textContent='Medicina em questões: neuroanatomia, bioquímica e as próximas matérias, com aulas, games e ranking da turma.'};
+
+/*/BQAPP*/
 window.UPMED={boot:boot};
 boot();
 
