@@ -4934,6 +4934,8 @@ MODULES.forEach(function(m){if(!RESUMO[m.id])RESUMO[m.id]={pts:[],clin:[]}});
 
 
 
+
+
 <!--BQDATA--><script>
 /* ===== Camada 1b — Bioquímica: módulos, trilhas, questões e figuras ===== */
 var BQ_MODS=[
@@ -5351,6 +5353,346 @@ BQ("bq_nucmet","bq_nm_5",L(mc("bq_nucmet",2,"A trimetoprima é antibiótico porq
 BQ("bq_nucmet","bq_nm_5",L(mc("bq_nucmet",1,"A hidroxiureia inibe:",["Ribonucleotídeo-redutase","Timidilato-sintase","DHF-redutase","Amidotransferases"],"Falta de dNTPs."),"Sem conversão de NDP em dNDP, a replicação para.","Usada em neoplasias mieloproliferativas e na anemia falciforme."));
 BQ("bq_nucmet","",as("bq_nucmet",2,"Associe o fármaco ao alvo.",[["Metotrexato","DHF-redutase humana"],["5-fluoruracila","Timidilato-sintase"],["Hidroxiureia","Ribonucleotídeo-redutase"],["Azasserina","Amidotransferases"],["Alopurinol","Xantina-oxidase"]],"Mapa clássico de prova."));
 RESUMO.bq_nucmet={pts:["Estoque celular de nucleotídeos é mínimo: células que se dividem dependem da síntese contínua.","De novo (moléculas simples, gasta ATP) × salvamento (bases livres + PRPP, barato).","PRPP-sintetase: ribose-5-P + ATP → PRPP + AMP; PRPP é usado nas três rotas.","Purinas: anel montado sobre o PRPP; doadores glicina, glutamina, aspartato, CO₂ e formil-THF.","Passo comprometido: glutamina-PRPP-amidotransferase, inibida por IMP, AMP e GMP.","IMP → AMP (aspartato, GTP) e IMP → XMP → GMP (glutamina, ATP).","Pirimidinas: CPS II (citosol, glutamina) → carbamoil-aspartato → orotato + PRPP → UMP → UTP → CTP.","Ribonucleotídeo-redutase: NDP → dNDP (NADPH); ATP ativa, dATP inibe.","dUMP → dTMP (timidilato-sintase, metileno-THF → DHF); DHF-redutase regenera THF.","Purinas → hipoxantina/xantina → ácido úrico (xantina-oxidase); pirimidinas → produtos solúveis."],clin:["Gota: hiperuricemia e cristais de urato; alopurinol inibe a xantina-oxidase.","Lesch-Nyhan: falta de HGPRT; ácido úrico alto, automutilação, ligada ao X.","SCID por ADA: dATP inibe a RNR nos linfócitos.","Acidúria orótica: megaloblastose refratária a B12/folato, amônia normal; trata com uridina.","5-FU (timidilato-sintase), metotrexato (DHF-redutase), trimetoprima (DHF-redutase bacteriana), hidroxiureia (RNR)."]};
+
+/* =========================================================
+   MÓDULO 3 — BIOQUÍMICA DA COAGULAÇÃO
+   ========================================================= */
+var BQ_VX=[];
+FIG.bq_hemost=function(){
+ return bqSvg(720,250,"Etapas da hemostasia",
+ fbox(10,20,160,56,"Lesão do vaso","fg-box","colágeno exposto")+bqA(170,48,200,48)+
+ fbox(200,20,160,56,"Vasoconstrição","fg-box","reduz o fluxo")+bqA(360,48,390,48)+
+ fbox(390,20,160,56,"Tampão plaquetário","fg-hi","hemostasia primária")+bqA(550,48,580,48)+
+ fbox(580,20,130,56,"Coágulo de fibrina","fg-acc","secundária")+
+ bqA(645,76,645,126)+fbox(560,128,150,56,"Fibrinólise","fg-box","plasmina dissolve")+
+ bqT(390,120,"Plaquetas ativadas:","fg-b","start")+bqT(390,140,"• aderem ao colágeno","fg-t","start")+bqT(390,158,"• liberam tromboxano A₂","fg-t","start")+bqT(390,176,"• expõem fosfolipídios negativos","fg-t","start")+bqT(390,194,"• servem de “bancada” da cascata","fg-t","start")+
+ bqT(20,140,"Aspirina inibe a cicloxigenase","fg-t","start")+bqT(20,158,"→ menos tromboxano","fg-t","start")+bqT(20,176,"→ menos agregação","fg-t","start"));
+};
+FIG.bq_cascata=function(){
+ var h='';
+ h+=fbox(20,10,220,48,"Fator tecidual + VIIa","fg-hi","início (via extrínseca)");
+ h+=fbox(480,10,220,48,"XII → XIa","fg-box","via intrínseca (contato)");
+ h+=bqA(130,58,300,120)+bqA(590,58,590,74);
+ h+=fbox(480,76,220,44,"IXa + VIIIa","fg-box","“tenase”");
+ h+=bqA(150,58,520,84);
+ h+=bqA(560,120,420,140);
+ h+=fbox(260,122,200,48,"Xa + Va","fg-acc","“protrombinase”");
+ h+=bqA(360,170,360,196);
+ h+=fbox(150,198,180,44,"Protrombina (II)","fg-box")+bqA(330,220,388,220)+fbox(390,198,180,44,"Trombina (IIa)","fg-acc");
+ h+=bqA(480,242,480,268);
+ h+=fbox(150,270,180,44,"Fibrinogênio","fg-box")+bqA(330,292,388,292)+fbox(390,270,180,44,"Fibrina","fg-hi");
+ h+=bqA(480,314,480,334)+fbox(360,336,240,40,"Fibrina com ligações cruzadas","fg-hi");
+ h+=bqT(350,360,"XIIIa (transglutaminase)","fg-s","end");
+ h+='<path class="fg-arrow" d="M572 214 Q690 170 640 122"/>'+bqT(712,262,"trombina ativa V, VIII, XI","fg-s","end")+bqT(712,276,"(amplificação)","fg-s","end");
+ return bqSvg(720,390,"Cascata da coagulação",h);
+};
+FIG.bq_vitk=function(){
+ return bqSvg(720,300,"Ciclo da vitamina K e a carboxilação dos fatores",
+ fbox(20,30,230,60,"Fator com Glu","fg-box","II, VII, IX, X, proteínas C e S")+bqA(250,60,330,60)+bqT(290,48,"carboxilase","fg-s")+
+ fbox(330,30,230,60,"Fator com Gla","fg-acc","prende Ca²⁺")+bqA(560,60,600,60)+fbox(600,30,110,60,"Ancora","fg-hi","na plaqueta")+
+ fbox(60,170,200,48,"Vitamina K reduzida","fg-hi")+fbox(400,170,220,48,"Vitamina K epóxido","fg-box")+
+ bqA(240,170,290,100)+bqT(232,140,"doa o poder redutor","fg-s","end")+
+ '<path class="fg-arrow" d="M400 210 Q330 260 260 210"/>'+bqT(330,270,"epóxido-redutase","fg-b")+bqT(330,288,"(bloqueada pela varfarina)","fg-s")+
+ '<path class="fg-line" d="M290 100 Q350 140 420 170"/>');
+};
+FIG.bq_freios=function(){
+ var h='';
+ h+=fbox(260,10,200,44,"Trombina","fg-acc");
+ h+=bqA(300,54,140,96)+bqA(420,54,580,96);
+ h+=fbox(20,98,240,56,"Antitrombina","fg-box","inativa trombina e Xa")+fbox(480,98,220,56,"Trombina + trombomodulina","fg-box","no endotélio");
+ h+=bqA(140,154,140,186)+bqT(152,176,"heparina potencializa","fg-s","start");
+ h+=fbox(20,188,240,44,"Trombina e Xa desligados","fg-hi");
+ h+=bqA(590,154,590,186)+fbox(480,188,220,48,"Proteína C ativada","fg-acc","+ proteína S");
+ h+=bqA(590,236,590,262)+fbox(480,264,220,44,"Cliva Va e VIIIa","fg-hi");
+ h+=fbox(20,264,240,44,"TFPI","fg-box","desliga TF-VIIa-Xa");
+ h+=bqT(360,340,"Fator V de Leiden: Va resistente à proteína C → risco de trombose","fg-t");
+ return bqSvg(720,355,"Freios naturais da coagulação",h);
+};
+
+TRILHA.bq_coag=[
+ {id:"bq_cg_1",t:"Hemostasia e plaquetas",d:"Por que o sangue coagula, as fases da hemostasia e o papel das plaquetas",b:[
+  {t:"O problema que a coagulação resolve",b:[
+   ["p","O sangue precisa ser líquido para circular, mas, quando um vaso se rompe, precisa virar sólido **naquele ponto** em segundos. **Hemostasia** é o conjunto de mecanismos que estanca o sangramento sem entupir o resto da circulação."],
+   ["fig","bq_hemost","As etapas da hemostasia, da lesão à fibrinólise."],
+   ["ol",["**Vasoconstrição:** o vaso lesado se contrai e reduz o fluxo.","**Hemostasia primária:** as plaquetas formam um tampão frouxo.","**Hemostasia secundária:** a cascata da coagulação produz **fibrina**, que amarra o tampão.","**Fibrinólise:** depois do reparo, a **plasmina** dissolve o coágulo."]]]},
+  {t:"Plaquetas: os primeiros a chegar",b:[
+   ["p","**Plaquetas** são fragmentos de célula, sem núcleo, que circulam inativos. Quando a parede do vaso se rompe, o **colágeno** que fica embaixo do endotélio entra em contato com o sangue, e as plaquetas que encostam nele **se ativam**."],
+   ["ul",["Aderem ao colágeno e mudam de forma.","Liberam **tromboxano A₂**, que ativa mais plaquetas: o tampão cresce.","Expõem na membrana **fosfolipídios com carga negativa** (fosfatidilserina). Essa superfície vira a “bancada de trabalho” onde os fatores da coagulação se reúnem."]],
+   ["key","O tampão plaquetário é frouxo. Quem o torna firme é a fibrina, produzida pela cascata."],
+   ["clin","A **aspirina** inibe a **cicloxigenase** das plaquetas, que fica bloqueada pelo resto da vida da plaqueta (cerca de 7 a 10 dias). Menos tromboxano significa menos agregação, e por isso ela é usada na prevenção de infarto e AVC."],
+   ["chk","O que ativa as plaquetas no local da lesão?",["O colágeno exposto sob o endotélio","A heparina","A vitamina K","A plasmina"],0]]}
+ ],
+ disc:[
+  {q:"Por que a aspirina, mesmo em dose baixa, diminui a formação de trombos arteriais?",r:"A aspirina inibe de forma irreversível a cicloxigenase das plaquetas. Sem essa enzima, a plaqueta produz menos tromboxano A₂, que é o sinal que recruta e ativa outras plaquetas. Como a plaqueta não tem núcleo, não consegue fabricar enzima nova e fica inibida durante toda a sua vida, reduzindo a agregação.",pts:["Inibe a cicloxigenase das plaquetas","Menos tromboxano A₂ → menos agregação","Efeito dura a vida da plaqueta (sem núcleo)"]}
+ ]},
+ {id:"bq_cg_2",t:"A cascata da coagulação",d:"Zimogênios, amplificação, fator tecidual, trombina e as vias intrínseca e extrínseca",b:[
+  {t:"Cascata de zimogênios",b:[
+   ["p","A maioria dos fatores da coagulação são **zimogênios**: enzimas fabricadas na forma **inativa** (pelo fígado) que só funcionam depois de serem **cortadas** por outra enzima. Quase todos são **serino-proteases**, enzimas que cortam outras proteínas."],
+   ["p","Numa **cascata**, a enzima A ativa muitas moléculas de B, cada B ativa muitas de C, e assim por diante. Um sinal pequeno no começo vira uma resposta **enorme e rápida** no fim. Como a ativação é por corte, cada passo é **irreversível**."],
+   ["mn","Nomenclatura: o fator ativo leva um **“a”**. Fator X é o zimogênio; fator Xa é a enzima pronta."]]},
+  {t:"Como tudo começa: o fator tecidual",b:[
+   ["fig","bq_cascata","Visão geral da cascata, do fator tecidual à fibrina."],
+   ["ol",["A lesão expõe o **fator tecidual (TF)**, proteína das células abaixo do endotélio. Ele **não existe no sangue**, por isso essa via se chama **extrínseca** (ou tecidual).","Sempre circula um pouquinho de **fator VIIa**. Ele se liga ao TF e o complexo **TF-VIIa** ativa o **fator X**.","O **Xa**, junto com o **Va** e sobre a membrana da plaqueta, corta a **protrombina** (fator II) em **trombina**.","A **trombina** corta o **fibrinogênio** em **fibrina**."]],
+   ["key","O complexo TF-VIIa dá a largada, mas é rapidamente desligado (pelo TFPI). O que sustenta o coágulo é a amplificação."]]},
+  {t:"Amplificação: a trombina acelera a própria produção",b:[
+   ["ul",["A trombina ativa os fatores **V, VIII e XI**.","O **XIa** ativa o **IX**, e o TF-VIIa também ativa o IX.","O complexo **IXa + VIIIa** (“tenase”) produz muito mais Xa.","Mais Xa → mais trombina → mais ativação. É uma alça de retroalimentação positiva."]],
+   ["p","A **via intrínseca** (ou de contato) tem todos os seus componentes no próprio plasma: XII → XI → IX. Ela reforça a produção de Xa. As duas vias convergem no **fator X**, e daí em diante é a **via comum**: X → trombina → fibrina."],
+   ["clin","Exames: o **TP/INR** avalia a via extrínseca e a comum (é sensível ao fator VII) e é usado para monitorar a varfarina. O **TTPa** avalia a via intrínseca e a comum e é usado para monitorar a heparina não fracionada."],
+   ["chk","Onde as vias intrínseca e extrínseca se encontram?",["Na ativação do fator X","Na ativação do fator VII","No fibrinogênio","Na plasmina"],0]]}
+ ],
+ disc:[
+  {q:"Por que organizar a coagulação como uma cascata de zimogênios é vantajoso?",r:"Porque cada enzima ativa muitas moléculas da etapa seguinte, amplificando um sinal pequeno numa resposta grande e rápida. Como os fatores circulam inativos e só são ativados por corte no local da lesão, o sangue não coagula à toa, e cada etapa ativada é irreversível. Há também vários pontos onde a resposta pode ser regulada.",pts:["Amplificação em cada etapa","Fatores circulam inativos (zimogênios)","Ativação por corte, localizada e irreversível","Muitos pontos de controle"]},
+  {q:"Explique como a trombina aumenta a própria produção.",r:"Além de transformar fibrinogênio em fibrina, a trombina ativa os fatores V, VIII e XI. O XIa ativa o IX; o IXa com VIIIa forma a tenase, que gera muito Xa; o Xa com Va forma a protrombinase, que gera mais trombina. É uma retroalimentação positiva que sustenta o coágulo depois que o TF-VIIa é desligado.",pts:["Trombina ativa V, VIII e XI","IXa+VIIIa gera mais Xa","Xa+Va gera mais trombina","Retroalimentação positiva"]}
+ ]},
+ {id:"bq_cg_3",t:"Fibrina e vitamina K",d:"Do fibrinogênio à rede de fibrina, o fator XIII, a carboxilação e a varfarina",b:[
+  {t:"Do fibrinogênio à fibrina",b:[
+   ["p","O **fibrinogênio** é uma proteína solúvel e abundante no plasma, formada por três pares de cadeias (α₂β₂γ₂). A **trombina** corta pequenos peptídeos das pontas das cadeias α e β (os **fibrinopeptídeos**)."],
+   ["ol",["Sem esses peptídeos, aparecem pontas novas que se **encaixam** em outras moléculas.","Os **monômeros de fibrina** se alinham e formam fibras: é o **polímero de fibrina**, ainda frouxo.","O **fator XIIIa**, uma **transglutaminase**, cria **ligações covalentes** entre uma lisina de uma cadeia e uma glutamina de outra. A rede fica firme e resistente."]],
+   ["key","Trombina transforma fibrinogênio em fibrina; o fator XIIIa costura as fibras com ligações covalentes."]]},
+  {t:"Vitamina K: o “gancho” que prende os fatores",b:[
+   ["fig","bq_vitk","A vitamina K permite transformar Glu em Gla; a varfarina bloqueia a reciclagem da vitamina."],
+   ["p","Os fatores **II (protrombina), VII, IX e X**, e as proteínas anticoagulantes **C e S**, precisam de um acabamento depois de fabricados: alguns resíduos de **glutamato (Glu)** recebem um grupo carboxila extra e viram **γ-carboxiglutamato (Gla)**. A enzima que faz isso **depende da vitamina K**."],
+   ["p","Os resíduos Gla prendem **cálcio**, e o cálcio faz a ponte com os **fosfolipídios negativos** da plaqueta ativada. Assim, os fatores ficam concentrados exatamente onde o coágulo deve se formar."],
+   ["mn","Fatores dependentes de vitamina K: **2, 7, 9 e 10** (“1972”) + proteínas **C e S**."],
+   ["chk","Qual é a função dos resíduos Gla nos fatores da coagulação?",["Ligar cálcio e ancorar o fator na membrana da plaqueta","Cortar o fibrinogênio","Inibir a trombina","Formar ligações cruzadas na fibrina"],0]]},
+  {t:"Varfarina e a clínica da vitamina K",b:[
+   ["p","Na carboxilação, a vitamina K é convertida em **epóxido** e precisa ser **reciclada** pela **epóxido-redutase**. A **varfarina** (um cumarínico) bloqueia essa enzima: a vitamina K não volta à forma ativa e o fígado passa a liberar fatores **sem Gla**, que não se prendem à plaqueta."],
+   ["clin","A varfarina demora alguns dias para agir, porque os fatores já carboxilados precisam ser consumidos; é monitorada pelo **TP/INR**. Seu antídoto é a **vitamina K**. Recém-nascidos têm pouca vitamina K e recebem uma dose ao nascer para prevenir a doença hemorrágica do recém-nascido."]]}
+ ],
+ disc:[
+  {q:"Explique por que a varfarina é anticoagulante, partindo do papel da vitamina K.",r:"Os fatores II, VII, IX e X precisam ter resíduos de Glu convertidos em Gla por uma carboxilase dependente de vitamina K. Nessa reação, a vitamina K vira epóxido e precisa ser reciclada pela epóxido-redutase. A varfarina inibe essa redutase, a vitamina K ativa acaba e os fatores são liberados sem Gla. Sem Gla eles não ligam cálcio nem se ancoram nas plaquetas, e a coagulação fica deficiente.",pts:["Fatores II, VII, IX, X precisam de Gla","Carboxilação depende de vitamina K","Varfarina bloqueia a epóxido-redutase (reciclagem)","Fatores sem Gla não ancoram na plaqueta"]},
+  {q:"Qual a função do fator XIII no coágulo?",r:"O fator XIIIa é uma transglutaminase que forma ligações covalentes entre resíduos de lisina e glutamina de monômeros de fibrina vizinhos. Isso transforma o polímero frouxo em uma rede firme e mais resistente à dissolução.",pts:["XIIIa é uma transglutaminase","Liga lisina e glutamina de forma covalente","Rede de fibrina fica firme"]}
+ ]},
+ {id:"bq_cg_4",t:"Freios, doenças e anticoagulantes",d:"TFPI, antitrombina, proteína C, hemofilias, trombofilias e fármacos",b:[
+  {t:"Os freios naturais",b:[
+   ["fig","bq_freios","A própria trombina ajuda a desligar a cascata."],
+   ["ul",["**TFPI** (inibidor da via do fator tecidual): desliga o complexo TF-VIIa-Xa logo depois da largada.","**Antitrombina**: inibidor de serino-protease que se prende à trombina e ao Xa e os inativa. A **heparina** aumenta muito a afinidade da antitrombina por eles.","**Proteína C**: a trombina, ligada à **trombomodulina** do endotélio saudável, ativa a proteína C. A proteína C ativada, com a **proteína S**, corta e inativa os fatores **Va e VIIIa**.","**Fibrinólise**: o ativador do plasminogênio tecidual (**tPA**) converte plasminogênio em **plasmina**, que dissolve a fibrina."]],
+   ["key","A trombina tem duas caras: no local da lesão produz fibrina; no endotélio sadio, ligada à trombomodulina, liga o freio da proteína C."]]},
+  {t:"Quando falta um fator: hemofilias",b:[
+   ["ul",["**Hemofilia A:** falta de **fator VIII**; é a mais comum.","**Hemofilia B:** falta de **fator IX**.","As duas são **ligadas ao X** e afetam sobretudo homens. Sangramentos em articulações (hemartroses) e músculos são típicos; o **TTPa** fica alargado."]],
+   ["clin","O tratamento é repor o fator que falta. Mulheres portadoras costumam não ter sangramentos importantes."]]},
+  {t:"Quando falta um freio: trombofilias",b:[
+   ["ul",["Deficiência de **antitrombina**, **proteína C** ou **proteína S** → risco de trombose.","**Fator V de Leiden:** mutação que deixa o fator Va **resistente à proteína C ativada**. É a trombofilia hereditária mais comum em pessoas de origem europeia."]],
+   ["chk","No fator V de Leiden, o problema é:",["O Va não é inativado pela proteína C ativada","Falta fator V","Falta vitamina K","A plasmina não funciona"],0]]},
+  {t:"Mapa dos fármacos",b:[
+   ["tbl",[["Fármaco","Como age","Monitorização / antídoto"],["Aspirina","Inibe a cicloxigenase das plaquetas (menos tromboxano)","Efeito dura 7 a 10 dias"],["Heparina","Potencializa a antitrombina contra trombina e Xa","TTPa; antídoto: protamina"],["Varfarina","Bloqueia a reciclagem da vitamina K (fatores sem Gla)","TP/INR; antídoto: vitamina K"],["Trombolíticos (alteplase)","Ativam o plasminogênio em plasmina","Usados no infarto e AVC isquêmico agudos"]]],
+   ["mn","“**TP-WET**”: **W**arfarina (varfarina) age na via **E**xtrínseca e é monitorada pelo **TP**. “**TTPa-HInt**”: **H**eparina, via **Int**rínseca, **TTPa**."]]}
+ ],
+ disc:[
+  {q:"Explique por que a deficiência de proteína C aumenta o risco de trombose.",r:"A proteína C, ativada pela trombina ligada à trombomodulina, corta e inativa os fatores Va e VIIIa junto com a proteína S. Esses fatores são os aceleradores dos complexos que geram Xa e trombina. Sem proteína C, Va e VIIIa ficam ativos por mais tempo, a geração de trombina continua e o coágulo se forma e cresce onde não deveria.",pts:["Proteína C ativada inativa Va e VIIIa","Depende de trombina + trombomodulina e da proteína S","Sem ela, a cascata não é desligada → trombose"]},
+  {q:"Diferencie o mecanismo da heparina e da varfarina e diga como cada uma é monitorada.",r:"A heparina age direto no sangue, aumentando a afinidade da antitrombina por trombina e Xa; tem início rápido, é monitorada pelo TTPa e revertida pela protamina. A varfarina age no fígado, bloqueando a reciclagem da vitamina K e fazendo o fígado liberar fatores II, VII, IX e X sem Gla; demora dias, é monitorada pelo TP/INR e revertida com vitamina K.",pts:["Heparina potencializa a antitrombina","Varfarina bloqueia a reciclagem da vitamina K","Heparina: TTPa e protamina","Varfarina: TP/INR e vitamina K"]}
+ ]}
+];
+
+BQ("bq_coag","bq_cg_1",L(mc("bq_coag",1,"O que ativa as plaquetas no local de uma lesão vascular?",["O colágeno exposto sob o endotélio","A heparina","A plasmina","A vitamina K"],"O contato com o colágeno ativa as plaquetas."),"Ativadas, as plaquetas aderem, liberam tromboxano A₂ e expõem fosfolipídios negativos que servem de superfície para a cascata.","Doenças do colágeno e alterações da parede vascular também podem causar sangramentos."));
+BQ("bq_coag","bq_cg_1",L(mc("bq_coag",2,"A aspirina reduz a agregação plaquetária porque:",["Inibe a cicloxigenase e reduz o tromboxano A₂","Inibe a trombina","Bloqueia a vitamina K","Ativa a plasmina"],"Menos tromboxano, menos recrutamento de plaquetas."),"A inibição é irreversível e a plaqueta, sem núcleo, não repõe a enzima: o efeito dura a vida dela.","Por isso a aspirina costuma ser suspensa alguns dias antes de certas cirurgias."));
+BQ("bq_coag","bq_cg_1",L(mc("bq_coag",1,"O tampão plaquetário torna-se firme graças a:",["Fibrina","Albumina","Colágeno circulante","Hemoglobina"],"A fibrina amarra o tampão."),"Hemostasia primária = plaquetas; secundária = fibrina gerada pela cascata.","Quem tem plaquetas normais mas falta de fator sangra de forma tardia e profunda (articulações, músculos)."));
+BQ("bq_coag","",od("bq_coag",1,"Ordene as etapas da hemostasia.",["Lesão do vaso","Vasoconstrição","Tampão plaquetário","Coágulo de fibrina","Fibrinólise"],"Primária (plaquetas) antes da secundária (fibrina); depois a dissolução."));
+
+BQ("bq_coag","bq_cg_2",L(mc("bq_coag",1,"Zimogênios são:",["Enzimas fabricadas inativas que são ativadas por corte","Inibidores de protease","Vitaminas","Fragmentos de plaqueta"],"Precisam ser cortados para funcionar."),"Os fatores da coagulação circulam como zimogênios (sintetizados no fígado) e só são ativados na lesão; o corte é irreversível.","Insuficiência hepática reduz a síntese dos fatores e prolonga o TP."));
+BQ("bq_coag","bq_cg_2",L(mc("bq_coag",2,"O início fisiológico da coagulação depende principalmente de:",["Fator tecidual + fator VIIa","Fator XII","Plasmina","Proteína C"],"A via extrínseca (tecidual) dá a largada."),"O TF fica abaixo do endotélio; exposto pela lesão, forma com o VIIa o complexo que ativa X (e IX).","A via de contato (XII) é importante em exames in vitro; quem não tem XII quase não sangra."));
+BQ("bq_coag","bq_cg_2",L(mc("bq_coag",2,"A protrombinase, que converte protrombina em trombina, é formada por:",["Xa + Va sobre fosfolipídios e cálcio","IXa + VIIIa","TF + VIIa","Trombina + trombomodulina"],"Tenase = IXa + VIIIa; protrombinase = Xa + Va."),"A montagem sobre a membrana da plaqueta, com cálcio, acelera muito a reação.","Os novos anticoagulantes orais anti-Xa agem justamente nesse ponto."));
+BQ("bq_coag","bq_cg_2",L(mc("bq_coag",2,"Além de formar fibrina, a trombina:",["Ativa os fatores V, VIII e XI","Inibe o fator X","Degrada a fibrina","Carboxila os fatores"],"Amplifica a própria produção."),"Retroalimentação positiva que sustenta a geração de trombina depois que o TF-VIIa é desligado.","Ligada à trombomodulina, a trombina ativa a proteína C, um freio."));
+BQ("bq_coag","bq_cg_2",L(mc("bq_coag",2,"O TP/INR é usado para monitorar a varfarina porque é sensível a:",["Fator VII, que tem meia-vida curta e depende de vitamina K","Fator VIII","Fator XII","Plaquetas"],"TP avalia a via extrínseca e a comum."),"O fator VII cai primeiro com a varfarina, e o TP detecta essa queda.","INR alvo comum: 2 a 3 na maioria das indicações."));
+BQ("bq_coag","",as("bq_coag",2,"Associe o complexo à função.",[["TF + VIIa","Dá a largada ativando X e IX"],["IXa + VIIIa","Tenase: gera muito Xa"],["Xa + Va","Protrombinase: gera trombina"],["Trombina + trombomodulina","Ativa a proteína C"]],"Cada complexo é uma enzima + um cofator sobre a membrana."));
+BQ("bq_coag","",od("bq_coag",2,"Ordene a via que leva à fibrina a partir da lesão.",["Exposição do fator tecidual","Complexo TF-VIIa","Ativação do fator X","Xa + Va (protrombinase)","Trombina","Fibrina"],"Largada pela via tecidual e convergência na via comum."));
+
+BQ("bq_coag","bq_cg_3",L(mc("bq_coag",1,"A trombina converte fibrinogênio em fibrina:",["Cortando os fibrinopeptídeos das cadeias α e β","Adicionando cálcio","Fosforilando o fibrinogênio","Formando ligações cruzadas"],"As pontas novas se encaixam e polimerizam."),"As ligações covalentes vêm depois, pelo fator XIIIa.","Fibrinogênio baixo (CIVD, hepatopatia grave) causa sangramento."));
+BQ("bq_coag","bq_cg_3",L(mc("bq_coag",2,"O fator XIIIa:",["É uma transglutaminase que liga lisina e glutamina entre monômeros de fibrina","Corta o fibrinogênio","Ativa a proteína C","Recicla a vitamina K"],"Torna a rede firme e covalente."),"Sem XIII, o coágulo se forma, mas é frágil e se desfaz: sangramento tardio.","Deficiência de XIII pode ter TP e TTPa normais."));
+BQ("bq_coag","bq_cg_3",L(mc("bq_coag",1,"São fatores dependentes de vitamina K:",["II, VII, IX e X (e proteínas C e S)","V e VIII","XI e XII","I e XIII"],"Mnemônico: 1972."),"Todos recebem resíduos Gla, que ligam cálcio.","Deficiência de vitamina K (má absorção, antibióticos, recém-nascido) prolonga TP."));
+BQ("bq_coag","bq_cg_3",L(mc("bq_coag",2,"A função dos resíduos Gla é:",["Ligar cálcio e ancorar o fator nos fosfolipídios negativos da plaqueta","Cortar substratos","Inibir a antitrombina","Formar a fibrina"],"Gla = γ-carboxiglutamato."),"Sem Gla, o fator circula, mas não se concentra no local da lesão.","Por isso os tubos de coleta com citrato (que retira cálcio) impedem a coagulação da amostra."));
+BQ("bq_coag","bq_cg_3",L(cs("bq_coag",3,"Paciente em uso de varfarina chega com INR muito elevado e sangramento gengival. A conduta que corrige a causa bioquímica é:",["Administrar vitamina K","Administrar protamina","Suspender a aspirina","Dar heparina"],"Vitamina K permite voltar a carboxilar os fatores."),"A varfarina bloqueia a reciclagem da vitamina K; vitamina K em excesso contorna o bloqueio. Em sangramento grave, também se repõem fatores prontos.","Protamina é o antídoto da heparina, não da varfarina."));
+BQ("bq_coag","",gp("bq_coag",2,"A varfarina inibe a enzima vitamina K ____-redutase.",["epóxido","epoxido"],"Bloqueia a reciclagem da vitamina K."));
+
+BQ("bq_coag","bq_cg_4",L(mc("bq_coag",2,"A heparina age como anticoagulante porque:",["Aumenta a afinidade da antitrombina pela trombina e pelo Xa","Bloqueia a vitamina K","Inibe a cicloxigenase","Ativa a plasmina"],"Potencializa um freio natural."),"Ação imediata no sangue; monitorada pelo TTPa (heparina não fracionada).","Antídoto: protamina. Deficiência de antitrombina reduz a resposta à heparina."));
+BQ("bq_coag","bq_cg_4",L(mc("bq_coag",2,"A proteína C ativada, com a proteína S:",["Inativa os fatores Va e VIIIa","Ativa o fator X","Converte fibrinogênio","Carboxila os fatores"],"Desliga os aceleradores."),"É ativada pela trombina ligada à trombomodulina no endotélio sadio.","Deficiências de C e S causam trombose; necrose cutânea pode ocorrer no início da varfarina em deficientes de proteína C."));
+BQ("bq_coag","bq_cg_4",L(cs("bq_coag",2,"Menino de 4 anos com hemartroses de repetição, TTPa alargado, TP e plaquetas normais e tio materno com quadro semelhante. Deficiência mais provável:",["Fator VIII","Fator VII","Vitamina K","Plaquetas"],"Hemofilia A, ligada ao X."),"TTPa alargado aponta para a via intrínseca (VIII, IX, XI); herança pelo lado materno sugere ligação ao X. A hemofilia A é a mais comum.","Hemofilia B (fator IX) tem quadro igual; a dosagem dos fatores define."));
+BQ("bq_coag","bq_cg_4",L(mc("bq_coag",2,"No fator V de Leiden:",["O fator Va resiste à inativação pela proteína C ativada","Falta fator V","Falta proteína S","A trombina não se forma"],"Trombofilia hereditária."),"O Va permanece ativo por mais tempo, aumentando a geração de trombina e o risco de trombose venosa.","Risco maior com anticoncepcional com estrogênio, gestação e imobilização."));
+BQ("bq_coag","bq_cg_4",L(mc("bq_coag",1,"A enzima que dissolve a fibrina é a:",["Plasmina","Trombina","Antitrombina","Proteína C"],"Ativada pelo tPA a partir do plasminogênio."),"A fibrinólise remove o coágulo após o reparo.","Alteplase (tPA recombinante) é usada no AVC isquêmico agudo dentro da janela terapêutica."));
+BQ("bq_coag","",as("bq_coag",2,"Associe o fármaco ao mecanismo.",[["Aspirina","Inibe a cicloxigenase plaquetária"],["Heparina","Potencializa a antitrombina"],["Varfarina","Bloqueia a reciclagem da vitamina K"],["Alteplase","Converte plasminogênio em plasmina"]],"Antiagregante, anticoagulantes e trombolítico."));
+BQ("bq_coag","",ar("bq_coag",3,"Pacientes com deficiência de antitrombina podem responder mal à heparina.","A heparina atua aumentando a ação da antitrombina sobre trombina e fator Xa.",0,"As duas são verdadeiras e a razão explica: sem antitrombina, a heparina não tem em quem agir."));
+RESUMO.bq_coag={pts:["Hemostasia: vasoconstrição → tampão plaquetário → fibrina → fibrinólise.","Colágeno exposto ativa plaquetas; elas liberam tromboxano A₂ e expõem fosfolipídios negativos.","Fatores são zimogênios (serino-proteases) feitos no fígado; cascata = amplificação irreversível.","Largada: TF + VIIa ativa X (e IX). Xa + Va (protrombinase) gera trombina.","Trombina ativa V, VIII e XI; IXa + VIIIa (tenase) gera mais Xa.","Trombina corta fibrinogênio em fibrina; XIIIa (transglutaminase) faz ligações cruzadas.","Vitamina K: Glu → Gla em II, VII, IX, X, C e S; Gla liga Ca²⁺ e ancora na plaqueta.","Freios: TFPI, antitrombina (+ heparina), proteína C ativada + S (cortam Va e VIIIa), plasmina."],clin:["Aspirina: inibe cicloxigenase plaquetária.","Heparina: potencializa antitrombina; TTPa; antídoto protamina.","Varfarina: bloqueia a epóxido-redutase; TP/INR; antídoto vitamina K.","Hemofilia A (VIII) e B (IX): ligadas ao X, TTPa alargado.","Fator V de Leiden e deficiências de C, S e antitrombina: trombose."]};
+BQ_VX.push(
+ {id:'v_coag',m:'bq_coag',n:'Da lesão à fibrina',seq:[['n','Fator tecidual exposto'],['e','Complexo TF-VIIa','largada'],['n','Fator Xa'],['e','Protrombinase (Xa + Va)','sobre a plaqueta, com Ca²⁺'],['n','Trombina'],['e','Trombina corta fibrinopeptídeos','fibrinogênio → monômeros'],['n','Fibrina'],['e','Fator XIIIa','transglutaminase'],['n','Fibrina com ligações cruzadas']]},
+ {id:'v_vitk',m:'bq_coag',n:'Ciclo da vitamina K',seq:[['n','Fator com Glu'],['e','Carboxilase dependente de vitamina K','Glu → Gla'],['n','Fator com Gla'],['n','Vitamina K epóxido'],['e','Epóxido-redutase','bloqueada pela varfarina'],['n','Vitamina K reduzida']]},
+ {id:'v_protc',m:'bq_coag',n:'O freio da proteína C',seq:[['n','Trombina'],['e','Trombomodulina','endotélio sadio'],['n','Proteína C ativada'],['e','Proteína S','cofator'],['n','Va e VIIIa inativados']]}
+);
+
+/* =========================================================
+   MÓDULO 4 — REGULAÇÃO HORMONAL E INTEGRAÇÃO METABÓLICA
+   ========================================================= */
+FIG.bq_orgaos=function(){
+ var h='';
+ h+=fbox(260,10,200,60,"Fígado","fg-acc","distribui combustível");
+ h+=fbox(10,130,170,60,"Cérebro","fg-box","glicose; cetonas no jejum");
+ h+=fbox(200,130,150,60,"Músculo","fg-box","glicogênio próprio");
+ h+=fbox(370,130,160,60,"Tecido adiposo","fg-hi","estoca triacilglicerol");
+ h+=fbox(550,130,160,60,"Hemácia","fg-box","só glicólise → lactato");
+ h+=bqA(300,70,95,128)+bqT(160,96,"glicose","fg-s");
+ h+=bqA(420,128,420,74)+bqT(472,104,"glicerol, ácidos graxos","fg-s");
+ h+=bqA(320,70,290,128)+bqT(270,100,"glicose","fg-s","end");
+ h+=bqA(630,128,450,72)+bqT(600,96,"lactato (Cori)","fg-s");
+ h+=bqA(275,190,320,74);
+ h+=bqT(360,226,"músculo devolve lactato e alanina ao fígado","fg-s");
+ h+=bqT(360,250,"fígado devolve glicose e, no jejum, corpos cetônicos","fg-s");
+ return bqSvg(720,265,"Divisão de trabalho entre os órgãos",h);
+};
+FIG.bq_insgluc=function(){
+ var h='';
+ h+=fbox(10,10,330,46,"Glicose alta → INSULINA (célula β)","fg-acc");
+ h+=fbox(380,10,330,46,"Glicose baixa → GLUCAGON (célula α)","fg-hi");
+ var L=["Capta glicose (GLUT4) no músculo e no adiposo","Faz glicogênio","Acelera a glicólise (↑ frutose-2,6-bisfosfato)","Faz ácidos graxos e triacilglicerol","Freia lipólise e gliconeogênese"];
+ var R=["Age no fígado (receptor → AMPc → PKA)","Quebra glicogênio","Faz gliconeogênese (↓ frutose-2,6-bisfosfato)","Inativa a piruvato-cinase hepática","Libera ácidos graxos do adiposo"];
+ L.forEach(function(t,i){h+=bqT(20,86+i*30,"• "+t,"fg-t","start")});R.forEach(function(t,i){h+=bqT(390,86+i*30,"• "+t,"fg-t","start")});
+ h+='<path class="fg-line" d="M360 60 V230"/>';
+ h+=bqT(175,250,"armazenar","fg-b")+bqT(545,250,"mobilizar","fg-b");
+ return bqSvg(720,265,"Insulina versus glucagon",h);
+};
+FIG.bq_beta=function(){
+ var h='';
+ var B=[["Glicose entra (GLUT2)",""],["Glicocinase → glicólise",""],["↑ ATP/ADP",""],["Canal de K⁺-ATP fecha","alvo das sulfonilureias"],["Membrana despolariza",""],["Canal de Ca²⁺ abre",""],["Exocitose de insulina",""]];
+ B.forEach(function(b,i){var y=10+i*48;h+=fbox(200,y,320,38,b[0],i===6?'fg-acc':(i===3?'fg-hi':'fg-box'));if(b[1])h+=bqT(530,y+24,b[1],"fg-s","start");if(i<6)h+=bqA(360,y+38,360,y+48)});
+ return bqSvg(720,350,"Secreção de insulina pela célula beta",h);
+};
+FIG.bq_jejum=function(){
+ var h='';
+ var C=[["Alimentado","0–4 h","Insulina alta","Glicose da refeição; estoca glicogênio e gordura","fg-acc"],["Jejum curto","4–24 h","Glucagon alto","Glicogenólise hepática, depois gliconeogênese","fg-hi"],["Jejum prolongado","dias","Glucagon + cortisol","Gliconeogênese a partir de aminoácidos e glicerol; corpos cetônicos","fg-box"],["Jejum muito longo","semanas","Poupar proteína","Cérebro usa muitos corpos cetônicos; menos proteína degradada","fg-box"]];
+ C.forEach(function(c,i){var x=10+i*178;h+='<rect x="'+x+'" y="10" width="168" height="220" rx="10" class="'+c[4]+'"/>'+bqT(x+84,36,c[0],"fg-b")+bqT(x+84,54,c[1],"fg-s")+bqT(x+84,80,c[2],"fg-t");
+  var words=c[3].split(' '),line='',ly=110;words.forEach(function(w){if((line+' '+w).length>22){h+=bqT(x+84,ly,line.trim(),"fg-s");ly+=16;line=w}else line+=' '+w});h+=bqT(x+84,ly,line.trim(),"fg-s");
+  if(i<3)h+=bqA(x+168,120,x+178,120)});
+ return bqSvg(720,245,"Do estado alimentado ao jejum prolongado",h);
+};
+FIG.bq_cetose=function(){
+ var h='';
+ h+=fbox(10,10,200,48,"Sem insulina","fg-acc","(DM1 ou cetoacidose)");
+ h+=bqA(210,34,250,34)+fbox(250,10,200,48,"Lipólise intensa","fg-box","adiposo libera ácidos graxos");
+ h+=bqA(450,34,490,34)+fbox(490,10,220,48,"β-oxidação no fígado","fg-box","muito acetil-CoA");
+ h+=bqA(600,58,600,96);
+ h+=fbox(440,98,270,56,"OAA desviado para gliconeogênese","fg-hi","acetil-CoA não entra no Krebs");
+ h+=bqA(575,154,575,190);
+ h+=fbox(420,192,290,48,"Corpos cetônicos","fg-acc","acetoacetato, β-hidroxibutirato, acetona");
+ h+=bqA(420,216,330,216);
+ h+=fbox(40,192,290,48,"Acidose metabólica","fg-box","hálito cetônico, respiração rápida");
+ h+=fbox(40,98,330,56,"Hiperglicemia","fg-box","sem captação + gliconeogênese → glicosúria, poliúria");
+ return bqSvg(720,255,"Cetoacidose diabética",h);
+};
+
+TRILHA.bq_integ=[
+ {id:"bq_in_1",t:"Hormônios: como o corpo manda recados",d:"Tipos de hormônio, receptores, segundos mensageiros e amplificação",b:[
+  {t:"O que é um hormônio",b:[
+   ["p","**Hormônio** é uma molécula liberada por uma célula que leva uma mensagem a células distantes, geralmente pelo sangue. Só responde quem tem o **receptor** certo, como só abre a porta quem tem a chave."],
+   ["p","Na integração metabólica, os hormônios coordenam os órgãos para que **guardem combustível** quando sobra (após refeição) e o **liberem** quando falta (jejum, exercício, estresse)."]]},
+  {t:"Dois jeitos de entregar a mensagem",b:[
+   ["ul",["**Hormônios que não atravessam a membrana** (peptídeos como insulina e glucagon; catecolaminas como a adrenalina): ligam-se a receptores **na superfície** da célula. O efeito é **rápido** (segundos a minutos), em geral modificando enzimas que já existem.","**Hormônios que atravessam a membrana** (esteroides como o cortisol; hormônios da tireoide): ligam-se a receptores **dentro** da célula, que vão ao núcleo e mudam a **expressão de genes**. O efeito é **lento** (horas a dias) e duradouro."]],
+   ["chk","O cortisol age principalmente:",["Mudando a expressão de genes por receptor intracelular","Abrindo canais iônicos em segundos","Fosforilando o receptor na membrana","Sem receptor"],0]]},
+  {t:"Segundo mensageiro e amplificação",b:[
+   ["p","Quando o glucagon ou a adrenalina se ligam ao receptor, a célula produz **AMPc** (o nucleotídeo cíclico do módulo 1). O AMPc ativa a **proteína-cinase A (PKA)**, que **fosforila** enzimas e muda o que elas fazem. O hormônio é o primeiro mensageiro; o AMPc é o **segundo mensageiro**."],
+   ["key","Cada etapa ativa muitas moléculas da seguinte: uma única molécula de hormônio pode mobilizar milhares de moléculas de glicose. É amplificação, a mesma lógica da cascata da coagulação."],
+   ["p","A insulina usa outro caminho: seu receptor é uma **tirosina-cinase**, que dispara fosforilações que acabam ativando as **fosfatases** que tiram os fosfatos colocados pela PKA. Por isso insulina e glucagon têm efeitos opostos sobre as mesmas enzimas."]]}
+ ],
+ disc:[
+  {q:"Explique como uma pequena quantidade de glucagon consegue liberar uma grande quantidade de glicose pelo fígado.",r:"O glucagon se liga ao receptor da membrana do hepatócito e ativa a produção de AMPc, o segundo mensageiro. O AMPc ativa a PKA, que fosforila e ativa outras enzimas (como a fosforilase-cinase, que ativa a glicogênio-fosforilase). Em cada etapa uma enzima ativa muitas moléculas da etapa seguinte, amplificando o sinal até a quebra de muitas moléculas de glicogênio.",pts:["Receptor de membrana → AMPc","AMPc ativa a PKA","Cascata de fosforilações","Amplificação em cada etapa"]}
+ ]},
+ {id:"bq_in_2",t:"Cada órgão com seu papel",d:"Fígado, músculo, tecido adiposo, cérebro, hemácia e os ciclos entre eles",b:[
+  {t:"A divisão de trabalho",b:[
+   ["fig","bq_orgaos","O fígado distribui; os outros órgãos usam e estocam."],
+   ["tbl",[["Órgão","Combustível preferido","Papel especial"],["Fígado","Ácidos graxos","Distribui: glicogênio, gliconeogênese, corpos cetônicos, ureia. Não usa corpos cetônicos."],["Músculo esquelético","Ácidos graxos em repouso; glicose e glicogênio no exercício","Glicogênio só para uso próprio (não tem glicose-6-fosfatase)"],["Coração","Ácidos graxos (aeróbico)","Usa também lactato e corpos cetônicos"],["Tecido adiposo","Glicose para formar glicerol-fosfato","Estoca triacilglicerol; libera ácidos graxos no jejum"],["Cérebro","Glicose (cerca de 120 g/dia)","No jejum prolongado passa a usar corpos cetônicos; não usa ácidos graxos"],["Hemácia","Só glicose","Sem mitocôndria: glicólise anaeróbia → lactato"]]],
+   ["chk","Por que o glicogênio muscular não mantém a glicemia?",["O músculo não tem glicose-6-fosfatase","O músculo não tem glicogênio","O glucagon não chega ao músculo","A glicose muscular é tóxica"],0]]},
+  {t:"Ciclos entre órgãos",b:[
+   ["ul",["**Ciclo de Cori:** músculo em esforço e hemácias liberam **lactato**; o fígado transforma em **glicose** e devolve.","**Ciclo glicose-alanina:** o músculo manda **alanina** (que carrega o nitrogênio dos aminoácidos); o fígado tira o nitrogênio (vai para a **ureia**) e faz glicose com o esqueleto."]],
+   ["key","O fígado é o “centro de distribuição”: recebe lactato, alanina e glicerol e devolve glicose e corpos cetônicos."],
+   ["clin","Os ácidos graxos não atravessam a barreira hematoencefálica em quantidade útil, então o cérebro depende de glicose e, no jejum longo, de corpos cetônicos. Hipoglicemia causa rapidamente confusão, convulsão e coma."]]}
+ ],
+ disc:[
+  {q:"Por que o fígado produz corpos cetônicos mas não os usa?",r:"O fígado oxida ácidos graxos e, no jejum, transforma o excesso de acetil-CoA em corpos cetônicos para exportar a outros órgãos, sobretudo cérebro, coração e músculo. Ele não consegue usá-los porque não tem a enzima que reativa o acetoacetato (a tioforase, ou succinil-CoA:acetoacetato CoA-transferase). Assim, os corpos cetônicos não são consumidos onde são feitos e vão para os órgãos que precisam.",pts:["Fígado produz a partir de acetil-CoA da β-oxidação","Exporta para cérebro, coração e músculo","Fígado não tem a enzima que reativa o acetoacetato"]}
+ ]},
+ {id:"bq_in_3",t:"Insulina, glucagon, adrenalina e cortisol",d:"Secreção de insulina, efeitos opostos sobre as mesmas enzimas e hormônios do estresse",b:[
+  {t:"Como a célula β percebe a glicose",b:[
+   ["fig","bq_beta","Da glicose alta à liberação de insulina."],
+   ["p","A célula β do pâncreas funciona como um sensor: quanto mais glicose entra, mais ATP ela produz. O ATP **fecha** canais de K⁺, a membrana despolariza, o cálcio entra e a insulina é liberada."],
+   ["clin","As **sulfonilureias** (ex.: glibenclamida) fecham esse canal de K⁺ e liberam insulina mesmo sem glicose alta, e por isso podem causar **hipoglicemia**."]]},
+  {t:"Insulina guarda, glucagon mobiliza",b:[
+   ["fig","bq_insgluc","Efeitos opostos da insulina e do glucagon."],
+   ["p","Os dois agem sobre as **mesmas enzimas** em sentidos opostos. O glucagon, via AMPc e PKA, **fosforila**; a insulina estimula **fosfatases** que tiram o fosfato. Exemplo central: a enzima bifuncional que produz ou destrói a **frutose-2,6-bisfosfato**, o interruptor entre glicólise e gliconeogênese no fígado."],
+   ["ul",["**Insulina** → ↑ frutose-2,6-bisfosfato → ativa a PFK-1 → **glicólise**.","**Glucagon** → ↓ frutose-2,6-bisfosfato → libera a frutose-1,6-bisfosfatase → **gliconeogênese**.","Glucagon também fosforila e **inativa a piruvato-cinase hepática**, para o fosfoenolpiruvato não voltar a piruvato."]],
+   ["chk","No fígado em jejum, o glucagon reduz a frutose-2,6-bisfosfato. Resultado:",["Favorece a gliconeogênese","Acelera a glicólise","Ativa a síntese de ácidos graxos","Aumenta a captação por GLUT4"],0]]},
+  {t:"Hormônios do estresse",b:[
+   ["ul",["**Adrenalina** (luta ou fuga): age no **fígado e no músculo**. Quebra glicogênio, aumenta a glicólise muscular e libera ácidos graxos do adiposo. Também acelera coração e respiração.","**Cortisol** (estresse prolongado, jejum, infecção): age por genes. Aumenta a **gliconeogênese** no fígado a partir de aminoácidos (vindos da **degradação de proteína muscular**) e glicerol. Opõe-se à insulina."]],
+   ["key","O glucagon não age no músculo (não há receptor). A adrenalina age nos dois. O músculo usa o próprio glicogênio só para si."],
+   ["clin","Uso prolongado de corticoide pode causar hiperglicemia (diabetes induzido por esteroide) e perda de massa muscular."]]}
+ ],
+ disc:[
+  {q:"Descreva a sequência de eventos que leva a célula β a liberar insulina depois de uma refeição.",r:"A glicose sobe no sangue e entra na célula β por GLUT2. A glicocinase a fosforila, a glicólise e a respiração aumentam e a relação ATP/ADP sobe. O ATP fecha os canais de K⁺ sensíveis a ATP, a membrana despolariza, abrem-se canais de Ca²⁺ dependentes de voltagem e a entrada de cálcio dispara a exocitose das vesículas de insulina.",pts:["Glicose entra (GLUT2) e é metabolizada","↑ ATP fecha o canal de K⁺","Despolarização abre canais de Ca²⁺","Ca²⁺ dispara a exocitose"]},
+  {q:"Por que insulina e glucagon conseguem ter efeitos opostos sobre a mesma enzima?",r:"Porque muitas enzimas do metabolismo são reguladas por fosforilação. O glucagon, via AMPc e PKA, fosforila essas enzimas; a insulina ativa fosfatases que removem o fosfato. Como a forma fosforilada e a desfosforilada têm atividades diferentes (por exemplo, a enzima bifuncional da frutose-2,6-bisfosfato e a piruvato-cinase hepática), os dois hormônios empurram a enzima em direções contrárias.",pts:["Regulação por fosforilação","Glucagon → AMPc → PKA fosforila","Insulina ativa fosfatases","Exemplo correto (frutose-2,6-bisfosfato ou piruvato-cinase)"]}
+ ]},
+ {id:"bq_in_4",t:"Do alimentado ao jejum prolongado",d:"Fases do jejum, acetil-CoA como sinal, corpos cetônicos e poupança de proteína",b:[
+  {t:"As fases",b:[
+   ["fig","bq_jejum","Como as fontes de glicose mudam ao longo do jejum."],
+   ["ol",["**Alimentado:** a glicose vem da refeição; a insulina manda guardar (glicogênio no fígado e no músculo; gordura no adiposo).","**Jejum curto (noite):** o glucagon manda o fígado quebrar **glicogênio**. As reservas hepáticas duram cerca de um dia.","**Jejum prolongado:** o glicogênio acaba; a glicemia é mantida por **gliconeogênese** a partir de aminoácidos (do músculo), glicerol (do adiposo) e lactato. O adiposo libera ácidos graxos, que viram o combustível da maioria dos órgãos.","**Jejum muito longo:** o fígado produz muitos **corpos cetônicos**; o cérebro passa a usá-los em boa parte, e a degradação de proteína diminui. É a poupança de proteína."]]]},
+  {t:"Acetil-CoA: o sinal de que há gordura sendo queimada",b:[
+   ["p","No jejum, a β-oxidação enche o fígado de **acetil-CoA**. Ela **inibe a piruvato-desidrogenase** (para não gastar piruvato como combustível) e **ativa a piruvato-carboxilase** (para transformar piruvato em oxaloacetato e glicose)."],
+   ["p","O oxaloacetato é puxado para a gliconeogênese, falta para receber acetil-CoA no ciclo de Krebs, e o excesso de acetil-CoA vira **corpos cetônicos**: acetoacetato, β-hidroxibutirato e acetona."],
+   ["key","Ácidos graxos de cadeia par não viram glicose (a acetil-CoA não gera oxaloacetato líquido). Só o glicerol da gordura entra na gliconeogênese."],
+   ["chk","No jejum, a acetil-CoA hepática:",["Inibe a piruvato-desidrogenase e ativa a piruvato-carboxilase","Ativa a piruvato-desidrogenase","Inibe a gliconeogênese","Vira glicose diretamente"],0]]}
+ ],
+ disc:[
+  {q:"Explique por que, no jejum prolongado, o corpo passa a produzir corpos cetônicos e por que isso poupa proteína.",r:"Com o glicogênio esgotado, a glicose vem da gliconeogênese, em boa parte a partir de aminoácidos do músculo. A lipólise libera muitos ácidos graxos, e a β-oxidação no fígado gera excesso de acetil-CoA, enquanto o oxaloacetato é desviado para a gliconeogênese. O acetil-CoA sobrando vira corpos cetônicos. O cérebro passa a usá-los e precisa de menos glicose; com menos glicose necessária, diminui a degradação de proteína muscular para a gliconeogênese.",pts:["Glicogênio acaba; gliconeogênese usa aminoácidos","Lipólise e β-oxidação geram excesso de acetil-CoA","OAA desviado → acetil-CoA vira corpos cetônicos","Cérebro usa cetonas → menos proteína degradada"]}
+ ]},
+ {id:"bq_in_5",t:"Diabetes, obesidade e o controle do peso",d:"DM1 e cetoacidose, DM2 e resistência à insulina, leptina, grelina e AMPK",b:[
+  {t:"Diabetes tipo 1 e cetoacidose",b:[
+   ["p","No **diabetes tipo 1**, as células β são destruídas (autoimune) e **não há insulina**. O corpo se comporta como num jejum extremo, mesmo com glicose alta no sangue."],
+   ["fig","bq_cetose","Como a falta de insulina leva à cetoacidose."],
+   ["ul",["Glicose não entra no músculo e no adiposo, e o fígado continua fazendo gliconeogênese: **hiperglicemia**.","Acima do limite renal, a glicose vai para a urina e puxa água: **poliúria**, sede (polidipsia) e desidratação.","Lipólise sem freio → muito acetil-CoA → **corpos cetônicos** em excesso → **acidose metabólica**, hálito de acetona, respiração rápida e profunda."]],
+   ["clin","A **cetoacidose diabética** é emergência: tratamento com hidratação, insulina e correção do potássio."]]},
+  {t:"Diabetes tipo 2 e síndrome metabólica",b:[
+   ["p","No **diabetes tipo 2**, há insulina, mas os tecidos **respondem mal** a ela (**resistência à insulina**), muitas vezes ligada à obesidade e ao sedentarismo. Com o tempo, as células β se esgotam. Cetoacidose é rara, porque um pouco de insulina basta para frear a lipólise."],
+   ["ul",["**Hemoglobina glicada (HbA1c):** a glicose se liga à hemoglobina sem enzima; mostra a média da glicemia dos últimos 2 a 3 meses.","**Metformina:** reduz a gliconeogênese hepática; parte do efeito envolve a **AMPK**.","**Síndrome metabólica:** obesidade abdominal, resistência à insulina, dislipidemia e hipertensão juntas, com alto risco cardiovascular."]]]},
+  {t:"Quem controla o apetite e o peso",b:[
+   ["ul",["**Leptina:** produzida pelo tecido adiposo, proporcional à gordura estocada. No hipotálamo, avisa “há reserva”: **reduz a fome** e aumenta o gasto. Na obesidade comum há leptina alta, mas resistência a ela.","**Grelina:** produzida pelo estômago vazio, **aumenta a fome**.","**PYY:** liberado pelo intestino após a refeição, diminui o apetite.","**Adiponectina:** do adiposo, **aumenta a sensibilidade à insulina**; fica baixa na obesidade.","**AMPK:** sensor de energia da célula. Ativada quando o AMP sobe (pouco ATP), liga a queima de combustível e desliga a síntese de ácidos graxos e colesterol."]],
+   ["mn","**G**relina = “**G**rr, estou com fome”. **L**eptina = “**L**eve, já tenho reserva”."],
+   ["chk","Qual hormônio é produzido pelo estômago vazio e aumenta a fome?",["Grelina","Leptina","Adiponectina","PYY"],0]]}
+ ],
+ disc:[
+  {q:"Explique, em cadeia causal, por que um paciente com diabetes tipo 1 sem insulina desenvolve cetoacidose.",r:"Sem insulina, nada freia a lipólise no tecido adiposo e o glucagon fica sem oposição. Chegam muitos ácidos graxos ao fígado, que os oxida e gera grande quantidade de acetil-CoA. Ao mesmo tempo, o oxaloacetato é desviado para a gliconeogênese, então a acetil-CoA não consegue entrar no ciclo de Krebs e é convertida em corpos cetônicos. Acetoacetato e β-hidroxibutirato são ácidos; em excesso, consomem o bicarbonato e causam acidose metabólica.",pts:["Sem insulina: lipólise sem freio e glucagon sem oposição","β-oxidação gera muito acetil-CoA","OAA desviado para gliconeogênese","Acetil-CoA vira corpos cetônicos ácidos → acidose"]},
+  {q:"Por que, na obesidade comum, a leptina está alta e mesmo assim a fome não diminui?",r:"A leptina é produzida em proporção à gordura, então na obesidade ela está alta. Mas o hipotálamo desenvolve resistência à leptina: os receptores respondem menos ao sinal, e a mensagem de que “há reserva suficiente” não reduz o apetite nem aumenta o gasto como deveria.",pts:["Leptina proporcional ao tecido adiposo","Na obesidade a leptina está alta","Resistência hipotalâmica à leptina"]}
+ ]}
+];
+
+BQ("bq_integ","bq_in_1",L(mc("bq_integ",1,"Hormônios esteroides como o cortisol agem principalmente:",["Ligando-se a receptores intracelulares e mudando a expressão de genes","Por receptores de membrana com AMPc","Abrindo canais iônicos","Sem receptor"],"Atravessam a membrana; efeito lento e duradouro."),"Peptídeos e catecolaminas não atravessam a membrana e usam receptores de superfície com efeito rápido.","Por isso o corticoide demora horas para fazer efeito clínico pleno."));
+BQ("bq_integ","bq_in_1",L(mc("bq_integ",2,"O segundo mensageiro do glucagon no hepatócito é:",["AMPc","Cálcio apenas","IP₃","GMPc"],"AMPc ativa a PKA."),"O receptor ativa a adenilato-ciclase, que forma AMPc a partir de ATP.","Mesmo mecanismo da adrenalina em receptores β-adrenérgicos."));
+BQ("bq_integ","bq_in_1",L(mc("bq_integ",2,"O receptor de insulina é:",["Uma tirosina-cinase","Um receptor acoplado à proteína G","Um canal de cálcio","Um receptor nuclear"],"Autofosforila em tirosinas."),"A cascata ativada leva, entre outros efeitos, à translocação de GLUT4 e à ativação de fosfatases.","Defeitos pós-receptor contribuem para a resistência à insulina."));
+
+BQ("bq_integ","bq_in_2",L(mc("bq_integ",1,"Por que o glicogênio muscular não mantém a glicemia?",["O músculo não tem glicose-6-fosfatase","O músculo não tem glicogênio","O glucagon age no músculo","A glicose muscular é tóxica"],"A G6P fica presa no miócito."),"O músculo usa o glicogênio para a própria glicólise; quem libera glicose ao sangue é o fígado (e o rim).","Doenças de depósito de glicogênio muscular causam fraqueza e cãibras ao exercício, não hipoglicemia."));
+BQ("bq_integ","bq_in_2",L(mc("bq_integ",2,"No ciclo de Cori:",["O lactato do músculo e das hemácias vira glicose no fígado","A alanina leva nitrogênio ao rim","O fígado manda lactato ao músculo","Os corpos cetônicos viram glicose"],"Lactato → fígado → glicose."),"O fígado gasta ATP na gliconeogênese; o músculo ganha glicose para continuar a glicólise anaeróbia.","Insuficiência hepática pode elevar o lactato sanguíneo."));
+BQ("bq_integ","bq_in_2",L(mc("bq_integ",2,"O cérebro, no jejum prolongado, passa a usar:",["Corpos cetônicos","Ácidos graxos livres","Proteína muscular diretamente","Lactato como único combustível"],"Ácidos graxos não chegam ao cérebro em quantidade útil."),"Usar cetonas reduz a necessidade de glicose e poupa proteína.","Dietas cetogênicas exploram essa adaptação (por exemplo, em epilepsias refratárias)."));
+BQ("bq_integ","bq_in_2",L(mc("bq_integ",1,"A hemácia obtém energia:",["Só pela glicólise anaeróbia, produzindo lactato","Pela β-oxidação","Pelo ciclo de Krebs","Por corpos cetônicos"],"Não tem mitocôndria."),"Depende de glicose o tempo todo.","Deficiência de piruvato-cinase causa anemia hemolítica por falta de ATP."));
+BQ("bq_integ","",as("bq_integ",2,"Associe o órgão à característica metabólica.",[["Fígado","Produz corpos cetônicos, mas não os usa"],["Músculo esquelético","Não tem glicose-6-fosfatase"],["Cérebro","Depende de glicose e, no jejum longo, de cetonas"],["Hemácia","Só glicólise anaeróbia"],["Tecido adiposo","Estoca triacilglicerol e libera ácidos graxos"]],"Divisão de trabalho entre os órgãos."));
+
+BQ("bq_integ","bq_in_3",L(mc("bq_integ",2,"Na célula β, o aumento de ATP leva à secreção de insulina porque:",["Fecha canais de K⁺, despolariza a membrana e abre canais de Ca²⁺","Abre canais de K⁺","Ativa a adenilato-ciclase","Inibe a glicocinase"],"ATP fecha o canal de K⁺-ATP."),"Ca²⁺ entrando dispara a exocitose.","Sulfonilureias fecham o mesmo canal; mutações que o mantêm fechado causam hiperinsulinismo congênito."));
+BQ("bq_integ","bq_in_3",L(mc("bq_integ",2,"A insulina aumenta a captação de glicose no músculo e no adiposo por:",["Levar GLUT4 para a membrana","Aumentar GLUT2 no fígado","Ativar a glicose-6-fosfatase","Fechar canais de K⁺"],"GLUT4 é o transportador sensível à insulina."),"No fígado, a captação é por GLUT2 e depende da concentração (com a glicocinase).","Exercício também leva GLUT4 à membrana, independentemente da insulina."));
+BQ("bq_integ","bq_in_3",L(mc("bq_integ",2,"No fígado em jejum, o glucagon reduz a frutose-2,6-bisfosfato. Isso:",["Favorece a gliconeogênese e freia a glicólise","Acelera a glicólise","Ativa a síntese de ácidos graxos","Aumenta GLUT4"],"F-2,6-BP ativa a PFK-1 e inibe a frutose-1,6-bisfosfatase."),"Sem F-2,6-BP, a PFK-1 perde seu principal ativador e a frutose-1,6-bisfosfatase fica livre.","É o interruptor central entre os estados alimentado e de jejum."));
+BQ("bq_integ","bq_in_3",L(mc("bq_integ",2,"Qual hormônio NÃO tem ação direta sobre o músculo esquelético?",["Glucagon","Adrenalina","Insulina","Cortisol"],"Músculo não tem receptor de glucagon."),"A adrenalina mobiliza o glicogênio muscular; a insulina faz captar glicose; o cortisol degrada proteína muscular.","Por isso o glicogênio muscular é poupado no jejum e usado no esforço."));
+BQ("bq_integ","bq_in_3",L(cs("bq_integ",3,"Paciente em uso prolongado de prednisona apresenta glicemia elevada e perda de massa muscular. O mecanismo principal é:",["Aumento da gliconeogênese hepática com aminoácidos da proteólise muscular","Destruição das células β","Excesso de leptina","Inibição da glicogenólise"],"Efeito do glicocorticoide."),"O cortisol (e análogos) induz enzimas da gliconeogênese e promove proteólise muscular, opondo-se à insulina.","Diabetes induzido por corticoide; monitorar glicemia em uso prolongado."));
+BQ("bq_integ","",vf("bq_integ",2,"Julgue sobre insulina e glucagon.",[["A insulina ativa a glicogênio-sintase.",true],["O glucagon ativa a piruvato-cinase hepática.",false],["O glucagon age principalmente no fígado.",true],["A insulina estimula a lipólise.",false]],"Glucagon inativa a piruvato-cinase hepática; insulina freia a lipólise."));
+
+BQ("bq_integ","bq_in_4",L(mc("bq_integ",1,"Nas primeiras horas de jejum, a glicemia é mantida principalmente por:",["Glicogenólise hepática","Corpos cetônicos","Proteólise muscular","Glicogênio muscular"],"O glicogênio do fígado vem primeiro."),"Depois de cerca de um dia, a gliconeogênese assume.","Crianças pequenas têm reserva hepática menor e entram em hipoglicemia de jejum mais cedo."));
+BQ("bq_integ","bq_in_4",L(mc("bq_integ",2,"No jejum, a acetil-CoA hepática:",["Inibe a piruvato-desidrogenase e ativa a piruvato-carboxilase","Ativa a piruvato-desidrogenase","Vira glicose","Inibe a piruvato-carboxilase"],"Desvia piruvato para a gliconeogênese."),"A acetil-CoA vem da β-oxidação e sinaliza que há gordura sendo usada como combustível.","Alcoolismo e jejum somados prejudicam a gliconeogênese e podem causar hipoglicemia grave."));
+BQ("bq_integ","bq_in_4",L(mc("bq_integ",2,"Qual parte do triacilglicerol pode virar glicose?",["O glicerol","Os ácidos graxos de cadeia par","Toda a molécula","Nenhuma parte"],"Acetil-CoA não gera oxaloacetato líquido."),"O glicerol entra como di-hidroxiacetona-fosfato; ácidos graxos de cadeia ímpar contribuem um pouco via propionil-CoA.","Por isso o jejum longo exige proteína muscular para a gliconeogênese até as cetonas assumirem."));
+BQ("bq_integ","",od("bq_integ",2,"Ordene as fontes de glicose do alimentado ao jejum prolongado.",["Glicose da refeição","Glicogênio hepático","Gliconeogênese a partir de aminoácidos, glicerol e lactato","Corpos cetônicos poupam glicose e proteína"],"A ordem segue o esgotamento das reservas."));
+
+BQ("bq_integ","bq_in_5",L(cs("bq_integ",2,"Jovem de 16 anos com poliúria, polidipsia, perda de peso, hálito de fruta e respiração rápida e profunda. Glicemia de 480 mg/dL e pH 7,1. O mecanismo da acidose é:",["Excesso de corpos cetônicos por lipólise e β-oxidação sem freio","Excesso de lactato por hipóxia","Perda de bicarbonato nas fezes","Acúmulo de ácido úrico"],"Cetoacidose diabética."),"Sem insulina: lipólise, acetil-CoA em excesso, OAA desviado para gliconeogênese e acetil-CoA convertida em corpos cetônicos (ácidos).","Tratamento: hidratação, insulina e reposição de potássio."));
+BQ("bq_integ","bq_in_5",L(mc("bq_integ",2,"A principal diferença fisiopatológica entre DM1 e DM2 é:",["DM1: falta de insulina; DM2: resistência à insulina com falência progressiva das células β","DM1: resistência; DM2: falta","Os dois são autoimunes","DM2 sempre causa cetoacidose"],"No DM2 ainda há insulina."),"Um pouco de insulina basta para frear a lipólise, por isso a cetoacidose é rara no DM2.","DM2 se associa a obesidade, sedentarismo e síndrome metabólica."));
+BQ("bq_integ","bq_in_5",L(mc("bq_integ",1,"A leptina:",["É produzida pelo tecido adiposo e reduz a fome no hipotálamo","É produzida pelo estômago e aumenta a fome","Aumenta a glicemia","É secretada pela célula β"],"Sinal de reserva de gordura."),"Na obesidade comum há leptina alta com resistência central.","Deficiência genética de leptina (rara) causa obesidade grave tratável com leptina."));
+BQ("bq_integ","bq_in_5",L(mc("bq_integ",2,"A AMPK, ativada quando o AMP sobe:",["Liga a produção de energia e desliga a síntese de ácidos graxos","Estimula a síntese de colesterol","É inibida pela metformina","Aumenta a gliconeogênese"],"Sensor de baixa energia."),"Fosforila e inativa a acetil-CoA-carboxilase, reduzindo malonil-CoA e liberando a β-oxidação.","A metformina age em parte ativando a AMPK."));
+BQ("bq_integ","bq_in_5",L(mc("bq_integ",1,"A hemoglobina glicada reflete:",["A média da glicemia dos últimos 2 a 3 meses","A glicemia do momento","A reserva de glicogênio","A quantidade de insulina"],"Ligação não enzimática da glicose à hemoglobina."),"Depende do tempo de vida da hemácia (cerca de 120 dias).","Usada para diagnóstico e acompanhamento do diabetes."));
+BQ("bq_integ","",as("bq_integ",2,"Associe o hormônio à origem e ao efeito.",[["Leptina","Adiposo; reduz a fome"],["Grelina","Estômago; aumenta a fome"],["Adiponectina","Adiposo; aumenta a sensibilidade à insulina"],["PYY","Intestino; reduz o apetite após a refeição"]],"Sinais de adiposidade, fome e saciedade."));
+BQ("bq_integ","",ar("bq_integ",3,"A cetoacidose é rara no diabetes tipo 2.","No diabetes tipo 2 costuma haver insulina suficiente para frear a lipólise.",0,"As duas são verdadeiras e a razão explica a asserção."));
+RESUMO.bq_integ={pts:["Hormônios de membrana (insulina, glucagon, adrenalina) agem rápido; esteroides e tireoidianos agem por genes.","Glucagon e adrenalina → AMPc → PKA → fosforilação; insulina → tirosina-cinase → fosfatases.","Fígado distribui; músculo não libera glicose (sem glicose-6-fosfatase); hemácia só faz glicólise.","Cérebro usa glicose e, no jejum longo, corpos cetônicos; fígado produz mas não usa cetonas.","Célula β: glicose → ATP → fecha canal de K⁺ → Ca²⁺ → insulina.","Insulina: GLUT4, glicogênio, glicólise, lipogênese; freia lipólise e gliconeogênese.","Glucagon: glicogenólise e gliconeogênese hepáticas; ↓ frutose-2,6-bisfosfato; inativa piruvato-cinase hepática.","Cortisol: gliconeogênese a partir de aminoácidos; adrenalina: fígado e músculo.","Jejum: glicogênio → gliconeogênese → corpos cetônicos (poupam proteína).","Acetil-CoA inibe a PDH e ativa a piruvato-carboxilase."],clin:["DM1: falta de insulina; cetoacidose (lipólise, acetil-CoA, OAA desviado).","DM2: resistência à insulina; associado a obesidade e síndrome metabólica.","Sulfonilureias fecham o canal de K⁺ da célula β e podem causar hipoglicemia.","Metformina reduz a gliconeogênese (em parte via AMPK).","Leptina alta com resistência na obesidade; grelina aumenta a fome.","HbA1c reflete 2 a 3 meses de glicemia."]};
+BQ_VX.push(
+ {id:'v_beta',m:'bq_integ',n:'Secreção de insulina',seq:[['n','Glicose alta no sangue'],['e','GLUT2','entrada na célula β'],['n','Glicose-6-fosfato'],['e','Glicólise e respiração',''],['n','↑ ATP'],['e','Canal de K⁺-ATP fecha','alvo das sulfonilureias'],['n','Despolarização'],['e','Canal de Ca²⁺ abre',''],['n','Exocitose de insulina']]},
+ {id:'v_gluc',m:'bq_integ',n:'Glucagon no hepatócito',seq:[['n','Glucagon'],['e','Receptor acoplado à proteína G',''],['n','AMPc'],['e','Proteína-cinase A','fosforila enzimas'],['n','↓ Frutose-2,6-bisfosfato'],['e','Frutose-1,6-bisfosfatase liberada',''],['n','Gliconeogênese']]},
+ {id:'v_ceto',m:'bq_integ',n:'Da falta de insulina à cetoacidose',seq:[['n','Falta de insulina'],['e','Lipase sem freio','tecido adiposo'],['n','Ácidos graxos no fígado'],['e','β-oxidação',''],['n','Excesso de acetil-CoA'],['e','OAA desviado para gliconeogênese','acetil-CoA não entra no Krebs'],['n','Corpos cetônicos'],['n','Acidose metabólica']]}
+);
 
 </script><!--/BQDATA-->
 <!-- Camada 2: armazenamento e aplicação (funciona sem Firebase) -->
@@ -9511,6 +9853,8 @@ document.addEventListener('input',function(e){if(e.target.id==='accQ'){ACCV.q=e.
 
 
 
+
+
 /*BQAPP*/
 /* =========================================================
    v4.0 — PLATAFORMA MULTIMATÉRIAS (matérias, trilhas de bioquímica e "Complete a via")
@@ -9666,6 +10010,7 @@ var BQ_VIAS=[
  {id:'v_deg',m:'bq_nucmet',n:'Degradação do AMP até ácido úrico',seq:[['n','AMP'],['e','5′-nucleotidase','sai fosfato'],['n','Adenosina'],['e','Adenosina-desaminase','sai NH₃'],['n','Inosina'],['e','Nucleosídeo-purínico-fosforilase','sai ribose-1-P'],['n','Hipoxantina'],['e','Xantina-oxidase','alvo do alopurinol'],['n','Xantina'],['e','Xantina-oxidase','O₂ → H₂O₂'],['n','Ácido úrico']]},
  {id:'v_dntp',m:'bq_nucmet',n:'Do ribonucleotídeo ao DNA',seq:[['n','NDP (ex.: ADP)'],['e','Ribonucleotídeo-redutase','NADPH via tiorredoxina'],['n','dNDP'],['e','Nucleosídeo-difosfato-cinase','ATP → ADP'],['n','dNTP'],['e','DNA-polimerase','liga no 3′-OH'],['n','DNA']]}
 ];
+if(typeof BQ_VX!=='undefined')BQ_VIAS=BQ_VIAS.concat(BQ_VX);
 var CV=null;
 function cvStart(pool){
  var v=pool[Math.floor(Math.random()*pool.length)],cand=[];v.seq.forEach(function(it,i){if(i>0||it[0]==='e')cand.push(i)});
@@ -9715,8 +10060,9 @@ document.addEventListener('click',function(e){
 });
 
 /* ---------- versão e textos gerais ---------- */
-APP_VERSION='4.0.0';
+APP_VERSION='4.1.0';
 VERSIONS.unshift({v:'4.0.0',date:'30/11/2026',changes:['Up-MED vira plataforma de várias matérias: seletor de matéria no topo do painel e na barra lateral, e a tela Matérias com todas as disciplinas. Cada matéria tem cor e painel próprios; pontos e ranking somam tudo.','Nova matéria: Bioquímica (em vermelho), com método próprio. Cada módulo é uma trilha de aulas curtas, do zero e progressivas, com esquemas, perguntas Confira no texto, quiz da aula (meta de 80%) e discursivas com resposta-modelo e autoavaliação.','Primeiros módulos completos: Nucleotídeos e ácidos nucleicos (3 aulas) e Metabolismo dos nucleotídeos (5 aulas), com cerca de 50 questões de vários formatos e explicação em três níveis.','Novo game da bioquímica: Complete a via. A via aparece desenhada com lacunas e você escolhe a enzima ou a molécula que falta.','A neuroanatomia continua igual, com estação do dia e prova prática; a revisão do dia passa a mostrar só as questões da matéria aberta.'],tests:['Trocar de Neuroanatomia para Bioquímica e voltar, no celular e no computador.','Abrir a aula 1, responder um Confira, fazer o quiz e conferir a nota na trilha.','Escrever uma discursiva, ver a resposta-modelo e marcar os pontos.','Jogar Complete a via até o fim e conferir os pontos no ranking.'],analysis:'As trilhas de Coagulação e de Regulação hormonal e integração metabólica aparecem como em produção e entram nas próximas versões. A busca ainda não procura dentro das aulas da bioquímica. As discursivas ficam salvas no aparelho; a autoavaliação vai para a conta.'});
+VERSIONS.unshift({v:'4.1.0',date:'30/11/2026',changes:['Bioquímica completa para os quatro temas: novas trilhas de Bioquímica da coagulação (4 aulas) e de Regulação hormonal e integração metabólica (5 aulas), com esquemas próprios, quiz por aula e discursivas.','Cerca de 50 questões novas (casos clínicos, associação, ordenação, verdadeiro ou falso, asserção e razão), com explicação em três níveis.','Seis vias novas no Complete a via: da lesão à fibrina, ciclo da vitamina K, freio da proteína C, secreção de insulina, glucagon no hepatócito e cetoacidose.'],tests:['Abrir uma aula de cada módulo novo e ampliar as figuras no celular.','Fazer o quiz de uma aula de coagulação e conferir a nota na trilha.','Jogar uma via de coagulação e uma de integração.'],analysis:'Com 17 aulas, a bioquímica cobre os quatro assuntos da prova. A busca ainda não procura dentro das aulas da bioquímica; fica para a próxima versão, junto com mais vias e a ampliação para os demais temas da disciplina.'});
 var _raBQ=renderAuth;renderAuth=function(m,t){_raBQ(m,t);var p=document.querySelector('.auth-hero p');if(p)p.textContent='Medicina em questões: neuroanatomia, bioquímica e as próximas matérias, com aulas, games e ranking da turma.'};
 
 /*/BQAPP*/
