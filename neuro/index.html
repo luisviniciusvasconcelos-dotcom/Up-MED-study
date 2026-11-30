@@ -5088,6 +5088,11 @@ MODULES.forEach(function(m){if(!RESUMO[m.id])RESUMO[m.id]={pts:[],clin:[]}});
 
 
 
+
+
+
+
+
 <!--BQDATA--><script>
 /* ===== Ilustrações da bioquímica (desenho próprio, SVG com relevo e sombra) ===== */
 var BQART_N=0;
@@ -6616,6 +6621,7 @@ var FirebaseStore={
  isAdmin:function(uid){return this.db.ref('admins/'+uid).once('value').then(function(s){return s.val()===true}).catch(function(){return false})},
  loadPrivate:function(uid){return this.db.ref('private/'+uid).once('value').then(function(s){return s.val()})},
  savePrivate:function(uid,p){return this.db.ref('private/'+uid).set(JSON.parse(JSON.stringify(p)))},
+ watchPrivate:function(uid,cb){var r=this.db.ref('private/'+uid);var h=r.on('value',function(s){cb(s.val())},function(e){console.warn(e)});return function(){r.off('value',h)}},
  saveScore:function(uid,s){return this.db.ref('scores/'+uid).set(s)},
  listScores:function(){return this.db.ref('scores').once('value').then(function(s){return s.val()||{}})},
  listStations:function(){return this.db.ref('stations').once('value').then(function(s){return s.val()||{}})},
@@ -7383,7 +7389,7 @@ function cbInstall(){
  if(window.__cbInst)return;window.__cbInst=1;
  stationOfDay=function(){var dk=dayKey(),c=S.priv.c,sv=c.sdPick,answered=!!(c.sd&&c.sd.day===dk);
   if(sv&&sv.day===dk){var all=cbDailyStations().concat(allStations()),st0=null;for(var i=0;i<all.length;i++)if(all[i].id===sv.st){st0=all[i];break}
-   var pin0=st0&&st0.pins.find(function(p){return p.n===sv.n});if(pin0&&sv.opts&&sv.opts.length&&/^cb-/.test(st0.id))return{st:st0,pin:pin0,opts:sv.opts}}
+   var pin0=st0&&st0.pins.find(function(p){return p.n===sv.n});if(pin0&&(sv.opts&&!Array.isArray(sv.opts)?(sv.opts=Object.values(sv.opts)):sv.opts)&&sv.opts.length&&/^cb-/.test(st0.id))return{st:st0,pin:pin0,opts:sv.opts}}
   if(answered&&!(sv&&sv.day===dk&&/^cb-/.test(sv.st||'')))delete c.sd;
   var r=cbPickDay();c.sdPick={day:dk,st:r.st.id,n:r.pin.n,opts:r.opts};afterFns.push(function(){try{persist()}catch(e){}});return r};
  var vm=VIEWS.modulo;VIEWS.modulo=function(){var h=vm.apply(this,arguments),id=S.sub;
@@ -9281,6 +9287,48 @@ var XPD={1:10,2:15,3:20};
 var Store=LocalStore;
 var VIEWS={};
 var S={user:null,admin:false,priv:null,view:'painel',sub:null,stations:{},scores:null,fbError:null};
+/* ===== sincronização entre aparelhos (4.3.3) =====
+   Cada gravação leva um contador (rev) e o aparelho de origem (dev). Todo aparelho aberto escuta o
+   progresso no banco e, quando outro aparelho grava, funde as duas versões: pontos, acertos e respostas
+   ficam com o maior valor (nunca diminuem); o restante fica com a versão mais recente. */
+function normPriv(p){p=JSON.parse(JSON.stringify(p||{}));var b=blankPriv();Object.keys(b).forEach(function(k){if(p[k]==null)p[k]=b[k]});
+ if(!p.stats)p.stats=b.stats;if(!p.stats.mods)p.stats.mods={};if(!p.stats.week)p.stats.week=b.stats.week;if(!Array.isArray(p.hist))p.hist=Object.values(p.hist||{});return p}
+function wkNum(id){var m=/^(\d+)-S(\d+)$/.exec(id||'');return m?(+m[1])*100+(+m[2]):0}
+function mx(a,b){a=+a||0;b=+b||0;return a>b?a:b}
+function mergePriv(a,b){/* a e b já normalizados; devolve uma cópia nova */
+ a=JSON.parse(JSON.stringify(a));b=JSON.parse(JSON.stringify(b));
+ var bNew=(b.rev||0)>(a.rev||0)||((b.rev||0)===(a.rev||0)&&(b.at||0)>=(a.at||0));
+ var N=bNew?b:a,O=bNew?a:b,r={};
+ Object.keys(N).forEach(function(k){r[k]=N[k]});Object.keys(O).forEach(function(k){if(r[k]==null)r[k]=O[k]});
+ var sa=a.stats,sb=b.stats,st=r.stats={answered:mx(sa.answered,sb.answered),correct:mx(sa.correct,sb.correct),xp:mx(sa.xp,sb.xp),mods:{},week:null};
+ Object.keys(sa.mods).concat(Object.keys(sb.mods)).forEach(function(k){var x=sa.mods[k]||{},y=sb.mods[k]||{};st.mods[k]={a:mx(x.a,y.a),c:mx(x.c,y.c),xp:mx(x.xp,y.xp)}});
+ var wa=sa.week||{},wb=sb.week||{};st.week=wkNum(wa.id)===wkNum(wb.id)?{id:wa.id,xp:mx(wa.xp,wb.xp)}:(wkNum(wa.id)>wkNum(wb.id)?wa:wb);
+ if(!st.week||!st.week.id)st.week={id:weekId(),xp:0};
+ st.correct=Math.min(st.correct,st.answered);
+ r.days={};Object.keys(a.days).concat(Object.keys(b.days)).forEach(function(k){r.days[k]=mx(a.days[k],b.days[k])});
+ r.wks={};Object.keys(a.wks).concat(Object.keys(b.wks)).forEach(function(k){var x=a.wks[k]||{},y=b.wks[k]||{};r.wks[k]={a:mx(x.a,y.a),c:mx(x.c,y.c)}});
+ ['seen','errs','srs','badges','c'].forEach(function(f){var o={};Object.keys(O[f]||{}).forEach(function(k){o[k]=O[f][k]});Object.keys(N[f]||{}).forEach(function(k){o[k]=N[f][k]});r[f]=o});
+ var hs={},h=[];a.hist.concat(b.hist).forEach(function(e){if(!e)return;var key=(e.t||0)+'|'+(e.k||'')+'|'+(e.xp||0);if(!hs[key]){hs[key]=1;h.push(e)}});
+ h.sort(function(x,y){return (y.t||0)-(x.t||0)||(JSON.stringify(x)<JSON.stringify(y)?-1:1)});r.hist=h.slice(0,60);
+ r.rev=mx(a.rev,b.rev);r.at=mx(a.at,b.at);r.dev=N.dev;
+ return r}
+/* compara como o Firebase guarda: listas viram objetos numerados e vazios somem */
+function canonPriv(p){var f=function(v){if(v&&typeof v==='object'){var o={},n=0;Object.keys(v).sort().forEach(function(k){var x=f(v[k]);if(x!==undefined){o[k]=x;n++}});return n?o:undefined}return v==null?undefined:v};var o=f(JSON.parse(JSON.stringify(p)))||{};delete o.rev;delete o.at;delete o.dev;delete o.hist;return JSON.stringify(o)+'|'+JSON.stringify((p.hist&&(Array.isArray(p.hist)?p.hist:Object.values(p.hist))||[]).map(function(e){return e&&e.t}))}
+function adoptPriv(m){var p=S.priv;Object.keys(p).forEach(function(k){if(!(k in m))delete p[k]});Object.keys(m).forEach(function(k){p[k]=m[k]})}
+var PRIVW=null;
+function privWatchStop(){if(PRIVW){try{PRIVW()}catch(e){}PRIVW=null}clearTimeout(S._privRT)}
+function privWatchStart(uid){privWatchStop();if(Store.mode!=='firebase'||!Store.watchPrivate)return;
+ PRIVW=Store.watchPrivate(uid,function(v){
+  if(!v||!v.stats||!S.priv||!S.user||S.user.uid!==uid)return;
+  if(v.dev===devId()&&(v.rev||0)<=(S.priv.rev||0))return;/* é a nossa própria gravação */
+  var remote=normPriv(v),local=normPriv(S.priv),m=mergePriv(local,remote);
+  var cm=canonPriv(m);if(cm===canonPriv(local)&&(m.rev||0)<=(S.priv.rev||0))return;/* nada novo */
+  adoptPriv(m);try{lastSnap=JSON.stringify(S.priv);localStorage.setItem(bkKey(),lastSnap)}catch(e){}
+  if(cm!==canonPriv(remote)&&!(typeof ACC!=='undefined'&&ACC.kicked))persist();/* tínhamos algo que o banco não tinha */
+  clearTimeout(S._privRT);S._privRT=setTimeout(privRerender,120);
+ })}
+var PRIV_SAFE={painel:1,ranking:1,stats:1,perfil:1,materias:1,modulo:1,conquistas:1,revisao:1,games:1,historico:1};
+function privRerender(){if(!S.priv)return;if(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;if(PRIV_SAFE[S.view]){S.keepScroll=true;render()}}
 function blankPriv(){return{stats:{answered:0,correct:0,xp:0,mods:{},week:{id:weekId(),xp:0}},w:{},seen:{},errs:{},hist:[],days:{},wks:{},srs:{},fav:{},badges:{},c:{},weekly:{}}}
 
 var saveT=null;
@@ -9288,7 +9336,7 @@ var lastSnap='';
 function bkKey(){return 'upmed2_bk_'+(S.user&&S.user.uid)}
 function persist(){
  if(!S.user||!S.priv)return;if(typeof ACC!=='undefined'&&ACC.kicked)return;
- S.priv.at=Date.now();
+ S.priv.at=Date.now();S.priv.rev=(S.priv.rev||0)+1;S.priv.dev=devId();
  try{lastSnap=JSON.stringify(S.priv);if(Store&&Store.mode!=='local')localStorage.setItem(bkKey(),lastSnap)}catch(e){}
  clearTimeout(saveT);saveT=setTimeout(saveNow,500);
 }
@@ -9882,7 +9930,7 @@ function refreshStations(){Store.listStations().then(function(s){var before=JSON
    INICIALIZAÇÃO
    ========================================================= */
 function onUser(u){
- if(!u){accessCleanup();stopScoresWatch();clearTimeout(S._scRetry);S._myScore=null;S.scoreSaveErr=null;S.user=null;S.priv=null;S.scores=null;S.admin=false;authMode='in';render();return}
+ if(!u){privWatchStop();accessCleanup();stopScoresWatch();clearTimeout(S._scRetry);S._myScore=null;S.scoreSaveErr=null;S.user=null;S.priv=null;S.scores=null;S.admin=false;authMode='in';render();return}
  S.user=u;$('#app').innerHTML='<div style="padding:40px;text-align:center" class="muted">Carregando seu progresso…</div>';
  var lim=function(pr,v,ms){return Promise.race([Promise.resolve(pr).catch(function(e){console.warn(e);return v}),new Promise(function(res){setTimeout(function(){res(v)},ms||10000)})])};
  var loadErr=null;
@@ -9891,9 +9939,9 @@ function onUser(u){
   if(loadErr){bootFail('Não foi possível ler seu progresso ('+(loadErr.code||loadErr.message||loadErr)+').');return}
   try{
   var p=r[0]||blankPriv();
-  if(Store.mode!=='local'){try{var bk=JSON.parse(localStorage.getItem('upmed2_bk_'+u.uid)||'null');if(bk&&bk.stats&&(bk.at||0)>((r[0]&&r[0].at)||0))p=bk}catch(e){}}
+  if(Store.mode!=='local'){try{var bk=JSON.parse(localStorage.getItem('upmed2_bk_'+u.uid)||'null');if(bk&&bk.stats)p=r[0]?mergePriv(normPriv(r[0]),normPriv(bk)):bk}catch(e){}}
   var b=blankPriv();Object.keys(b).forEach(function(k){if(p[k]==null)p[k]=b[k]});if(!p.stats.mods)p.stats.mods={};if(!p.stats.week)p.stats.week=b.stats.week;if(!Array.isArray(p.hist))p.hist=Object.values(p.hist||{});
-  S.priv=p;lastSnap='';S.admin=r[1];S.stations=r[2]||{};S.view='painel';accessGate(u,function(){render();if(!loadErr)persist()});
+  S.priv=p;lastSnap='';S.admin=r[1];S.stations=r[2]||{};S.view='painel';accessGate(u,function(){render();if(!loadErr)persist();privWatchStart(u.uid)});
   }catch(e){console.error(e);bootFail('Erro ao abrir o painel: '+(e&&e.message||e))}
  });
 }
@@ -9902,7 +9950,7 @@ window.addEventListener('error',function(e){if(!S.priv&&$('#app')&&/Carregando|C
 window.addEventListener('unhandledrejection',function(e){if(!S.priv&&$('#app')&&/Carregando|Conectando/.test($('#app').textContent))bootFail('Erro: '+(e.reason&&e.reason.message||e.reason||'desconhecido'))});
 function boot(){
  var cfg=window.FIREBASE_CONFIG;
- if(window.__UPMED_STORE){Store=window.__UPMED_STORE;Store.onUser(onUser);return}
+ if(window.__UPMED_STORE){/* só em testes automatizados */window.__T={S:S,addGameXp:addGameXp,take:function(){var b=document.querySelector('[data-sess=take]');if(b)b.click()}};Store=window.__UPMED_STORE;Store.onUser(onUser);return}
  if(cfg&&cfg.apiKey&&cfg.databaseURL){
   $('#app').innerHTML='<div style="padding:40px;text-align:center" class="muted">Conectando…</div>';
   FirebaseStore.init(cfg).then(function(){Store=FirebaseStore;Store.onUser(onUser)}).catch(function(e){console.warn(e);S.fbError='Não foi possível conectar ao Firebase agora.';Store=LocalStore;Store.onUser(onUser)});
@@ -10005,7 +10053,7 @@ function weakMods(){var arr=MODULES.map(function(m){var s=modStats(m.id);return{
 
 /* ---------- estação do dia ---------- */
 function stationOfDay(){var dk=dayKey(),c=S.priv.c,sv=c.sdPick;
- if(sv&&sv.day===dk){var st0=allStations().find(function(s){return s.id===sv.st});var pin0=st0&&st0.pins.find(function(p){return p.n===sv.n});if(pin0&&sv.opts&&sv.opts.length)return{st:st0,pin:pin0,opts:sv.opts}}
+ if(sv&&sv.day===dk){var st0=allStations().find(function(s){return s.id===sv.st});var pin0=st0&&st0.pins.find(function(p){return p.n===sv.n});if(pin0&&(sv.opts&&!Array.isArray(sv.opts)?(sv.opts=Object.values(sv.opts)):sv.opts)&&sv.opts.length)return{st:st0,pin:pin0,opts:sv.opts}}
  var r=pickStationOfDay();c.sdPick={day:dk,st:r.st.id,n:r.pin.n,opts:r.opts};afterFns.push(function(){try{persist()}catch(e){}});return r}
 function pickStationOfDay(){var sts=allStations(),pool=[];sts.forEach(function(s){s.pins.forEach(function(p){pool.push({st:s,pin:p})})});var it=pool[hashNum('sd'+dayKey())%pool.length];var others=shuffleSeed(it.st.pins.filter(function(p){return p.n!==it.pin.n}).map(function(p){return p.n}),hashNum(dayKey()+'o')).slice(0,3);return{st:it.st,pin:it.pin,opts:shuffleSeed([it.pin.n].concat(others),hashNum(dayKey()+'p'))}}
 function shuffleSeed(a,seed){var r=rng(seed);a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -10651,8 +10699,8 @@ function showKicked(s){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-sess]');if(!b||!S.user)return;
  if(b.dataset.sess==='take'){Store.access.claim(S.user.uid,{sid:ACC.sid,at:Date.now(),dev:devName()}).then(function(){return Store.loadPrivate(S.user.uid).catch(function(){return null})}).then(function(np){
-   if(np&&np.stats&&(np.at||0)>=(S.priv.at||0)){var bb=blankPriv();Object.keys(bb).forEach(function(k){if(np[k]==null)np[k]=bb[k]});if(!np.stats.mods)np.stats.mods={};if(!np.stats.week)np.stats.week=bb.stats.week;if(!Array.isArray(np.hist))np.hist=Object.values(np.hist||{});S.priv=np;try{lastSnap=JSON.stringify(np);localStorage.setItem('upmed2_bk_'+S.user.uid,lastSnap)}catch(e){}}
-   ACC.kicked=false;var k=$('#kickov');if(k)k.remove();render()})}
+   if(np&&np.stats){adoptPriv(mergePriv(normPriv(np),S.priv));try{lastSnap=JSON.stringify(S.priv);localStorage.setItem('upmed2_bk_'+S.user.uid,lastSnap)}catch(e){}}
+   ACC.kicked=false;var k=$('#kickov');if(k)k.remove();persist();render()})}
  else{var k=$('#kickov');if(k)k.remove();Store.signOut()}});
 
 /* marca d'água com nome e e-mail */
@@ -10702,6 +10750,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-acc]
  if(a==='d30')setUntil(uid,base+30*day);else if(a==='d180')setUntil(uid,base+182*day);else if(a==='block')setUntil(uid,0)});
 document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.accdate||!t.value)return;var p=t.value.split('-');var until=new Date(+p[0],+p[1]-1,+p[2],23,59,59).getTime();if(until<Date.now()){toast('Escolha uma data futura.');return}setUntil(t.dataset.accdate,until)});
 document.addEventListener('input',function(e){if(e.target.id==='accQ'){ACCV.q=e.target.value;var pos=e.target.selectionStart;S.keepScroll=true;render();var i=$('#accQ');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}}}});
+
+
+
+
+
 
 
 
@@ -10923,9 +10976,10 @@ document.addEventListener('click',function(e){
 });
 
 /* ---------- versão e textos gerais ---------- */
-APP_VERSION='4.3.1';
+APP_VERSION='4.3.3';
 VERSIONS.unshift({v:'4.0.0',date:'30/11/2026',changes:['Up-MED vira plataforma de várias matérias: seletor de matéria no topo do painel e na barra lateral, e a tela Matérias com todas as disciplinas. Cada matéria tem cor e painel próprios; pontos e ranking somam tudo.','Nova matéria: Bioquímica (em vermelho), com método próprio. Cada módulo é uma trilha de aulas curtas, do zero e progressivas, com esquemas, perguntas Confira no texto, quiz da aula (meta de 80%) e discursivas com resposta-modelo e autoavaliação.','Primeiros módulos completos: Nucleotídeos e ácidos nucleicos (3 aulas) e Metabolismo dos nucleotídeos (5 aulas), com cerca de 50 questões de vários formatos e explicação em três níveis.','Novo game da bioquímica: Complete a via. A via aparece desenhada com lacunas e você escolhe a enzima ou a molécula que falta.','A neuroanatomia continua igual, com estação do dia e prova prática; a revisão do dia passa a mostrar só as questões da matéria aberta.'],tests:['Trocar de Neuroanatomia para Bioquímica e voltar, no celular e no computador.','Abrir a aula 1, responder um Confira, fazer o quiz e conferir a nota na trilha.','Escrever uma discursiva, ver a resposta-modelo e marcar os pontos.','Jogar Complete a via até o fim e conferir os pontos no ranking.'],analysis:'As trilhas de Coagulação e de Regulação hormonal e integração metabólica aparecem como em produção e entram nas próximas versões. A busca ainda não procura dentro das aulas da bioquímica. As discursivas ficam salvas no aparelho; a autoavaliação vai para a conta.'});
 VERSIONS.unshift({v:'4.1.0',date:'30/11/2026',changes:['Bioquímica completa para os quatro temas: novas trilhas de Bioquímica da coagulação (4 aulas) e de Regulação hormonal e integração metabólica (5 aulas), com esquemas próprios, quiz por aula e discursivas.','Cerca de 50 questões novas (casos clínicos, associação, ordenação, verdadeiro ou falso, asserção e razão), com explicação em três níveis.','Seis vias novas no Complete a via: da lesão à fibrina, ciclo da vitamina K, freio da proteína C, secreção de insulina, glucagon no hepatócito e cetoacidose.'],tests:['Abrir uma aula de cada módulo novo e ampliar as figuras no celular.','Fazer o quiz de uma aula de coagulação e conferir a nota na trilha.','Jogar uma via de coagulação e uma de integração.'],analysis:'Com 17 aulas, a bioquímica cobre os quatro assuntos da prova. A busca ainda não procura dentro das aulas da bioquímica; fica para a próxima versão, junto com mais vias e a ampliação para os demais temas da disciplina.'});
+VERSIONS.unshift({v:'4.3.3',date:'30/11/2026',changes:['Progresso sincronizado ao vivo entre aparelhos: com a mesma conta aberta em dois aparelhos, o que você faz em um aparece no outro em segundos.','Fusão sem perdas: quando os dois aparelhos têm novidades, pontos, respostas e acertos ficam sempre com o maior valor, e o resto fica com a versão mais recente.','A escolha da versão mais nova deixou de depender do relógio de cada aparelho, que podia fazer valer uma versão antiga.','Ao tocar em Continuar neste aparelho, o progresso do outro aparelho é trazido antes de seguir.','Corrigido: a Estação do dia podia mudar a cada abertura do painel em contas online, o que também gerava gravações repetidas.'],tests:['Abrir a mesma conta em dois aparelhos, responder questões em um e conferir se a pontuação do outro sobe sozinha.','Responder em um aparelho sem internet, reconectar e conferir se os pontos dos dois se somam ao maior valor.'],analysis:'Em teste automatizado com dois navegadores e um banco simulado, as duas telas convergiram para a mesma pontuação depois de respostas alternadas e simultâneas, sem perder pontos. A versão 4.3.2 corrigiu o erro de sintaxe da 4.3.1.'});
 VERSIONS.unshift({v:'4.3.1',date:'30/11/2026',changes:['Animações mais leves na bioquímica: as figuras são desenhadas uma vez só, as animações de entrada não se repetem a cada toque na mesma tela, as sombras das células ficaram mais leves para o navegador e a barra de leitura passou a usar aceleração de hardware.','Seções fora da tela deixam de ser desenhadas até você chegar nelas, o que alivia aulas longas no celular.','Removidos o zoom das capas ao passar o mouse e o pulso contínuo das lacunas do Complete a via, que pesavam em celulares mais simples.'],tests:['Rolar uma aula longa no celular e conferir se a rolagem fica lisa.','Responder um Confira e ver a resposta-modelo: a tela não deve piscar nem refazer animações.'],analysis:'Em teste com o processador limitado a 1/6 da velocidade, a rolagem ficou estável em cerca de 60 quadros por segundo. Se o travamento continuar em algum aparelho, vale saber qual é o modelo e em que tela acontece.'});
 VERSIONS.unshift({v:'4.3.0',date:'30/11/2026',changes:['Bioquímica complementada com o material da disciplina: composição do sangue, espasmo vascular, fator de von Willebrand, agregação plaquetária e tabela dos fatores I a XIII.','Regulação hormonal ampliada: tipos de sinalização, classes de hormônios, síntese da insulina e peptídeo C, eixo hipotálamo-hipófise-tireoide, GLUT 1 a 4, adrenalina e cortisol, efeitos da hipoglicemia, períodos absortivo, pós-absortivo, jejum curto, jejum longo e realimentação.','Nova aula: Estresse, ritmos e ciclos hormonais (resposta ao estresse, leptina e hipotálamo, ritmo circadiano, sono e ciclo ovariano).','Tecido adiposo branco e marrom, obesidade visceral, AGEs, dislipidemia e síndrome metabólica.','Oito ilustrações novas: tubo de sangue centrifugado, fator de von Willebrand, síntese da insulina, eixo da tireoide, ritmo do cortisol e da melatonina, ciclo ovariano, tecido adiposo branco e marrom e escala da glicemia.','27 questões novas, com casos de doença de von Willebrand, hipoglicemia factícia, hipotireoidismo, síndrome de Cushing e complicações do diabetes; duas vias novas no Complete a via.'],tests:['Abrir a aula 1 da coagulação e conferir o tubo e o fator de von Willebrand.','Abrir a nova aula 6 da integração metabólica e fazer o quiz.','Conferir o Resumo explicado da coagulação e da integração.'],analysis:'O conteúdo novo segue o material da disciplina, com explicações próprias e desenhos próprios, sem reproduzir figuras dos slides. Total: 18 aulas e cerca de 136 questões.'});
 VERSIONS.unshift({v:'4.2.0',date:'30/11/2026',changes:['Bioquímica repaginada: vermelho mais vivo, painel com destaque ilustrado e progresso em anel, cartões de módulo com capa, página de módulo com abas Trilha, Resumo explicado e Treinar, trilha em linha do tempo e aula com barra de leitura e animações suaves.','Dez ilustrações novas desenhadas com relevo e sombra: hemácias, plaquetas inativas e ativadas, coágulo com rede de fibrina, vaso lesado com tampão, dupla hélice em perspectiva, fórmulas dos pares de bases, cristais de urato na luz polarizada, esfregaço normal e megaloblástico, ilhota pancreática e tecidos de reserva.','Aulas mais didáticas: analogias, passo a passo para resolver questões, seções Juntando tudo e mais perguntas Confira.','Resumo explicado de cada módulo, com tabelas, figuras e os pontos que mais caem.','Banco de questões refeito: 109 questões em nível de prova, 19 casos clínicos e alternativas do mesmo tamanho, para o gabarito não se destacar.'],tests:['Abrir o painel da bioquímica no celular e no computador e conferir capas, anel de progresso e animações.','Ler uma aula inteira e ampliar uma ilustração.','Fazer um quiz e conferir que nenhuma alternativa se destaca pelo tamanho.','Abrir o Resumo explicado de cada módulo.'],analysis:'As ilustrações são desenhos próprios em vetor; ficam nítidas em qualquer tela, mas não substituem fotografias de microscopia, que podem entrar quando houver acesso a um banco de imagens de licença aberta. O restante da plataforma ainda usa o visual anterior e pode ser repaginado no mesmo padrão.'});
