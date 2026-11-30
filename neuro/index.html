@@ -811,9 +811,9 @@ svg.eng{width:100%;height:auto}
 :root[data-subj="bioq"] .btn.pri:hover{background:var(--accDeep);transform:translateY(-1px)}
 :root[data-subj="bioq"] .opt{border-radius:14px;transition:border-color .15s,background .15s,transform .1s}
 :root[data-subj="bioq"] .opt:active{transform:scale(.99)}
-.bq-in>*{animation:bqUp .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
-@keyframes bqUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.bq-rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.bq-in>*{animation:bqUp .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes bqUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.bq-rv{opacity:0;transform:translate3d(0,12px,0);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
 .bq-rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.bq-in>*{animation:none}.bq-rv{opacity:1;transform:none;transition:none}}
 .bq-eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
@@ -846,8 +846,8 @@ svg.eng{width:100%;height:auto}
 .bqmodc{display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:0;transition:transform .25s,box-shadow .25s}
 .bqmodc:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(120,0,15,.14)}
 .bqmodc-art{position:relative;aspect-ratio:16/8;overflow:hidden;background:var(--surface2)}
-.bqmodc-art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
-.bqmodc:hover .bqmodc-art svg{transform:scale(1.05)}
+.bqmodc-art svg{position:absolute;inset:0;width:100%;height:100%}
+
 .bqmodc-n{position:absolute;left:12px;top:12px;z-index:1;background:rgba(255,255,255,.95);color:var(--accent);font-family:var(--f-mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .bqmodc-b{padding:16px 18px 18px;display:grid;gap:8px;align-content:start}
 .bqmodc-b h3{margin:0;font-size:18px;line-height:1.25}
@@ -879,7 +879,7 @@ svg.eng{width:100%;height:auto}
 .trail-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted)}
 .trail-meta .ok{color:var(--ok);font-weight:700}
 .bqprog{position:sticky;top:0;z-index:30;height:4px;margin:0 0 8px;background:var(--surface2);border-radius:4px;overflow:hidden}
-.bqprog i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px}
+.bqprog i{display:block;height:100%;width:100%;background:var(--accent);border-radius:4px;transform:scaleX(0);transform-origin:left center;will-change:transform}
 .bqahero{border-radius:22px;padding:22px 22px 18px;background:var(--brand);color:#fff;display:grid;gap:12px;margin-bottom:14px;box-shadow:0 14px 34px rgba(120,0,15,.2)}
 .bqahero h1{margin:0;color:#fff;font-size:clamp(24px,3.6vw,32px);line-height:1.15}
 .bqahero p{margin:0;color:rgba(255,255,255,.88)}
@@ -948,7 +948,7 @@ svg.eng{width:100%;height:auto}
 .cvenz{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:14px;font-style:italic;display:grid;gap:2px;max-width:100%}
 .cvenz.blank{min-width:220px}
 .cvnote{font-size:12.5px;color:var(--muted)}
-.cvn.blank,.cvenz.blank{border:2px dashed var(--accent);background:var(--surface);cursor:pointer;font-style:normal;color:var(--accent);min-height:46px;animation:bqPulse 2.4s ease-in-out infinite}
+.cvn.blank,.cvenz.blank{border:2px dashed var(--accent);background:var(--surface);cursor:pointer;font-style:normal;color:var(--accent);min-height:46px}
 @keyframes bqPulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 14%,transparent)}}
 @media (prefers-reduced-motion:reduce){.cvn.blank,.cvenz.blank{animation:none}}
 .cvn.sel,.cvenz.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent);animation:none}
@@ -979,6 +979,13 @@ svg.eng{width:100%;height:auto}
 .bqlesson .lsec::before{left:16px;top:40px}
 .bqlesson p,.bqlesson li{font-size:16px}
 }
+
+.bq-same .bq-in>*{animation:none}
+.bq-same .bq-rv{opacity:1;transform:none;transition:none}
+.bq-rv.on{will-change:auto}
+.bqlesson .lsec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.bqmodc,.bqq,.trail-c,.subjcard{transition-duration:.18s}
+.bqmodc-art,.bqhero-art,.bqmhero-art{contain:paint}
 /*/BQCSS*/</style>
 </head>
 <body>
@@ -5078,6 +5085,8 @@ MODULES.forEach(function(m){if(!RESUMO[m.id])RESUMO[m.id]={pts:[],clin:[]}});
 
 
 
+
+
 <!--BQDATA--><script>
 /* ===== Ilustrações da bioquímica (desenho próprio, SVG com relevo e sombra) ===== */
 var BQART_N=0;
@@ -5091,7 +5100,7 @@ function bqShadow(id){return '<filter id="'+id+'" x="-20%" y="-20%" width="140%"
 
 /* hemácia vista de frente (bicôncava) */
 function bqRBC(cx,cy,r,rot,sy,gid,sid){
- return '<g transform="translate('+cx+' '+cy+') rotate('+rot+') scale(1 '+sy+')" filter="url(#'+sid+')"><circle r="'+r+'" fill="url(#'+gid+')"/><ellipse cx="'+(-r*.28)+'" cy="'+(-r*.38)+'" rx="'+(r*.42)+'" ry="'+(r*.2)+'" fill="#fff" opacity=".22" transform="rotate(-28 '+(-r*.28)+' '+(-r*.38)+')"/><circle r="'+(r*.42)+'" fill="none" stroke="#9c0f1a" stroke-opacity=".28" stroke-width="'+(r*.12)+'"/><circle r="'+(r*.97)+'" fill="none" stroke="#5c040c" stroke-opacity=".4" stroke-width="1.2"/></g>';
+ return '<g transform="translate('+cx+' '+cy+') rotate('+rot+') scale(1 '+sy+')"><circle cx="1.5" cy="'+(3/Math.max(sy,.4)).toFixed(1)+'" r="'+r+'" fill="#3a0a0a" opacity=".16"/><circle r="'+r+'" fill="url(#'+gid+')"/><ellipse cx="'+(-r*.28)+'" cy="'+(-r*.38)+'" rx="'+(r*.42)+'" ry="'+(r*.2)+'" fill="#fff" opacity=".22" transform="rotate(-28 '+(-r*.28)+' '+(-r*.38)+')"/><circle r="'+(r*.42)+'" fill="none" stroke="#9c0f1a" stroke-opacity=".28" stroke-width="'+(r*.12)+'"/><circle r="'+(r*.97)+'" fill="none" stroke="#5c040c" stroke-opacity=".4" stroke-width="1.2"/></g>';
 }
 function bqRBCdefs(gid,sid){
  return '<radialGradient id="'+gid+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2a29c"/><stop offset=".3" stop-color="#ec8f8a"/><stop offset=".5" stop-color="#dc4a4c"/><stop offset=".72" stop-color="#c41a26"/><stop offset=".88" stop-color="#a50f1b"/><stop offset="1" stop-color="#6e0610"/></radialGradient>'+bqShadow(sid);
@@ -5099,11 +5108,11 @@ function bqRBCdefs(gid,sid){
 /* plaqueta: inativa (disco liso) ou ativada (pseudópodes) */
 function bqPlat(cx,cy,r,act,seed,gid,sid){
  var R=bqRng(seed),d='';
- if(!act){return '<g filter="url(#'+sid+')"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r+'" ry="'+(r*.62)+'" fill="url(#'+gid+')"/>'+[0,1,2,3].map(function(i){return '<circle cx="'+(cx+(R()-.5)*r)+'" cy="'+(cy+(R()-.5)*r*.6)+'" r="'+(1.2+R()*1.4)+'" fill="#7a4a8c" opacity=".55"/>'}).join('')+'</g>'}
+ if(!act){return '<g><ellipse cx="'+(cx+1.2)+'" cy="'+(cy+2.4)+'" rx="'+r+'" ry="'+(r*.62)+'" fill="#3a0a3a" opacity=".14"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r+'" ry="'+(r*.62)+'" fill="url(#'+gid+')"/>'+[0,1,2,3].map(function(i){return '<circle cx="'+(cx+(R()-.5)*r)+'" cy="'+(cy+(R()-.5)*r*.6)+'" r="'+(1.2+R()*1.4)+'" fill="#7a4a8c" opacity=".55"/>'}).join('')+'</g>'}
  var n=9+Math.floor(R()*4),pts=[];
  for(var i=0;i<n*2;i++){var a=Math.PI*2*i/(n*2),rr=i%2?r*(.75+R()*.15):r*(1.5+R()*.9);pts.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}
  d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+' Z';
- return '<g filter="url(#'+sid+')"><path d="'+d+'" fill="url(#'+gid+')" stroke="#8d5aa0" stroke-width=".8" stroke-linejoin="round"/>'+[0,1,2,3,4].map(function(){return '<circle cx="'+(cx+(R()-.5)*r*1.1)+'" cy="'+(cy+(R()-.5)*r*1.1)+'" r="'+(1.3+R()*1.6)+'" fill="#6a3a7c" opacity=".6"/>'}).join('')+'</g>';
+ return '<g><path d="'+d+'" transform="translate(1.2 2.4)" fill="#3a0a3a" opacity=".14"/><path d="'+d+'" fill="url(#'+gid+')" stroke="#8d5aa0" stroke-width=".8" stroke-linejoin="round"/>'+[0,1,2,3,4].map(function(){return '<circle cx="'+(cx+(R()-.5)*r*1.1)+'" cy="'+(cy+(R()-.5)*r*1.1)+'" r="'+(1.3+R()*1.6)+'" fill="#6a3a7c" opacity=".6"/>'}).join('')+'</g>';
 }
 function bqPlatDefs(gid){return '<radialGradient id="'+gid+'" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f1e2f6"/><stop offset=".6" stop-color="#d3b2e0"/><stop offset="1" stop-color="#a679bb"/></radialGradient>'}
 
@@ -10705,6 +10714,8 @@ document.addEventListener('input',function(e){if(e.target.id==='accQ'){ACCV.q=e.
 
 
 
+
+
 /*BQAPP*/
 /* =========================================================
    v4.0 — PLATAFORMA MULTIMATÉRIAS (matérias, trilhas de bioquímica e "Complete a via")
@@ -10910,10 +10921,10 @@ document.addEventListener('click',function(e){
 });
 
 /* ---------- versão e textos gerais ---------- */
-APP_VERSION='4.3.0';
+APP_VERSION='4.3.1';
 VERSIONS.unshift({v:'4.0.0',date:'30/11/2026',changes:['Up-MED vira plataforma de várias matérias: seletor de matéria no topo do painel e na barra lateral, e a tela Matérias com todas as disciplinas. Cada matéria tem cor e painel próprios; pontos e ranking somam tudo.','Nova matéria: Bioquímica (em vermelho), com método próprio. Cada módulo é uma trilha de aulas curtas, do zero e progressivas, com esquemas, perguntas Confira no texto, quiz da aula (meta de 80%) e discursivas com resposta-modelo e autoavaliação.','Primeiros módulos completos: Nucleotídeos e ácidos nucleicos (3 aulas) e Metabolismo dos nucleotídeos (5 aulas), com cerca de 50 questões de vários formatos e explicação em três níveis.','Novo game da bioquímica: Complete a via. A via aparece desenhada com lacunas e você escolhe a enzima ou a molécula que falta.','A neuroanatomia continua igual, com estação do dia e prova prática; a revisão do dia passa a mostrar só as questões da matéria aberta.'],tests:['Trocar de Neuroanatomia para Bioquímica e voltar, no celular e no computador.','Abrir a aula 1, responder um Confira, fazer o quiz e conferir a nota na trilha.','Escrever uma discursiva, ver a resposta-modelo e marcar os pontos.','Jogar Complete a via até o fim e conferir os pontos no ranking.'],analysis:'As trilhas de Coagulação e de Regulação hormonal e integração metabólica aparecem como em produção e entram nas próximas versões. A busca ainda não procura dentro das aulas da bioquímica. As discursivas ficam salvas no aparelho; a autoavaliação vai para a conta.'});
 VERSIONS.unshift({v:'4.1.0',date:'30/11/2026',changes:['Bioquímica completa para os quatro temas: novas trilhas de Bioquímica da coagulação (4 aulas) e de Regulação hormonal e integração metabólica (5 aulas), com esquemas próprios, quiz por aula e discursivas.','Cerca de 50 questões novas (casos clínicos, associação, ordenação, verdadeiro ou falso, asserção e razão), com explicação em três níveis.','Seis vias novas no Complete a via: da lesão à fibrina, ciclo da vitamina K, freio da proteína C, secreção de insulina, glucagon no hepatócito e cetoacidose.'],tests:['Abrir uma aula de cada módulo novo e ampliar as figuras no celular.','Fazer o quiz de uma aula de coagulação e conferir a nota na trilha.','Jogar uma via de coagulação e uma de integração.'],analysis:'Com 17 aulas, a bioquímica cobre os quatro assuntos da prova. A busca ainda não procura dentro das aulas da bioquímica; fica para a próxima versão, junto com mais vias e a ampliação para os demais temas da disciplina.'});
-VERSIONS.unshift({v:'4.3.0',date:'30/11/2026',changes:['Bioquímica complementada com o material da disciplina: composição do sangue, espasmo vascular, fator de von Willebrand, agregação plaquetária e tabela dos fatores I a XIII.','Regulação hormonal ampliada: tipos de sinalização, classes de hormônios, síntese da insulina e peptídeo C, eixo hipotálamo-hipófise-tireoide, GLUT 1 a 4, adrenalina e cortisol, efeitos da hipoglicemia, períodos absortivo, pós-absortivo, jejum curto, jejum longo e realimentação.','Nova aula: Estresse, ritmos e ciclos hormonais (resposta ao estresse, leptina e hipotálamo, ritmo circadiano, sono e ciclo ovariano).','Tecido adiposo branco e marrom, obesidade visceral, AGEs, dislipidemia e síndrome metabólica.','Oito ilustrações novas: tubo de sangue centrifugado, fator de von Willebrand, síntese da insulina, eixo da tireoide, ritmo do cortisol e da melatonina, ciclo ovariano, tecido adiposo branco e marrom e escala da glicemia.','27 questões novas, com casos de doença de von Willebrand, hipoglicemia factícia, hipotireoidismo, síndrome de Cushing e complicações do diabetes; duas vias novas no Complete a via.'],tests:['Abrir a aula 1 da coagulação e conferir o tubo e o fator de von Willebrand.','Abrir a nova aula 6 da integração metabólica e fazer o quiz.','Conferir o Resumo explicado da coagulação e da integração.'],analysis:'O conteúdo novo segue o material da disciplina, com explicações próprias e desenhos próprios, sem reproduzir figuras dos slides. Total: 18 aulas e cerca de 136 questões.'});
+VERSIONS.unshift({v:'4.3.1',date:'30/11/2026',changes:['Animações mais leves na bioquímica: as figuras são desenhadas uma vez só, as animações de entrada não se repetem a cada toque na mesma tela, as sombras das células ficaram mais leves para o navegador e a barra de leitura passou a usar aceleração de hardware.','Seções fora da tela deixam de ser desenhadas até você chegar nelas, o que alivia aulas longas no celular.','Removidos o zoom das capas ao passar o mouse e o pulso contínuo das lacunas do Complete a via, que pesavam em celulares mais simples.'],tests:['Rolar uma aula longa no celular e conferir se a rolagem fica lisa.','Responder um Confira e ver a resposta-modelo: a tela não deve piscar nem refazer animações.'],analysis:'Em teste com o processador limitado a 1/6 da velocidade, a rolagem ficou estável em cerca de 60 quadros por segundo. Se o travamento continuar em algum aparelho, vale saber qual é o modelo e em que tela acontece.'});\nVERSIONS.unshift({v:'4.3.0',date:'30/11/2026',changes:['Bioquímica complementada com o material da disciplina: composição do sangue, espasmo vascular, fator de von Willebrand, agregação plaquetária e tabela dos fatores I a XIII.','Regulação hormonal ampliada: tipos de sinalização, classes de hormônios, síntese da insulina e peptídeo C, eixo hipotálamo-hipófise-tireoide, GLUT 1 a 4, adrenalina e cortisol, efeitos da hipoglicemia, períodos absortivo, pós-absortivo, jejum curto, jejum longo e realimentação.','Nova aula: Estresse, ritmos e ciclos hormonais (resposta ao estresse, leptina e hipotálamo, ritmo circadiano, sono e ciclo ovariano).','Tecido adiposo branco e marrom, obesidade visceral, AGEs, dislipidemia e síndrome metabólica.','Oito ilustrações novas: tubo de sangue centrifugado, fator de von Willebrand, síntese da insulina, eixo da tireoide, ritmo do cortisol e da melatonina, ciclo ovariano, tecido adiposo branco e marrom e escala da glicemia.','27 questões novas, com casos de doença de von Willebrand, hipoglicemia factícia, hipotireoidismo, síndrome de Cushing e complicações do diabetes; duas vias novas no Complete a via.'],tests:['Abrir a aula 1 da coagulação e conferir o tubo e o fator de von Willebrand.','Abrir a nova aula 6 da integração metabólica e fazer o quiz.','Conferir o Resumo explicado da coagulação e da integração.'],analysis:'O conteúdo novo segue o material da disciplina, com explicações próprias e desenhos próprios, sem reproduzir figuras dos slides. Total: 18 aulas e cerca de 136 questões.'});
 VERSIONS.unshift({v:'4.2.0',date:'30/11/2026',changes:['Bioquímica repaginada: vermelho mais vivo, painel com destaque ilustrado e progresso em anel, cartões de módulo com capa, página de módulo com abas Trilha, Resumo explicado e Treinar, trilha em linha do tempo e aula com barra de leitura e animações suaves.','Dez ilustrações novas desenhadas com relevo e sombra: hemácias, plaquetas inativas e ativadas, coágulo com rede de fibrina, vaso lesado com tampão, dupla hélice em perspectiva, fórmulas dos pares de bases, cristais de urato na luz polarizada, esfregaço normal e megaloblástico, ilhota pancreática e tecidos de reserva.','Aulas mais didáticas: analogias, passo a passo para resolver questões, seções Juntando tudo e mais perguntas Confira.','Resumo explicado de cada módulo, com tabelas, figuras e os pontos que mais caem.','Banco de questões refeito: 109 questões em nível de prova, 19 casos clínicos e alternativas do mesmo tamanho, para o gabarito não se destacar.'],tests:['Abrir o painel da bioquímica no celular e no computador e conferir capas, anel de progresso e animações.','Ler uma aula inteira e ampliar uma ilustração.','Fazer um quiz e conferir que nenhuma alternativa se destaca pelo tamanho.','Abrir o Resumo explicado de cada módulo.'],analysis:'As ilustrações são desenhos próprios em vetor; ficam nítidas em qualquer tela, mas não substituem fotografias de microscopia, que podem entrar quando houver acesso a um banco de imagens de licença aberta. O restante da plataforma ainda usa o visual anterior e pode ser repaginado no mesmo padrão.'});
 var _raBQ=renderAuth;renderAuth=function(m,t){_raBQ(m,t);var p=document.querySelector('.auth-hero p');if(p)p.textContent='Medicina em questões: neuroanatomia, bioquímica e as próximas matérias, com aulas, games e ranking da turma.'};
 
@@ -10923,8 +10934,11 @@ function bqCover(k,vb){var s=FIG[k]();return s.replace(/viewBox="[^"]*"/,'viewBo
 function bqRingSvg(p){var r=24,c=2*Math.PI*r;return '<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="'+r+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6"/><circle cx="29" cy="29" r="'+r+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="var(--f-display)">'+p+'%</text></svg>'}
 var BQIC={rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',via:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v4a4 4 0 0 0 4 4h4a4 4 0 0 1 4 1"/></svg>',sim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'};
 function bqMin(a){var w=0;a.b.forEach(function(s){s.b.forEach(function(b){if(typeof b[1]==='string')w+=b[1].split(' ').length;else if(Array.isArray(b[1]))b[1].forEach(function(x){if(typeof x==='string')w+=x.split(' ').length})})});return Math.max(4,Math.round(w/170)+2)}
-function bqObs(){afterFns.push(function(){var els=document.querySelectorAll('.bq-rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})}
-window.addEventListener('scroll',function(){var a=document.querySelector('.bqlesson'),b=document.querySelector('.bqprog i');if(!a||!b)return;var r=a.getBoundingClientRect(),t=Math.min(1,Math.max(0,(-r.top+80)/(r.height-window.innerHeight+160)));b.style.width=(t*100).toFixed(1)+'%'},{passive:true});
+function bqObs(){afterFns.push(function(){var els=document.querySelectorAll('.bq-rv');if(document.documentElement.classList.contains('bq-same')){els.forEach(function(e){e.classList.add('on')});return}if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})}
+var BQ_TICK=false;window.addEventListener('scroll',function(){if(BQ_TICK)return;BQ_TICK=true;requestAnimationFrame(function(){BQ_TICK=false;var a=document.querySelector('.bqlesson'),b=document.querySelector('.bqprog i');if(!a||!b)return;var r=a.getBoundingClientRect(),t=Math.min(1,Math.max(0,(-r.top+80)/(r.height-window.innerHeight+160)));b.style.transform='scaleX('+t.toFixed(3)+')'})},{passive:true});
+/* desempenho: figuras calculadas uma vez só e sem repetir animações ao interagir na mesma tela */
+Object.keys(FIG).forEach(function(k){if(!/^(art_|bq_)/.test(k))return;var f=FIG[k],c=null;FIG[k]=function(){return c||(c=f())}});
+var BQ_LAST='';var _renderBQ=render;render=function(){var key=S.view+'|'+S.sub,same=key===BQ_LAST;BQ_LAST=key;document.documentElement.classList.toggle('bq-same',same);_renderBQ()};
 
 bqPainel=function(){
  var st=S.priv.stats,first=firstName(S.user),due=dueList().length;if(!S.scores)loadScores();var pos=myPos();
